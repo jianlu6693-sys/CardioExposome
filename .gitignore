@@ -30,6 +30,7 @@ outputs/*
 !outputs/stage5_nhanes_10cycle/
 outputs/stage5_nhanes_10cycle/*
 !outputs/stage5_nhanes_10cycle/*.json
+outputs/stage3_structural_docking_v31/live_cache/
 
 # Archives & local manuscript submission figure bundles
 *.zip

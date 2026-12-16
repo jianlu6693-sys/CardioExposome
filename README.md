@@ -32,7 +32,7 @@ CardioExposome is a pharmacologically directional, four-layer, 19-axis quantitat
   - Live 20-SMARTS Environmental & CYP450 Bioactivation Simulator
   - Searchable 84,511-Edge Chemical Dark-Matter & HRMS Suspect Screening Atlas
   - Split-Route IVIVE & QSAR-ADME-Aware Monte Carlo BER Sandbox
-  - Interactive 3D Cryo-EM / X-Ray Docking Pocket Viewer (`3Dmol.js`, strict $\text{D–H}\cdots\text{A} \ge 120^\circ$ geometric H-bonds)
+  - Interactive 3-Layer Hybrid 3D Cryo-EM / X-Ray Docking Server (`3Dmol.js` + CPU AutoDock Vina + Meeko across 9 human receptors incl. `ADRB2 4LDO`, with precomputed priority library, auto 19-axis routing, strict $\text{D–H}\cdots\text{A} \ge 120^\circ$ H-bonds, caching & flexibility guardrails)
   - NHANES 2001–2018 ($N = 50,201$) Mortality & Biomarker Decoupling + External Live Zebrafish Validation
 - `outputs/` — Audited model checkpoints, benchmark metrics, 84,511-edge predictions, target-aligned `.pdbqt` docking poses, NHANES results, and Supplementary Tables (`outputs/supplementary/`)
 - `tests/` — Automated data-leakage, split integrity, and modeling verification suite

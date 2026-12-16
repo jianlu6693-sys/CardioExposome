@@ -10,5 +10,7 @@ pyyaml>=6.0
 requests>=2.31
 tqdm>=4.66
 rdkit>=2023.9.1
+meeko>=0.6.0
+gemmi>=0.7.0
 torch>=2.0,<2.6
 pytest>=7.4

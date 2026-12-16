@@ -176,6 +176,11 @@
             <div class="text-[11px] text-slate-600 space-y-1 pt-1">
               <div><strong class="text-slate-800">Resolved:</strong> <span id="out-name" class="font-semibold text-blue-700"></span> · <strong class="text-slate-800">InChIKey:</strong> <span id="out-ik" class="font-mono text-slate-700"></span></div>
               <div><strong class="text-slate-800">IVIVE Route:</strong> <span id="out-route" class="text-teal-700 font-medium"></span></div>
+              <div class="pt-1.5">
+                <button onclick="launchLiveDockFromPred()" class="w-full py-1.5 px-3 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold shadow-sm transition">
+                  🚀 实时 3D 分子对接 (AutoDock Vina CPU · 9 个人体靶点)
+                </button>
+              </div>
             </div>
           </div>
 
@@ -303,7 +308,10 @@
               <div class="bg-white p-1.5 rounded border border-slate-200"><div class="text-[10px] font-semibold text-blue-700 mb-0.5">Parent</div><div id="dm-par-svg" class="mini-svg"></div></div>
               <div class="bg-white p-1.5 rounded border border-rose-200"><div class="text-[10px] font-semibold text-rose-700 mb-0.5">Bioactivated TP</div><div id="dm-tp-svg" class="mini-svg"></div></div>
             </div>
-            <button id="dm-send-studio" class="hidden w-full py-1.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold">Inspect TP in Live Studio</button>
+            <div class="flex gap-2">
+              <button id="dm-send-studio" class="hidden flex-1 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold">Inspect TP in Studio</button>
+              <button id="dm-send-dock" class="hidden flex-1 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold">🚀 实时 3D 对接</button>
+            </div>
           </div>
         </div>
 
@@ -408,19 +416,85 @@
     </section>
 
     <!-- ===================================================================== -->
-    <!-- MODULE 4: 3D CRYO-EM & CRYSTAL BINDING POCKET VIEWER                  -->
+    <!-- MODULE 4: 3-LAYER HYBRID 3D MOLECULAR DOCKING & POCKET SERVER         -->
     <!-- ===================================================================== -->
     <section id="tab-cryoem" class="hidden space-y-4">
+      <!-- Live On-the-Fly CPU Docking Console (Layer 2 + Layer 3 Guardrails) -->
+      <div class="card rounded-xl p-4 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-2">
+          <div>
+            <h2 class="text-sm font-bold text-slate-900">Live On-the-Fly 3D Molecular Docking Server (9 Human Receptors · CPU AutoDock Vina)</h2>
+            <p class="text-[11px] text-slate-500">Dock any SMILES or Parent→TP pair in 3–15 s with automatic 19-axis target routing, RDKit ETKDGv3/MMFF94 + Meeko prep, strict D–H···A ≥ 120° H-bonds, persistent cache, and Semaphore(2) guardrails.</p>
+          </div>
+          <div class="flex flex-wrap gap-1.5 text-[11px]">
+            <span class="px-2 py-0.5 rounded bg-emerald-50 text-emerald-700 border border-emerald-200 font-semibold">Layer 1: Instant Priority Cache</span>
+            <span class="px-2 py-0.5 rounded bg-indigo-50 text-indigo-700 border border-indigo-200 font-semibold">Layer 2: Live CPU Vina</span>
+            <span class="px-2 py-0.5 rounded bg-amber-50 text-amber-800 border border-amber-200 font-semibold">Layer 3: MW/RotBonds &amp; Queue Guardrails</span>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-2.5 items-end">
+          <div class="md:col-span-3">
+            <label class="block text-[11px] font-semibold text-slate-700 mb-1">Parent SMILES / Name</label>
+            <input id="live-par-smi" type="text" value="CNCC(C)Cc1ccc2c(c1)OCO2" placeholder="Parent SMILES or name..." class="w-full px-2.5 py-1.5 rounded-lg bg-white border border-slate-300 text-xs font-mono text-slate-900" />
+          </div>
+          <div class="md:col-span-3">
+            <label class="block text-[11px] font-semibold text-slate-700 mb-1">TP SMILES (Optional for Pair)</label>
+            <input id="live-tp-smi" type="text" value="CC(N)Cc1ccc2c(c1)OCO2" placeholder="Leave blank for single-ligand dock..." class="w-full px-2.5 py-1.5 rounded-lg bg-white border border-slate-300 text-xs font-mono text-slate-900" />
+          </div>
+          <div class="md:col-span-3">
+            <label class="block text-[11px] font-semibold text-slate-700 mb-1">Human Receptor Pocket (9 Structures)</label>
+            <select id="live-target" class="w-full px-2.5 py-1.5 rounded-lg bg-white border border-slate-300 text-xs text-slate-800">
+              <option value="auto" selected>Auto-Route by 19-Axis Prediction</option>
+              <option value="hERG_7CN1">hERG K+ Channel (7CN1)</option>
+              <option value="Cav1.2_8WE8">Cav1.2 Ca2+ Channel (8WE8)</option>
+              <option value="Nav1.5_6UZ3">Nav1.5 Na+ Channel (6UZ3)</option>
+              <option value="ADRB2_4LDO">β2-Adrenergic Receptor (4LDO)</option>
+              <option value="5HT2B_6DRX">5-HT2B Valvulopathy GPCR (6DRX)</option>
+              <option value="VEGFR2_4ASD">VEGFR2 Kinase Domain (4ASD)</option>
+              <option value="PPARg_6ONJ">PPARγ LBD (6ONJ)</option>
+              <option value="TRbeta_3GWS">TRβ Thyroid Receptor (3GWS)</option>
+              <option value="AhR_7ZUB">AhR PAS-B Receptor (7ZUB)</option>
+            </select>
+          </div>
+          <div class="md:col-span-2">
+            <label class="block text-[11px] font-semibold text-slate-700 mb-1">Search Exhaustiveness</label>
+            <select id="live-mode" class="w-full px-2.5 py-1.5 rounded-lg bg-white border border-slate-300 text-xs text-slate-800">
+              <option value="fast" selected>Fast Preview (exh=4, ~5-15s)</option>
+              <option value="publication">Publication Grade (exh=16)</option>
+            </select>
+          </div>
+          <div class="md:col-span-1">
+            <button id="btn-live-dock" onclick="runLiveDocking()" class="w-full py-1.5 px-2.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold shadow-sm transition">
+              🚀 Dock
+            </button>
+          </div>
+        </div>
+        <div id="cryo-rigor-alert" class="hidden rounded-lg px-3 py-2 text-[11px] border"></div>
+      </div>
+
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
-        <div class="lg:col-span-4 card rounded-xl p-4 space-y-3">
-          <h2 class="text-sm font-bold text-slate-900">Module 4 · Human Cryo-EM &amp; Crystal Pockets (16 Complexes)</h2>
-          <p class="text-[11px] text-slate-500">AutoDock Vina 1.2.5 poses (unified exhaustiveness = 16) in human VEGFR2 (4ASD), PPARγ (6ONJ), TRβ (3GWS), 5-HT2B (6DRX), AhR (7ZUB), and hERG (7CN1) showing <strong class="text-amber-700">3D D–H···A ≥ 120° geometric H-bonds</strong> &amp; ±1.5–2.0 kcal/mol noise-floor disclosure.</p>
-          <div id="cryo-list" class="space-y-1.5 max-h-[455px] overflow-y-auto pr-1"></div>
+        <div class="lg:col-span-4 card rounded-xl p-4 space-y-2.5">
+          <div class="flex items-center justify-between">
+            <h3 class="text-sm font-bold text-slate-900">Instant-Open Precomputed Library</h3>
+            <span id="cryo-count-badge" class="text-[10px] px-2 py-0.5 rounded bg-blue-50 text-blue-700 border border-blue-200 font-bold">Loading…</span>
+          </div>
+          <div class="flex gap-1.5">
+            <input id="cryo-filter" oninput="filterCryoList()" type="text" placeholder="Filter molecule / target / axis..." class="flex-1 px-2.5 py-1 rounded-md bg-white border border-slate-300 text-[11px] text-slate-800" />
+            <select id="cryo-kind" onchange="filterCryoList()" class="px-2 py-1 rounded-md bg-white border border-slate-300 text-[11px] text-slate-700">
+              <option value="all">All Poses</option>
+              <option value="curated">Flagships</option>
+              <option value="precomputed">Priority BER&lt;100</option>
+            </select>
+          </div>
+          <div id="cryo-list" class="space-y-1.5 max-h-[430px] overflow-y-auto pr-1"></div>
         </div>
         <div class="lg:col-span-8 card rounded-xl p-4 space-y-3">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div>
-              <h3 id="cryo-title" class="text-sm font-bold text-slate-900">Select a structural complex…</h3>
+              <div class="flex items-center gap-2">
+                <h3 id="cryo-title" class="text-sm font-bold text-slate-900">Select a structural complex…</h3>
+                <span id="cryo-cache-badge" class="hidden text-[10px] px-2 py-0.5 rounded font-semibold"></span>
+              </div>
               <p id="cryo-sub" class="text-xs text-blue-700 font-medium"></p>
             </div>
             <div class="flex gap-1.5 text-[11px]">
@@ -433,7 +507,7 @@
           <div class="relative">
             <div id="viewer3d"></div>
             <div class="absolute bottom-2 left-2 bg-slate-900/85 border border-slate-700 rounded-md px-2.5 py-1 text-[10px] text-slate-200 pointer-events-none">
-              Cyan Ghost = Parent · Gold Sticks = TP · Yellow Dashed = ≥120° H-Bonds · Vina Noise Floor ±1.5–2.0 kcal/mol
+              Cyan Ghost = Parent · Gold Sticks = TP / Active Ligand · Yellow Dashed = ≥120° H-Bonds · Vina Noise Floor ±1.5–2.0 kcal/mol
             </div>
           </div>
           <div id="cryo-stats" class="grid grid-cols-2 md:grid-cols-4 gap-2 text-xs"></div>
@@ -561,6 +635,7 @@
         <div class="bg-slate-50 p-2 rounded border border-slate-200"><strong>POST /api/ivive_sandbox</strong> — {"query": "PCMX", "route": "environmental", "yield_pct": 10, "armitage_on": true}</div>
         <div class="bg-slate-50 p-2 rounded border border-slate-200"><strong>GET /api/darkmatter?mz=223.169&amp;ppm=10&amp;tanimoto_tier=novel_ad</strong></div>
         <div class="bg-slate-50 p-2 rounded border border-slate-200"><strong>GET /api/darkmatter/export.csv</strong> — Download filtered NORMAN Suspect List</div>
+        <div class="bg-slate-50 p-2 rounded border border-slate-200"><strong>POST /api/cryoem/dock_live</strong> — {"parent_smiles": "...", "tp_smiles": "...", "target_key": "auto", "mode": "fast"}</div>
       </div>
     </div>
   </div>
@@ -724,7 +799,10 @@
                 </div>
                 <div class="text-[10px] flex justify-between items-center text-slate-500">
                   <span class="font-mono">[M+H]+ ${tp.mz_mh_pos} · ${tp.tp_origin}</span>
-                  <button onclick="loadPreset('${tp.tp_smiles.replace(/'/g, "\\'")}', ${parseFloat(document.getElementById('inp-exp').value)*0.1}, '${tp.tp_origin}')" class="px-2 py-0.5 rounded bg-blue-600 hover:bg-blue-700 text-white font-semibold">Inspect TP</button>
+                  <div class="flex gap-1">
+                    <button onclick="launchLiveDock(lastPredData.canonical_smiles, '${tp.tp_smiles.replace(/'/g, "\\'")}', '${(lastPredData.resolved_name || 'Parent').replace(/'/g, "\\'")} → ${tp.reaction_class}', '${tp.top_amplified_axis}')" class="px-2 py-0.5 rounded bg-indigo-600 hover:bg-indigo-700 text-white font-semibold">🚀 3D</button>
+                    <button onclick="loadPreset('${tp.tp_smiles.replace(/'/g, "\\'")}', ${parseFloat(document.getElementById('inp-exp').value)*0.1}, '${tp.tp_origin}')" class="px-2 py-0.5 rounded bg-blue-600 hover:bg-blue-700 text-white font-semibold">Inspect TP</button>
+                  </div>
                 </div>
               </div>`;
           });
@@ -744,16 +822,19 @@
     }
     function exportDarkMatterCSV() { window.location.href = '/api/darkmatter/export.csv?' + _dmParams(); }
 
-    async function showDmPair(psmi, tsmi, metaText) {
+    function showDmPair(psmi, tsmi, metaText, topAxis = '') {
       document.getElementById('dm-pair-meta').textContent = metaText;
-      const [rp, rt] = await Promise.all([
+      Promise.all([
         fetch('/api/mol_svg?w=240&h=150&smiles=' + encodeURIComponent(psmi)).then(r => r.json()),
         fetch('/api/mol_svg?w=240&h=150&smiles=' + encodeURIComponent(tsmi)).then(r => r.json()),
-      ]);
-      document.getElementById('dm-par-svg').innerHTML = rp.svg;
-      document.getElementById('dm-tp-svg').innerHTML = rt.svg;
+      ]).then(([rp, rt]) => {
+        document.getElementById('dm-par-svg').innerHTML = rp.svg;
+        document.getElementById('dm-tp-svg').innerHTML = rt.svg;
+      });
       const btn = document.getElementById('dm-send-studio');
       btn.classList.remove('hidden'); btn.onclick = () => loadPreset(tsmi, 0.0005, 'environmental');
+      const dbtn = document.getElementById('dm-send-dock');
+      dbtn.classList.remove('hidden'); dbtn.onclick = () => launchLiveDock(psmi, tsmi, metaText.split('|')[0].trim() + ' → TP', topAxis);
     }
 
     async function loadDarkMatter() {
@@ -771,7 +852,7 @@
       }, { responsive: true, displayModeBar: false });
       document.getElementById('plot-dm-volcano').on('plotly_click', ev => {
         const pt = ev.points[0].customdata;
-        showDmPair(pt.psmi, pt.tsmi, `${pt.name} | ${pt.rxn} → ${pt.axis} (Δ=+${pt.delta}, T=${pt.tan}, m/z ${pt.mz_pos})`);
+        showDmPair(pt.psmi, pt.tsmi, `${pt.name} | ${pt.rxn} → ${pt.axis} (Δ=+${pt.delta}, T=${pt.tan}, m/z ${pt.mz_pos})`, pt.axis);
       });
 
       const tb = document.getElementById('tbody-dm'); tb.innerHTML = '';
@@ -779,7 +860,7 @@
         const isT1 = r.ms_external_hrms_flag === true || r.ms_external_hrms_flag === 'True';
         const berStr = r.ber_tp_u95 ? `BER=${Number(r.ber_tp_u95).toFixed(1)}` : (isT1 ? 'Tier-1' : 'Tier-2');
         const tr = document.createElement('tr'); tr.className = 'hover:bg-blue-50/40 cursor-pointer';
-        tr.onclick = () => showDmPair(r.parent_smiles, r.tp_smiles, `${r.parent_name} | ${r.reaction_class} → ${r.top_amplified_axis} (Δ=+${Number(r.max_delta_pac50).toFixed(2)})`);
+        tr.onclick = () => showDmPair(r.parent_smiles, r.tp_smiles, `${r.parent_name} | ${r.reaction_class} → ${r.top_amplified_axis} (Δ=+${Number(r.max_delta_pac50).toFixed(2)})`, r.top_amplified_axis);
         tr.innerHTML = `
           <td class="py-2 px-3 font-semibold text-slate-900 max-w-[180px] truncate" title="${r.parent_name}">${r.parent_name}</td>
           <td class="py-2 px-3 text-slate-600">${r.reaction_class} <span class="text-[10px] text-slate-400">(${r.tp_origin})</span></td>
@@ -788,7 +869,7 @@
           <td class="py-2 px-3 font-mono text-emerald-700">${Number(r.tp_max_tanimoto_to_axis_actives||0).toFixed(2)}</td>
           <td class="py-2 px-3 font-mono text-slate-700">${Number(r.mz_mh_pos||0).toFixed(4)} / ${Number(r.tp_logp||0).toFixed(1)}</td>
           <td class="py-2 px-3 text-[11px]">${isT1?'<span class="px-1.5 py-0.5 rounded bg-rose-50 text-rose-700 border border-rose-200 font-bold">T1</span> ':'<span class="px-1.5 py-0.5 rounded bg-amber-50 text-amber-800 border border-amber-200 font-bold">T2</span> '}<span class="text-slate-600">${berStr}</span></td>
-          <td class="py-2 px-3"><button onclick="event.stopPropagation(); loadPreset('${String(r.tp_smiles).replace(/'/g, "\\'")}', ${Number(r.seem3_u95_mgkgday||0.0005)*0.1}, '${r.tp_origin}')" class="px-2 py-0.5 rounded bg-blue-600 hover:bg-blue-700 text-white text-[11px] font-semibold">Studio</button></td>`;
+          <td class="py-2 px-3 whitespace-nowrap space-x-1"><button onclick="event.stopPropagation(); loadPreset('${String(r.tp_smiles).replace(/'/g, "\\'")}', ${Number(r.seem3_u95_mgkgday||0.0005)*0.1}, '${r.tp_origin}')" class="px-2 py-0.5 rounded bg-blue-600 hover:bg-blue-700 text-white text-[11px] font-semibold">Studio</button><button onclick="event.stopPropagation(); launchLiveDock('${String(r.parent_smiles).replace(/'/g, "\\'")}', '${String(r.tp_smiles).replace(/'/g, "\\'")}', '${String(r.parent_name).replace(/'/g, "\\'")} → TP', '${r.top_amplified_axis}')" class="px-2 py-0.5 rounded bg-indigo-600 hover:bg-indigo-700 text-white text-[11px] font-semibold">3D</button></td>`;
         tb.appendChild(tr);
       });
     }
@@ -854,31 +935,120 @@
       }, { responsive: true, displayModeBar: false });
     }
 
+    let allCryoPoses = [];
     async function loadCryoList() {
       const d = await (await fetch('/api/cryoem/list')).json();
+      allCryoPoses = d.poses || [];
+      document.getElementById('cryo-count-badge').textContent = `${allCryoPoses.length} Instant Complexes`;
+      filterCryoList();
+      if (allCryoPoses.length > 3 && !currentPose) loadCryoPose(3);
+    }
+
+    function filterCryoList() {
+      const q = (document.getElementById('cryo-filter')?.value || '').toLowerCase();
+      const kind = document.getElementById('cryo-kind')?.value || 'all';
       const box = document.getElementById('cryo-list'); box.innerHTML = '';
-      d.poses.forEach(p => {
+      const filtered = allCryoPoses.filter(p => {
+        if (kind === 'curated' && p.source_kind === 'precomputed') return false;
+        if (kind === 'precomputed' && p.source_kind !== 'precomputed') return false;
+        if (q && !`${p.pair_label} ${p.target_cryoem} ${p.predicted_axis} ${p.tier}`.toLowerCase().includes(q)) return false;
+        return true;
+      });
+      filtered.forEach(p => {
         const div = document.createElement('button');
         div.className = 'w-full text-left p-2.5 rounded-lg bg-slate-50 hover:bg-blue-50 border border-slate-200 transition';
         div.onclick = () => loadCryoPose(p.idx);
+        const badgeCls = p.source_kind === 'curated_v31' ? 'bg-blue-50 text-blue-700 border border-blue-200' : (p.source_kind === 'precomputed' ? 'bg-emerald-50 text-emerald-700 border border-emerald-200' : 'bg-slate-200 text-slate-700');
         div.innerHTML = `
-          <div class="flex justify-between items-center"><span class="text-xs font-bold text-slate-900 truncate pr-2">${p.pair_label}</span><span class="text-[10px] px-1.5 py-0.5 rounded font-mono ${p.idx<4?'bg-blue-50 text-blue-700 border border-blue-200':'bg-slate-200 text-slate-700'}">${p.target_cryoem}</span></div>
+          <div class="flex justify-between items-center"><span class="text-xs font-bold text-slate-900 truncate pr-2">${p.pair_label}</span><span class="text-[10px] px-1.5 py-0.5 rounded font-mono ${badgeCls}">${p.target_cryoem}</span></div>
           <div class="text-[11px] text-slate-500 mt-1 flex justify-between"><span>ΔΔG: <strong class="${p.vina_ddg<0?'text-emerald-700':'text-slate-600'}">${p.vina_ddg}</strong> kcal/mol</span><span>Geom. HB: <strong class="text-amber-700">${p.strict_parent_hbonds}→${p.strict_tp_hbonds}</strong></span></div>`;
         box.appendChild(div);
       });
-      loadCryoPose(3);
+    }
+
+    function _renderPoseData(d) {
+      currentPose = d;
+      document.getElementById('cryo-title').textContent = `${d.pair_label} — Human ${d.target_cryoem}`;
+      document.getElementById('cryo-sub').textContent = `Axis: ${d.predicted_axis} | ≥120° Geometric H-Bonds: ${d.strict_tp_hb_details || 'Hydrophobic cavity fit'}`;
+      const cBadge = document.getElementById('cryo-cache-badge');
+      if (d.live) {
+        cBadge.classList.remove('hidden');
+        cBadge.className = d.cache_hit ? 'text-[10px] px-2 py-0.5 rounded font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200' : 'text-[10px] px-2 py-0.5 rounded font-semibold bg-indigo-50 text-indigo-700 border border-indigo-200';
+        cBadge.textContent = d.cache_hit ? `⚡ Cache Hit (${d.elapsed_s}s, exh=${d.exhaustiveness})` : `Live Vina (${d.elapsed_s}s, exh=${d.exhaustiveness})`;
+      } else {
+        cBadge.classList.remove('hidden');
+        cBadge.className = 'text-[10px] px-2 py-0.5 rounded font-semibold bg-blue-50 text-blue-700 border border-blue-200';
+        cBadge.textContent = `${d.tier || 'Precomputed'} (exh=${d.exhaustiveness || 16})`;
+      }
+
+      const alertEl = document.getElementById('cryo-rigor-alert');
+      const notes = [d.routing_note, d.guardrail_note].filter(Boolean);
+      if (notes.length) {
+        alertEl.classList.remove('hidden');
+        alertEl.className = d.phenotypic_warning || d.guardrail_note ? 'rounded-lg px-3 py-2 text-[11px] border bg-amber-50 border-amber-200 text-amber-900' : 'rounded-lg px-3 py-2 text-[11px] border bg-blue-50 border-blue-200 text-blue-900';
+        alertEl.textContent = notes.join(' | ');
+      } else {
+        alertEl.classList.add('hidden');
+      }
+
+      const dgLabel = d.has_tp === false ? `${d.vina_dg_tp} kcal/mol` : `${d.vina_dg_parent} → ${d.vina_dg_tp}`;
+      document.getElementById('cryo-stats').innerHTML = `
+        <div class="bg-slate-50 border border-slate-200 rounded-lg p-2.5"><div class="text-slate-500 text-[10px]">Vina ΔG (kcal/mol)</div><div class="font-bold text-slate-900 font-mono">${dgLabel}</div></div>
+        <div class="bg-slate-50 border border-slate-200 rounded-lg p-2.5"><div class="text-slate-500 text-[10px]">ΔΔG (Vina ±1.5–2.0 Noise)</div><div class="font-bold font-mono ${Math.abs(d.vina_ddg)>=1.5?'text-rose-700':'text-amber-700'}">${d.vina_ddg} kcal/mol</div></div>
+        <div class="bg-slate-50 border border-slate-200 rounded-lg p-2.5"><div class="text-slate-500 text-[10px]">≥120° Geometric H-Bonds</div><div class="font-bold text-emerald-700 font-mono">${d.has_tp === false ? d.strict_tp_hbonds : `${d.strict_parent_hbonds} → ${d.strict_tp_hbonds}`}</div></div>
+        <div class="bg-slate-50 border border-slate-200 rounded-lg p-2.5"><div class="text-slate-500 text-[10px]">Hydrophobic Pocket Res.</div><div class="font-bold text-blue-700 font-mono">${d.has_tp === false ? d.tp_hydrophobic_res : `${d.parent_hydrophobic_res} → ${d.tp_hydrophobic_res}`}</div></div>`;
+      render3DMol();
     }
 
     async function loadCryoPose(idx) {
-      currentPose = await (await fetch('/api/cryoem/pose/' + idx)).json();
-      document.getElementById('cryo-title').textContent = `${currentPose.pair_label} — Human ${currentPose.target_cryoem}`;
-      document.getElementById('cryo-sub').textContent = `Axis: ${currentPose.predicted_axis} | ≥120° Geometric H-Bonds: ${currentPose.strict_tp_hb_details || 'Hydrophobic cavity fit'}`;
-      document.getElementById('cryo-stats').innerHTML = `
-        <div class="bg-slate-50 border border-slate-200 rounded-lg p-2.5"><div class="text-slate-500 text-[10px]">Parent → TP Vina ΔG</div><div class="font-bold text-slate-900 font-mono">${currentPose.vina_dg_parent} → ${currentPose.vina_dg_tp}</div></div>
-        <div class="bg-slate-50 border border-slate-200 rounded-lg p-2.5"><div class="text-slate-500 text-[10px]">ΔΔG (Vina ±1.5–2.0 Noise)</div><div class="font-bold font-mono ${Math.abs(currentPose.vina_ddg)>=1.5?'text-rose-700':'text-amber-700'}">${currentPose.vina_ddg} kcal/mol</div></div>
-        <div class="bg-slate-50 border border-slate-200 rounded-lg p-2.5"><div class="text-slate-500 text-[10px]">≥120° Geometric H-Bonds</div><div class="font-bold text-emerald-700 font-mono">${currentPose.strict_parent_hbonds} → ${currentPose.strict_tp_hbonds}</div></div>
-        <div class="bg-slate-50 border border-slate-200 rounded-lg p-2.5"><div class="text-slate-500 text-[10px]">Hydrophobic Pocket Res.</div><div class="font-bold text-blue-700 font-mono">${currentPose.parent_hydrophobic_res} → ${currentPose.tp_hydrophobic_res}</div></div>`;
-      render3DMol();
+      const d = await (await fetch('/api/cryoem/pose/' + idx)).json();
+      _renderPoseData(d);
+    }
+
+    async function runLiveDocking(overrideOpts = null) {
+      const btn = document.getElementById('btn-live-dock');
+      btn.textContent = 'Docking…'; btn.disabled = true;
+      try {
+        const body = {
+          parent_smiles: overrideOpts?.parent_smiles ?? document.getElementById('live-par-smi').value,
+          tp_smiles: overrideOpts?.tp_smiles ?? document.getElementById('live-tp-smi').value,
+          pair_label: overrideOpts?.pair_label ?? '',
+          target_key: overrideOpts?.target_key ?? document.getElementById('live-target').value,
+          mode: overrideOpts?.mode ?? document.getElementById('live-mode').value,
+          top_axis: overrideOpts?.top_axis ?? '',
+          axis_probs: overrideOpts?.axis_probs ?? null,
+        };
+        const resp = await fetch('/api/cryoem/dock_live', {
+          method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(body),
+        });
+        const d = await resp.json();
+        if (d.error) { alert(d.error); return; }
+        _renderPoseData(d);
+      } finally {
+        btn.textContent = '🚀 Dock'; btn.disabled = false;
+      }
+    }
+
+    function launchLiveDock(psmi, tsmi, label, topAxis = '', axisProbs = null) {
+      document.getElementById('live-par-smi').value = psmi || '';
+      document.getElementById('live-tp-smi').value = tsmi || '';
+      document.getElementById('live-target').value = 'auto';
+      switchTab('cryoem');
+      runLiveDocking({ parent_smiles: psmi, tp_smiles: tsmi || '', pair_label: label, target_key: 'auto', mode: 'fast', top_axis: topAxis, axis_probs: axisProbs });
+    }
+
+    function launchLiveDockFromPred() {
+      if (!lastPredData) return;
+      const probs = {};
+      (lastPredData.axes || []).forEach(a => { probs[a.axis] = a.prob_active; });
+      const topTp = (lastPredData.simulated_tps || []).find(t => t.is_bioactivated) || (lastPredData.simulated_tps || [])[0];
+      launchLiveDock(
+        lastPredData.canonical_smiles,
+        topTp ? topTp.tp_smiles : '',
+        (lastPredData.resolved_name || 'Molecule') + (topTp ? ` → ${topTp.reaction_class}` : ''),
+        lastPredData.top_axis,
+        probs
+      );
     }
 
     function render3DMol() {
@@ -894,7 +1064,7 @@
         viewer3d.addLabel(ar.res, { position: { chain: ar.chain, resi: ar.resi }, fontSize: 11, fontColor: '#F8FAFC', backgroundColor: '#1E293B', backgroundOpacity: 0.8, inFront: true }, { model: mRec });
       });
 
-      if (showParent) {
+      if (showParent && currentPose.has_tp !== false) {
         const mPar = viewer3d.addModel(currentPose.parent_pdb, 'pdb');
         mPar.setStyle({}, { stick: { radius: 0.14, color: '#38BDF8', opacity: 0.52 } });
       }

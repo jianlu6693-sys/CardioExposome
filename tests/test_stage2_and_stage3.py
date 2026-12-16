@@ -120,3 +120,35 @@ def test_dual_stream_gnn_end_to_end_smoke(tmp_path: Path) -> None:
     assert len(metrics["checkpoints"]) == 2
     assert (tmp_path / "stage3_gnn" / "dual_stream_metrics_split_scaffold.json").exists()
     assert (tmp_path / "stage3_gnn" / "dual_stream_split_scaffold_m0.pt").exists()
+
+
+def test_three_layer_live_docking_catalog_and_guardrails() -> None:
+    from src.stage3_modeling.live_docking import (
+        RECEPTOR_CATALOG,
+        dock_single_or_pair,
+        resolve_target_for_compound,
+    )
+
+    assert len(RECEPTOR_CATALOG) == 9
+    for cfg in RECEPTOR_CATALOG.values():
+        assert (REPO_ROOT / cfg["receptor_path"]).exists(), f"Missing receptor: {cfg['receptor_path']}"
+
+    # Phenotypic endpoint must raise phenotypic_warning=True and route to best direct receptor
+    rec_cfg, note, pheno_warn = resolve_target_for_compound(
+        requested_target="auto",
+        top_axis="mito_mmp",
+        axis_probs={"vegfr_angiogenesis": 0.91, "herg": 0.42},
+    )
+    assert pheno_warn is True
+    assert rec_cfg["key"] == "VEGFR2_4ASD"
+    assert "phenotypic" in note.lower()
+
+    # Guardrail check: rigid tetraiododiphenyl ether (MW ~ 705.6 > 700 Da, RotBonds=2) clamps exh=16 -> exh=4 quickly
+    res = dock_single_or_pair(
+        parent_smiles="Oc1c(I)cc(Oc2c(I)cc(I)cc2I)cc1I",
+        target_key="TRbeta_3GWS",
+        mode="publication",
+    )
+    assert res["exhaustiveness"] == 4
+    assert "guardrail" in res["guardrail_note"].lower()
+    assert res["receptor_pdb"] and res["tp_pdb"]

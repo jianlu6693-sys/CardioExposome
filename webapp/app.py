@@ -38,6 +38,11 @@ if str(REPO_ROOT) not in sys.path:
 
 from src.stage2_tp_darkmatter.generate_tps import CURATED_REACTION_RULES
 from src.stage3_modeling.featurizers import compute_global_physchem
+from src.stage3_modeling.live_docking import (
+    RECEPTOR_CATALOG,
+    dock_single_or_pair,
+    pdbqt_text_to_pdb,
+)
 from src.stage3_modeling.train_dual_stream_gnn import (
     CardiotoxGraphDataset,
     DualStreamCardiotoxNet,
@@ -585,6 +590,9 @@ def _load_dock_df() -> pd.DataFrame:
                 tgt = str(r["target_cryoem"])
                 pdb_id = tgt.split("_")[-1]
                 rows.append({
+                    "source_kind": "curated_v31",
+                    "tier": "Flagship v3.1",
+                    "exhaustiveness": 16,
                     "source_dir": "stage3_structural_docking_v31",
                     "rec_file": f"receptor_{pdb_id}.pdbqt",
                     "par_file": f"pose_{i:02d}_{tgt}_parent.pdbqt",
@@ -608,6 +616,9 @@ def _load_dock_df() -> pd.DataFrame:
         for i, r in leg_df.iterrows():
             tgt = str(r["target_cryoem"])
             rows.append({
+                "source_kind": "curated_legacy",
+                "tier": "Curated Panel",
+                "exhaustiveness": 16,
                 "source_dir": "stage3_structural_docking",
                 "rec_file": f"receptor_{tgt}.pdbqt",
                 "par_file": f"pose_{i:02d}_{tgt}_parent.pdbqt",
@@ -626,6 +637,37 @@ def _load_dock_df() -> pd.DataFrame:
                 "tp_hydrophobic_res": int(r.get("tp_hydrophobic_res", 0)),
                 "tp_hydrophobic_pocket": str(r.get("tp_hydrophobic_pocket", "")),
             })
+        pre_p = REPO_ROOT / "outputs" / "stage3_structural_docking_v31" / "precomputed_priority_library.json"
+        if pre_p.exists():
+            pre_obj = json.loads(pre_p.read_text(encoding="utf-8"))
+            for pr in pre_obj.get("complexes", []):
+                rows.append({
+                    "source_kind": "precomputed",
+                    "tier": str(pr.get("tier", "Priority")),
+                    "exhaustiveness": int(pr.get("exhaustiveness", 16)),
+                    "source_dir": "precomputed_json",
+                    "pair_label": str(pr["pair_label"]),
+                    "target_cryoem": str(pr["target_cryoem"]),
+                    "reaction_class": str(pr.get("reaction_class", "")),
+                    "predicted_axis": str(pr.get("predicted_axis", "")),
+                    "vina_dg_parent_kcal": float(pr["vina_dg_parent_kcal"]),
+                    "vina_dg_tp_kcal": float(pr["vina_dg_tp_kcal"]),
+                    "vina_ddg_tp_minus_parent": float(pr["vina_ddg_tp_minus_parent"]),
+                    "strict_parent_hbonds": int(pr.get("strict_parent_hbonds", 0)),
+                    "strict_tp_hbonds": int(pr.get("strict_tp_hbonds", 0)),
+                    "strict_tp_hb_details": str(pr.get("strict_tp_hb_details", "")),
+                    "parent_hydrophobic_res": int(pr.get("parent_hydrophobic_res", 0)),
+                    "tp_hydrophobic_res": int(pr.get("tp_hydrophobic_res", 0)),
+                    "tp_hydrophobic_pocket": str(pr.get("routing_note", "")),
+                    "phenotypic_warning": bool(pr.get("phenotypic_warning", False)),
+                    "routing_note": str(pr.get("routing_note", "")),
+                    "parent_smiles": str(pr.get("parent_smiles", "")),
+                    "tp_smiles": str(pr.get("tp_smiles", "")),
+                    "hbonds_3d_pre": pr.get("hbonds_3d", []),
+                    "anchor_residues_pre": pr.get("anchor_residues", []),
+                    "parent_pdbqt_m1": str(pr.get("parent_pdbqt_m1", "")),
+                    "tp_pdbqt_m1": str(pr.get("tp_pdbqt_m1", "")),
+                })
         _DOCK_DF = pd.DataFrame(rows)
     return _DOCK_DF
 
@@ -997,6 +1039,11 @@ def api_darkmatter_export():
     )
 
 
+@app.route("/api/cryoem/receptors")
+def api_cryoem_receptors():
+    return jsonify({"receptors": list(RECEPTOR_CATALOG.values())})
+
+
 @app.route("/api/cryoem/list")
 def api_cryoem_list():
     df = _load_dock_df()
@@ -1004,6 +1051,9 @@ def api_cryoem_list():
     for idx, r in df.iterrows():
         rows.append({
             "idx": int(idx),
+            "source_kind": str(r.get("source_kind", "curated_legacy")),
+            "tier": str(r.get("tier", "Curated")),
+            "exhaustiveness": int(r.get("exhaustiveness", 16)),
             "pair_label": str(r["pair_label"]),
             "target_cryoem": str(r["target_cryoem"]),
             "reaction_class": str(r["reaction_class"]),
@@ -1019,7 +1069,7 @@ def api_cryoem_list():
             "tp_hydrophobic_res": int(r.get("tp_hydrophobic_res", 0)),
             "tp_hydrophobic_pocket": str(r.get("tp_hydrophobic_pocket", "")),
         })
-    return jsonify({"poses": rows})
+    return jsonify({"poses": rows, "receptors": list(RECEPTOR_CATALOG.values())})
 
 
 def _extract_3d_geom_hbonds(rec_path: Path, tp_path: Path, center: np.ndarray) -> Tuple[List[Dict[str, Any]], List[Dict[str, Any]]]:
@@ -1127,6 +1177,52 @@ def api_cryoem_pose(idx: int):
         return jsonify({"error": "Invalid pose index"}), 404
     r = df.iloc[idx]
     tgt = str(r["target_cryoem"])
+
+    if str(r.get("source_kind", "")) == "precomputed":
+        rec_cfg = RECEPTOR_CATALOG[tgt]
+        rec_path = REPO_ROOT / rec_cfg["receptor_path"]
+        par_txt = str(r["parent_pdbqt_m1"])
+        tp_txt = str(r["tp_pdbqt_m1"])
+        coords = []
+        for ln in tp_txt.splitlines():
+            if ln.startswith(("ATOM", "HETATM")):
+                try:
+                    coords.append([float(ln[30:38]), float(ln[38:46]), float(ln[46:54])])
+                except ValueError:
+                    continue
+        center = np.mean(coords, axis=0) if coords else np.array(rec_cfg["center"], dtype=float)
+        rec_text = rec_path.read_text(encoding="utf-8", errors="ignore")
+        return jsonify({
+            "idx": idx,
+            "live": False,
+            "source_kind": "precomputed",
+            "tier": str(r.get("tier", "Priority")),
+            "exhaustiveness": int(r.get("exhaustiveness", 16)),
+            "pair_label": str(r["pair_label"]),
+            "parent_smiles": str(r.get("parent_smiles", "")),
+            "tp_smiles": str(r.get("tp_smiles", "")),
+            "has_tp": True,
+            "target_cryoem": tgt,
+            "target_label": rec_cfg["label"],
+            "predicted_axis": str(r["predicted_axis"]),
+            "routing_note": str(r.get("routing_note", "")),
+            "phenotypic_warning": bool(r.get("phenotypic_warning", False)),
+            "vina_dg_parent": round(float(r["vina_dg_parent_kcal"]), 2),
+            "vina_dg_tp": round(float(r["vina_dg_tp_kcal"]), 2),
+            "vina_ddg": round(float(r["vina_ddg_tp_minus_parent"]), 2),
+            "strict_parent_hbonds": int(r.get("strict_parent_hbonds", 0)),
+            "strict_tp_hbonds": int(r.get("strict_tp_hbonds", 0)),
+            "strict_tp_hb_details": str(r.get("strict_tp_hb_details", "")),
+            "parent_hydrophobic_res": int(r.get("parent_hydrophobic_res", 0)),
+            "tp_hydrophobic_res": int(r.get("tp_hydrophobic_res", 0)),
+            "hbonds_3d": r.get("hbonds_3d_pre", []),
+            "anchor_residues": r.get("anchor_residues_pre", []),
+            "receptor_pdb": pdbqt_text_to_pdb(rec_text, center=center, radius=15.0),
+            "parent_pdb": pdbqt_text_to_pdb(par_txt),
+            "tp_pdb": pdbqt_text_to_pdb(tp_txt),
+            "cache_hit": True,
+        })
+
     dock_dir = REPO_ROOT / "outputs" / str(r["source_dir"])
     tp_path = dock_dir / str(r["tp_file"])
     par_path = dock_dir / str(r["par_file"])
@@ -1147,6 +1243,11 @@ def api_cryoem_pose(idx: int):
 
     return jsonify({
         "idx": idx,
+        "live": False,
+        "source_kind": str(r.get("source_kind", "curated_legacy")),
+        "tier": str(r.get("tier", "Curated")),
+        "exhaustiveness": 16,
+        "has_tp": True,
         "pair_label": str(r["pair_label"]),
         "target_cryoem": tgt,
         "predicted_axis": str(r["predicted_axis"]),
@@ -1164,6 +1265,66 @@ def api_cryoem_pose(idx: int):
         "parent_pdb": _pdbqt_to_pdb_clean(par_path),
         "tp_pdb": _pdbqt_to_pdb_clean(tp_path),
     })
+
+
+@app.route("/api/cryoem/dock_live", methods=["POST"])
+def api_cryoem_dock_live():
+    body = request.get_json(force=True, silent=True) or {}
+    raw_par = str(body.get("parent_smiles") or body.get("smiles") or "").strip()
+    raw_tp = str(body.get("tp_smiles") or "").strip()
+    if not raw_par:
+        return jsonify({"error": "Please enter a Parent SMILES or compound name."}), 400
+
+    p_smi, p_name = _resolve_molecule_input(raw_par)
+    if p_smi is None:
+        return jsonify({"error": f"Could not resolve '{raw_par}' as a valid SMILES or known name."}), 400
+    t_smi = ""
+    if raw_tp:
+        t_res, _ = _resolve_molecule_input(raw_tp)
+        t_smi = t_res or raw_tp
+        if Chem.MolFromSmiles(t_smi) is None:
+            return jsonify({"error": f"Invalid TP SMILES: '{raw_tp}'."}), 400
+
+    top_axis = str(body.get("top_axis") or "").strip()
+    axis_probs = body.get("axis_probs")
+    target_key = str(body.get("target_key") or "auto").strip()
+    mode = str(body.get("mode") or "fast").strip()
+    pair_label = str(body.get("pair_label") or "").strip()
+
+    # If user didn't pass axis scores and selected Auto-Routing, run lightweight D-MPNN inference!
+    if target_key == "auto" and not top_axis and not axis_probs:
+        try:
+            probs, hurdle, _, _ = predict_smiles_batch([t_smi or p_smi])
+            cls_probs = {c: float(probs[0, i]) for i, c in enumerate(_CLS_COLS)}
+            axis_probs = cls_probs
+            top_axis = max(
+                ((c, float(hurdle[0, i])) for i, c in enumerate(_REG_COLS)),
+                key=lambda kv: kv[1],
+            )[0]
+        except Exception:
+            pass
+
+    if not pair_label:
+        lbl_p = p_name or (p_smi[:18] + ("…" if len(p_smi) > 18 else ""))
+        pair_label = f"{lbl_p} → TP (Live)" if t_smi else f"{lbl_p} (Live Single)"
+
+    try:
+        res = dock_single_or_pair(
+            parent_smiles=p_smi,
+            tp_smiles=t_smi or None,
+            pair_label=pair_label,
+            target_key=target_key,
+            mode=mode,
+            top_axis=top_axis,
+            axis_probs=axis_probs,
+        )
+        return jsonify(res)
+    except ValueError as ve:
+        return jsonify({"error": str(ve)}), 400
+    except RuntimeError as re_err:
+        return jsonify({"error": str(re_err)}), 503
+    except Exception as exc:
+        return jsonify({"error": f"Live docking failed: {exc}"}), 500
 
 
 @app.route("/api/zebrafish")
