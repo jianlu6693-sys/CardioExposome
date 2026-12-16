@@ -1,0 +1,21 @@
+rule_idx,rule_id,reaction_class,tp_origin,step_tier,smarts,description
+1,env_ppd_to_quinone,quinone_oxidation,environmental,1,[c:1]1([N;H1:7])[cH:2][cH:3][c:4]([N;H1:8])[cH:5][cH:6]1>>[C:1]1(=O)[C:2]=[C:3]([N:7])[C:4](=O)[C:5]=[C:6]1[N:8],"Ozonation/autoxidation of p-phenylenediamines (e.g., 6PPD -> 6PPD-quinone paradigm)"
+2,env_chlorination_phenol_ortho,disinfection_chlorination,environmental,1,[c:1]([OH:7]):[cH1:2]:[c:3]>>[c:1]([OH:7]):[c:2](Cl):[c:3],Drinking water chlorination ortho to phenolic OH (disinfection byproduct formation)
+3,env_chlorination_phenol_para,disinfection_chlorination,environmental,1,[c:1]([OH:7]):[c:2]:[c:3]:[cH1:4]:[c:5]:[c:6]>>[c:1]([OH:7]):[c:2]:[c:3]:[c:4](Cl):[c:5]:[c:6],Drinking water chlorination para to phenolic OH
+4,env_thiophosphate_to_oxon,desulfuration_oxon,environmental,1,[P:1](=[S:2])([O:3])([O:4])[O:5]>>[P:1](=O)([O:3])([O:4])[O:5],"Oxidative desulfuration of phosphorothioates in water/air (e.g., Chlorpyrifos -> Chlorpyrifos-oxon)"
+5,env_ester_hydrolysis,hydrolysis,environmental,1,[C:1](=[O:2])[O:3][C:4]>>[C:1](=[O:2])[OH:3],"Abiotic/microbial ester hydrolysis (e.g., phthalate diester -> monoester)"
+6,env_chlorination_aniline_ortho,disinfection_chlorination,environmental,1,"[c:1]([N;H2,H1:7]):[cH1:2]:[c:3]>>[c:1]([N:7]):[c:2](Cl):[c:3]",Water chlorination ortho to aromatic amine/aniline forming chloroaniline DBP
+7,env_ozonation_n_oxide,ozonation_oxidation,environmental,1,[NX3;H0;!$(NC=O);!$(N=O):1]([C:2])([C:3])[C:4]>>[N+:1]([O-])([C:2])([C:3])[C:4],Drinking/wastewater ozonation of tertiary aliphatic amines to N-oxides
+8,env_photolysis_aryl_cl_to_oh,photolysis_hydroxylation,environmental,1,[c:1][Cl]>>[c:1][OH],Aquatic photohydrolysis replacing aryl-Cl with phenolic OH in sunlit surface waters
+9,env_sulfoxidation,sulfoxidation,environmental,1,[#6:1][SX2:2][#6:3]>>[#6:1][S:2](=O)[#6:3],Abiotic/photochemical S-oxidation of thioether pesticides/pollutants to sulfoxides
+10,cyp_thiophosphate_to_oxon,desulfuration_oxon,human_hepatic,1,[P:1](=[S:2])([O:3])([O:4])[O:5]>>[P:1](=O)([O:3])([O:4])[O:5],Hepatic CYP450 oxidative desulfuration (P=S -> P=O oxon activation)
+11,cyp_o_demethylation_aryl,o_dealkylation,human_hepatic,1,[c:1][O:2][CH3]>>[c:1][OH:2],CYP450 aryl O-demethylation unmasking phenolic OH
+12,cyp_n_demethylation,n_dealkylation,human_hepatic,1,[NX3;!$(NC=O):1][CH3]>>[N:1],CYP450 N-demethylation of methylamines (industrial/PPCP hepatic activation)
+13,cyp_aromatic_hydroxylation,aromatic_hydroxylation,human_hepatic,1,[cH1:1]1:[c:2]:[c:3]:[c:4]:[c:5]:[c:6]:1>>[c:1](O)1:[c:2]:[c:3]:[c:4]:[c:5]:[c:6]:1,CYP450 aromatic ring hydroxylation (PAH/aryl -> phenol)
+14,cyp_benzylic_hydroxylation,benzylic_hydroxylation,human_hepatic,1,[c:1][CH3:2]>>[c:1][CH2:2]O,CYP450 benzylic methyl hydroxylation (alkylaromatics/dinitrotoluenes -> benzyl alcohols)
+15,cyp_aniline_n_hydroxylation,n_hydroxylation,human_hepatic,1,[c:1][NH2:2]>>[c:1][NH:2]O,CYP1A2 N-hydroxylation of aromatic amines forming redox-active hydroxylamines
+16,cyp_s_oxidation,sulfoxidation,human_hepatic,1,[#6:1][SX2:2][#6:3]>>[#6:1][S:2](=O)[#6:3],Hepatic CYP450/FMO S-oxidation of thioethers to sulfoxides
+17,cyp_alkene_epoxidation,epoxidation,human_hepatic,1,"[CH1,CH2:1]=[CH1,CH2:2]>>[C:1]1O[C:2]1",CYP450 alkene epoxidation forming electrophilic oxirane
+18,cyp_ester_hydrolysis,esterase_hydrolysis,human_hepatic,1,[C:1](=[O:2])[O:3][C:4]>>[C:1](=[O:2])[OH:3],"Hepatic/plasma carboxylesterase hydrolysis (e.g., DEHP -> MEHP)"
+19,step2_hydroquinone_to_p_quinone,quinone_oxidation,human_hepatic,2,[c:1]([OH:7]):[cH:2]:[cH:3]:[c:4]([OH:8]):[cH:5]:[cH:6]>>[C:1](=O)1[C:2]=[C:3][C:4](=O)[C:5]=[C:6]1,Two-electron oxidation of hydroquinone to reactive para-quinone
+20,step2_catechol_to_o_quinone,quinone_oxidation,human_hepatic,2,[c:1]([OH:7]):[c:2]([OH:8]):[cH:3]:[cH:4]:[cH:5]:[cH:6]>>[C:1](=O)1[C:2](=O)[C:3]=[C:4][C:5]=[C:6]1,Two-electron oxidation of catechol to reactive ortho-quinone

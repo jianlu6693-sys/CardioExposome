@@ -1,0 +1,17 @@
+{
+  "n_all_amplified": 13064,
+  "n_inactive_parent_to_active_tp_switch": 10541,
+  "pct_inactive_to_active_switch": 80.69,
+  "n_on_4_r2_le0_axes": 7043,
+  "pct_on_4_r2_le0_axes": 53.91,
+  "n_tier1_total": 1284,
+  "tier1_blood_exposome_count": 770,
+  "tier1_norman_susdat_count": 1284,
+  "tier1_both_blood_and_susdat": 770,
+  "tier1_source_value_counts": {
+    "blood_exposome_matched;epa_comptox_toxcast_registered;norman_susdat_2025": 497,
+    "norman_susdat_2025": 480,
+    "blood_exposome_matched;norman_susdat_2025": 273,
+    "epa_comptox_toxcast_registered;norman_susdat_2025": 34
+  }
+}

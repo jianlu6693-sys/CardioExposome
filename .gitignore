@@ -1,0 +1,46 @@
+# Python & OS caches
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.ipynb_checkpoints/
+*.log
+*.tmp
+*.bak
+.DS_Store
+Thumbs.db
+
+# Raw & interim multi-GB chemical/ToxCast dumps
+data/raw/
+data/interim/
+data/processed/*
+!data/processed/cardiotox_v3_19axis_splits.csv
+!data/processed/cardiotox_v3_19axis_summary.json
+
+# Large intermediate & figure output folders (whitelist only final v3.1 results + WebApp assets)
+outputs/*
+!outputs/stage3_v3_19axis/
+!outputs/stage4_v3_19axis_84k/
+!outputs/stage3_structural_docking/
+!outputs/stage3_structural_docking_v31/
+!outputs/stage5_zebrafish_external/
+!outputs/v3_rebuttal_audit/
+!outputs/referee_rebuttal_audit/
+!outputs/supplementary/
+!outputs/stage5_nhanes_10cycle/
+outputs/stage5_nhanes_10cycle/*
+!outputs/stage5_nhanes_10cycle/*.json
+
+# Archives & local manuscript submission figure bundles
+*.zip
+*.tar.gz
+*.rar
+publication_package/
+
+# STRICT EXCLUSION: Exclude all figure-plotting scripts from GitHub upload
+scripts/nature_art_style.py
+scripts/build_art_fig*.py
+scripts/build_art_ed_figs_*.py
+scripts/build_nature_golden_figures.py
+scripts/generate_nature_figures*.py
+scripts/generate_extended_fig*.py

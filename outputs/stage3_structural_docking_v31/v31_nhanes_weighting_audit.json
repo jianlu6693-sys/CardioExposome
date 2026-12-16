@@ -1,0 +1,66 @@
+{
+  "v31_ohpah_weights": {
+    "URX_1OHNAP": 0.1086,
+    "URX_2OHNAP": 0.1387,
+    "URX_3OHFLU": 0.1579,
+    "URX_2OHFLU": 0.1785,
+    "URX_1OHPHE": 0.1691,
+    "URX_1OHPYR": 0.2471
+  },
+  "equal_weight_cvd_cox": {
+    "beta": 0.1678,
+    "se": 0.0743,
+    "HR": 1.1827,
+    "CI_95_low": 1.0224,
+    "CI_95_high": 1.3681,
+    "p_value": 0.02396
+  },
+  "v31_model_weighted_cvd_cox": {
+    "beta": 0.1583,
+    "se": 0.0735,
+    "HR": 1.1716,
+    "CI_95_low": 1.0144,
+    "CI_95_high": 1.3531,
+    "p_value": 0.03121
+  },
+  "M1_equal": {
+    "beta": 0.1814,
+    "se": 0.075,
+    "HR": 1.1988,
+    "CI_95_low": 1.035,
+    "CI_95_high": 1.3886,
+    "p_value": 0.01555,
+    "n": 11263,
+    "n_events": 482
+  },
+  "M1_v31_weighted": {
+    "beta": 0.1721,
+    "se": 0.074,
+    "HR": 1.1878,
+    "CI_95_low": 1.0275,
+    "CI_95_high": 1.3732,
+    "p_value": 0.02002,
+    "n": 11263,
+    "n_events": 482
+  },
+  "M2_equal": {
+    "beta": 0.1895,
+    "se": 0.0793,
+    "HR": 1.2086,
+    "CI_95_low": 1.0346,
+    "CI_95_high": 1.4119,
+    "p_value": 0.0169,
+    "n": 10841,
+    "n_events": 462
+  },
+  "M2_v31_weighted": {
+    "beta": 0.1813,
+    "se": 0.0785,
+    "HR": 1.1988,
+    "CI_95_low": 1.0278,
+    "CI_95_high": 1.3983,
+    "p_value": 0.02094,
+    "n": 10841,
+    "n_events": 462
+  }
+}

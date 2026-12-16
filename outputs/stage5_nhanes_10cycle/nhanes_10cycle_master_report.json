@@ -1,0 +1,2087 @@
+{
+  "cohort_totals": {
+    "n_adults_1999_2018": 50201,
+    "n_cvd_deaths": 2120,
+    "n_allcause_deaths": 6870,
+    "n_hs_ctnt": 8628,
+    "n_nt_probnp": 8628,
+    "n_crp": 34821,
+    "n_sbp": 45601
+  },
+  "subsamples": {
+    "urine_oh_pahs": {
+      "n_total": 15276,
+      "n_mortality_eligible": 15237,
+      "n_cvd_deaths": 602,
+      "n_allcause_deaths": 1967,
+      "cvd_m1_per_sd": {
+        "beta": 0.1867,
+        "se": 0.0683,
+        "HR": 1.2053,
+        "CI_95_low": 1.0542,
+        "CI_95_high": 1.378,
+        "p_value": 0.006279,
+        "n": 13038,
+        "n_events": 507
+      },
+      "cvd_m2_full_per_sd": {
+        "beta": 0.196,
+        "se": 0.0726,
+        "HR": 1.2165,
+        "CI_95_low": 1.0551,
+        "CI_95_high": 1.4026,
+        "p_value": 0.00696,
+        "n": 12581,
+        "n_events": 487
+      },
+      "cvd_lag2yr_m1_per_sd": {
+        "beta": 0.1665,
+        "se": 0.0746,
+        "HR": 1.1811,
+        "CI_95_low": 1.0204,
+        "CI_95_high": 1.3672,
+        "p_value": 0.02572,
+        "n": 12165,
+        "n_events": 439
+      },
+      "allcause_m1_per_sd": {
+        "beta": 0.1953,
+        "se": 0.0394,
+        "HR": 1.2157,
+        "CI_95_low": 1.1253,
+        "CI_95_high": 1.3133,
+        "p_value": 7.21e-07,
+        "n": 13038,
+        "n_events": 1610
+      },
+      "allcause_m2_full_per_sd": {
+        "beta": 0.2026,
+        "se": 0.041,
+        "HR": 1.2246,
+        "CI_95_low": 1.13,
+        "CI_95_high": 1.3271,
+        "p_value": 7.851e-07,
+        "n": 12581,
+        "n_events": 1532
+      },
+      "allcause_lag2yr_m1_per_sd": {
+        "beta": 0.1966,
+        "se": 0.042,
+        "HR": 1.2173,
+        "CI_95_low": 1.1211,
+        "CI_95_high": 1.3217,
+        "p_value": 2.833e-06,
+        "n": 12165,
+        "n_events": 1416
+      },
+      "wqs_axis_weights_cvd": {
+        "axis_ahr_z": 0.1394,
+        "axis_er_stress_apoptosis_z": 0.1397,
+        "axis_herg_z": 0.1453,
+        "axis_inflammation_fibrosis_z": 0.1408,
+        "axis_mito_mmp_z": 0.1519,
+        "axis_ppar_lxr_fxr_z": 0.1331,
+        "axis_vascular_endothelial_z": 0.1497
+      },
+      "temporal_split": {
+        "discovery_1999_2008": {
+          "n": 6359,
+          "cvd_deaths": 419,
+          "cvd": {
+            "beta": 0.188,
+            "se": 0.0805,
+            "HR": 1.2069,
+            "CI_95_low": 1.0307,
+            "CI_95_high": 1.4132,
+            "p_value": 0.01954,
+            "n": 5533,
+            "n_events": 353
+          },
+          "allcause": {
+            "beta": 0.2077,
+            "se": 0.0465,
+            "HR": 1.2308,
+            "CI_95_low": 1.1235,
+            "CI_95_high": 1.3484,
+            "p_value": 8.106e-06,
+            "n": 5533,
+            "n_events": 1108
+          }
+        },
+        "replication_2009_2018": {
+          "n": 8878,
+          "cvd_deaths": 183,
+          "cvd": {
+            "beta": 0.1568,
+            "se": 0.1278,
+            "HR": 1.1697,
+            "CI_95_low": 0.9105,
+            "CI_95_high": 1.5028,
+            "p_value": 0.2201,
+            "n": 7505,
+            "n_events": 154
+          },
+          "allcause": {
+            "beta": 0.1599,
+            "se": 0.0756,
+            "HR": 1.1735,
+            "CI_95_low": 1.0119,
+            "CI_95_high": 1.3608,
+            "p_value": 0.03428,
+            "n": 7505,
+            "n_events": 502
+          }
+        }
+      },
+      "subclinical_cardiac_phenotypes": {
+        "log_hs_ctnt": {
+          "n": 2560,
+          "beta": -0.02324,
+          "se": 0.01375,
+          "ci_low": -0.05019,
+          "ci_high": 0.00371,
+          "pct_change_per_sd": -2.3,
+          "p_value": 0.0909995959126697
+        },
+        "log_hs_ctni": {
+          "n": 2561,
+          "beta": 0.01104,
+          "se": 0.01898,
+          "ci_low": -0.02616,
+          "ci_high": 0.04823,
+          "pct_change_per_sd": 1.11,
+          "p_value": 0.5608062770056583
+        },
+        "log_nt_probnp": {
+          "n": 2560,
+          "beta": 0.076,
+          "se": 0.02715,
+          "ci_low": 0.02278,
+          "ci_high": 0.12921,
+          "pct_change_per_sd": 7.9,
+          "p_value": 0.00512314012581383
+        },
+        "log_crp": {
+          "n": 10031,
+          "beta": 0.1054,
+          "se": 0.01893,
+          "ci_low": 0.0683,
+          "ci_high": 0.1425,
+          "pct_change_per_sd": 11.12,
+          "p_value": 2.5721668572842304e-08
+        },
+        "sbp": {
+          "n": 12627,
+          "beta": 0.10743,
+          "se": 0.23919,
+          "ci_low": -0.36138,
+          "ci_high": 0.57624,
+          "pct_change_per_sd": null,
+          "p_value": 0.6533282295216227
+        },
+        "non_hdl_chol": {
+          "n": 13052,
+          "beta": 3.01626,
+          "se": 0.73183,
+          "ci_low": 1.58187,
+          "ci_high": 4.45065,
+          "pct_change_per_sd": null,
+          "p_value": 3.763898968611734e-05
+        }
+      },
+      "per_biomarker_hr": {
+        "URX_1OHNAP": {
+          "cvd": {
+            "beta": 0.113,
+            "se": 0.0572,
+            "HR": 1.1197,
+            "CI_95_low": 1.0009,
+            "CI_95_high": 1.2525,
+            "p_value": 0.04816,
+            "n": 13038,
+            "n_events": 507
+          },
+          "all_cause": {
+            "beta": 0.1568,
+            "se": 0.0307,
+            "HR": 1.1697,
+            "CI_95_low": 1.1014,
+            "CI_95_high": 1.2423,
+            "p_value": 3.334e-07,
+            "n": 13038,
+            "n_events": 1610
+          }
+        },
+        "URX_2OHNAP": {
+          "cvd": {
+            "beta": 0.1591,
+            "se": 0.0585,
+            "HR": 1.1724,
+            "CI_95_low": 1.0454,
+            "CI_95_high": 1.3148,
+            "p_value": 0.00654,
+            "n": 13038,
+            "n_events": 507
+          },
+          "all_cause": {
+            "beta": 0.1553,
+            "se": 0.0341,
+            "HR": 1.168,
+            "CI_95_low": 1.0926,
+            "CI_95_high": 1.2487,
+            "p_value": 5.139e-06,
+            "n": 13038,
+            "n_events": 1610
+          }
+        },
+        "URX_3OHFLU": {
+          "cvd": {
+            "beta": 0.2116,
+            "se": 0.0727,
+            "HR": 1.2356,
+            "CI_95_low": 1.0716,
+            "CI_95_high": 1.4249,
+            "p_value": 0.003605,
+            "n": 13038,
+            "n_events": 507
+          },
+          "all_cause": {
+            "beta": 0.2045,
+            "se": 0.0409,
+            "HR": 1.2269,
+            "CI_95_low": 1.1324,
+            "CI_95_high": 1.3293,
+            "p_value": 5.748e-07,
+            "n": 13038,
+            "n_events": 1610
+          }
+        },
+        "URX_2OHFLU": {
+          "cvd": {
+            "beta": 0.2567,
+            "se": 0.0673,
+            "HR": 1.2927,
+            "CI_95_low": 1.133,
+            "CI_95_high": 1.4749,
+            "p_value": 0.0001357,
+            "n": 13038,
+            "n_events": 507
+          },
+          "all_cause": {
+            "beta": 0.2249,
+            "se": 0.039,
+            "HR": 1.2522,
+            "CI_95_low": 1.16,
+            "CI_95_high": 1.3518,
+            "p_value": 8.254e-09,
+            "n": 13038,
+            "n_events": 1610
+          }
+        },
+        "URX_1OHPHE": {
+          "cvd": {
+            "beta": 0.0678,
+            "se": 0.0652,
+            "HR": 1.0701,
+            "CI_95_low": 0.9418,
+            "CI_95_high": 1.216,
+            "p_value": 0.2983,
+            "n": 13038,
+            "n_events": 507
+          },
+          "all_cause": {
+            "beta": 0.0938,
+            "se": 0.0391,
+            "HR": 1.0983,
+            "CI_95_low": 1.0173,
+            "CI_95_high": 1.1859,
+            "p_value": 0.01651,
+            "n": 13038,
+            "n_events": 1610
+          }
+        },
+        "URX_1OHPYR": {
+          "cvd": {
+            "beta": 0.1233,
+            "se": 0.0618,
+            "HR": 1.1312,
+            "CI_95_low": 1.0021,
+            "CI_95_high": 1.2769,
+            "p_value": 0.04612,
+            "n": 13038,
+            "n_events": 507
+          },
+          "all_cause": {
+            "beta": 0.133,
+            "se": 0.0371,
+            "HR": 1.1422,
+            "CI_95_low": 1.0622,
+            "CI_95_high": 1.2283,
+            "p_value": 0.0003318,
+            "n": 13038,
+            "n_events": 1610
+          }
+        }
+      },
+      "km_curves": {
+        "cvd_q1": {
+          "years": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18
+          ],
+          "cum_mortality_pct": [
+            0.0,
+            0.24,
+            0.464,
+            0.728,
+            1.095,
+            1.531,
+            1.893,
+            2.155,
+            2.864,
+            3.278,
+            3.416,
+            3.792,
+            4.381,
+            4.873,
+            5.575,
+            5.849,
+            5.943,
+            7.017,
+            7.017
+          ]
+        },
+        "cvd_q23": {
+          "years": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18
+          ],
+          "cum_mortality_pct": [
+            0.0,
+            0.244,
+            0.427,
+            0.728,
+            0.897,
+            1.18,
+            1.483,
+            1.991,
+            2.205,
+            2.415,
+            2.619,
+            2.872,
+            3.201,
+            3.859,
+            4.127,
+            4.534,
+            4.889,
+            5.472,
+            5.57
+          ]
+        },
+        "cvd_q4": {
+          "years": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18
+          ],
+          "cum_mortality_pct": [
+            0.0,
+            0.196,
+            0.293,
+            0.61,
+            0.723,
+            0.924,
+            1.17,
+            1.419,
+            1.58,
+            1.939,
+            2.335,
+            2.472,
+            2.774,
+            2.864,
+            2.902,
+            3.169,
+            3.526,
+            4.058,
+            4.734
+          ]
+        },
+        "allcause_q1": {
+          "years": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18
+          ],
+          "cum_mortality_pct": [
+            0.0,
+            0.713,
+            1.448,
+            2.432,
+            3.613,
+            4.781,
+            6.122,
+            7.489,
+            9.058,
+            10.14,
+            10.892,
+            12.108,
+            13.309,
+            14.717,
+            16.166,
+            17.212,
+            18.118,
+            19.875,
+            21.139
+          ]
+        },
+        "allcause_q4": {
+          "years": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18
+          ],
+          "cum_mortality_pct": [
+            0.025,
+            0.481,
+            1.234,
+            2.079,
+            2.794,
+            3.629,
+            4.454,
+            5.265,
+            6.284,
+            7.477,
+            8.742,
+            9.586,
+            10.693,
+            11.902,
+            12.536,
+            13.591,
+            14.85,
+            16.291,
+            16.88
+          ]
+        }
+      },
+      "quintile_dose_response": {
+        "cvd": [
+          {
+            "quintile": 1,
+            "median_x": -1.219,
+            "HR": 1.0,
+            "CI_low": 1.0,
+            "CI_high": 1.0,
+            "p": 1.0
+          },
+          {
+            "quintile": 2,
+            "median_x": -0.567,
+            "HR": 1.4971,
+            "CI_low": 1.0751,
+            "CI_high": 2.0846,
+            "p": 0.01691
+          },
+          {
+            "quintile": 3,
+            "median_x": -0.063,
+            "HR": 1.4624,
+            "CI_low": 0.9985,
+            "CI_high": 2.1418,
+            "p": 0.05089
+          },
+          {
+            "quintile": 4,
+            "median_x": 0.464,
+            "HR": 2.1733,
+            "CI_low": 1.3406,
+            "CI_high": 3.5232,
+            "p": 0.001639
+          },
+          {
+            "quintile": 5,
+            "median_x": 1.354,
+            "HR": 1.719,
+            "CI_low": 1.0335,
+            "CI_high": 2.8591,
+            "p": 0.03688
+          }
+        ],
+        "allcause": [
+          {
+            "quintile": 1,
+            "median_x": -1.219,
+            "HR": 1.0,
+            "CI_low": 1.0,
+            "CI_high": 1.0,
+            "p": 1.0
+          },
+          {
+            "quintile": 2,
+            "median_x": -0.567,
+            "HR": 1.215,
+            "CI_low": 0.9855,
+            "CI_high": 1.4979,
+            "p": 0.06829
+          },
+          {
+            "quintile": 3,
+            "median_x": -0.063,
+            "HR": 1.2272,
+            "CI_low": 0.9493,
+            "CI_high": 1.5865,
+            "p": 0.1181
+          },
+          {
+            "quintile": 4,
+            "median_x": 0.464,
+            "HR": 1.3767,
+            "CI_low": 1.0437,
+            "CI_high": 1.8159,
+            "p": 0.02364
+          },
+          {
+            "quintile": 5,
+            "median_x": 1.354,
+            "HR": 1.4547,
+            "CI_low": 1.088,
+            "CI_high": 1.945,
+            "p": 0.01144
+          }
+        ],
+        "2ohflu_cvd": [
+          {
+            "quintile": 1,
+            "median_x": -1.203,
+            "HR": 1.0,
+            "CI_low": 1.0,
+            "CI_high": 1.0,
+            "p": 1.0
+          },
+          {
+            "quintile": 2,
+            "median_x": -0.567,
+            "HR": 1.6228,
+            "CI_low": 1.1188,
+            "CI_high": 2.3536,
+            "p": 0.01071
+          },
+          {
+            "quintile": 3,
+            "median_x": -0.104,
+            "HR": 1.7664,
+            "CI_low": 1.135,
+            "CI_high": 2.7491,
+            "p": 0.01169
+          },
+          {
+            "quintile": 4,
+            "median_x": 0.444,
+            "HR": 2.1288,
+            "CI_low": 1.3143,
+            "CI_high": 3.4479,
+            "p": 0.002133
+          },
+          {
+            "quintile": 5,
+            "median_x": 1.436,
+            "HR": 2.2965,
+            "CI_low": 1.3732,
+            "CI_high": 3.8408,
+            "p": 0.001532
+          }
+        ]
+      }
+    },
+    "urine_phthalates": {
+      "n_total": 15308,
+      "n_mortality_eligible": 15274,
+      "n_cvd_deaths": 618,
+      "n_allcause_deaths": 2029,
+      "cvd_m1_per_sd": {
+        "beta": 0.1777,
+        "se": 0.0925,
+        "HR": 1.1944,
+        "CI_95_low": 0.9964,
+        "CI_95_high": 1.4318,
+        "p_value": 0.0547,
+        "n": 13085,
+        "n_events": 516
+      },
+      "cvd_m2_full_per_sd": {
+        "beta": 0.1636,
+        "se": 0.0977,
+        "HR": 1.1778,
+        "CI_95_low": 0.9725,
+        "CI_95_high": 1.4263,
+        "p_value": 0.09394,
+        "n": 12603,
+        "n_events": 495
+      },
+      "cvd_lag2yr_m1_per_sd": {
+        "beta": 0.1646,
+        "se": 0.0991,
+        "HR": 1.1789,
+        "CI_95_low": 0.9709,
+        "CI_95_high": 1.4315,
+        "p_value": 0.09658,
+        "n": 12256,
+        "n_events": 446
+      },
+      "allcause_m1_per_sd": {
+        "beta": 0.1522,
+        "se": 0.0474,
+        "HR": 1.1644,
+        "CI_95_low": 1.061,
+        "CI_95_high": 1.2779,
+        "p_value": 0.001334,
+        "n": 13085,
+        "n_events": 1648
+      },
+      "allcause_m2_full_per_sd": {
+        "beta": 0.1447,
+        "se": 0.0498,
+        "HR": 1.1556,
+        "CI_95_low": 1.0481,
+        "CI_95_high": 1.2743,
+        "p_value": 0.003709,
+        "n": 12603,
+        "n_events": 1567
+      },
+      "allcause_lag2yr_m1_per_sd": {
+        "beta": 0.1375,
+        "se": 0.0504,
+        "HR": 1.1474,
+        "CI_95_low": 1.0395,
+        "CI_95_high": 1.2666,
+        "p_value": 0.006374,
+        "n": 12256,
+        "n_events": 1443
+      },
+      "wqs_axis_weights_cvd": {
+        "axis_ahr_z": 0.1566,
+        "axis_er_stress_apoptosis_z": 0.1485,
+        "axis_herg_z": 0.1353,
+        "axis_inflammation_fibrosis_z": 0.1267,
+        "axis_mito_mmp_z": 0.149,
+        "axis_ppar_lxr_fxr_z": 0.1273,
+        "axis_vascular_endothelial_z": 0.1566
+      },
+      "temporal_split": {
+        "discovery_1999_2008": {
+          "n": 6476,
+          "cvd_deaths": 432,
+          "cvd": {
+            "beta": 0.1592,
+            "se": 0.1124,
+            "HR": 1.1726,
+            "CI_95_low": 0.9407,
+            "CI_95_high": 1.4615,
+            "p_value": 0.1566,
+            "n": 5631,
+            "n_events": 364
+          },
+          "allcause": {
+            "beta": 0.0856,
+            "se": 0.0589,
+            "HR": 1.0894,
+            "CI_95_low": 0.9707,
+            "CI_95_high": 1.2227,
+            "p_value": 0.1459,
+            "n": 5631,
+            "n_events": 1134
+          }
+        },
+        "replication_2009_2018": {
+          "n": 8798,
+          "cvd_deaths": 186,
+          "cvd": {
+            "beta": 0.2247,
+            "se": 0.1541,
+            "HR": 1.2519,
+            "CI_95_low": 0.9255,
+            "CI_95_high": 1.6935,
+            "p_value": 0.1449,
+            "n": 7454,
+            "n_events": 152
+          },
+          "allcause": {
+            "beta": 0.3136,
+            "se": 0.0791,
+            "HR": 1.3683,
+            "CI_95_low": 1.1718,
+            "CI_95_high": 1.5977,
+            "p_value": 7.342e-05,
+            "n": 7454,
+            "n_events": 514
+          }
+        }
+      },
+      "subclinical_cardiac_phenotypes": {
+        "log_hs_ctnt": {
+          "n": 2606,
+          "beta": 0.00426,
+          "se": 0.0126,
+          "ci_low": -0.02043,
+          "ci_high": 0.02895,
+          "pct_change_per_sd": 0.43,
+          "p_value": 0.7353029564710443
+        },
+        "log_hs_ctni": {
+          "n": 2607,
+          "beta": 0.0106,
+          "se": 0.01988,
+          "ci_low": -0.02837,
+          "ci_high": 0.04957,
+          "pct_change_per_sd": 1.07,
+          "p_value": 0.5939474050678695
+        },
+        "log_nt_probnp": {
+          "n": 2606,
+          "beta": 0.01895,
+          "se": 0.03017,
+          "ci_low": -0.04018,
+          "ci_high": 0.07809,
+          "pct_change_per_sd": 1.91,
+          "p_value": 0.52986374218928
+        },
+        "log_crp": {
+          "n": 10081,
+          "beta": 0.00276,
+          "se": 0.02054,
+          "ci_low": -0.0375,
+          "ci_high": 0.04302,
+          "pct_change_per_sd": 0.28,
+          "p_value": 0.8931892887892521
+        },
+        "sbp": {
+          "n": 12648,
+          "beta": -0.12769,
+          "se": 0.23411,
+          "ci_low": -0.58654,
+          "ci_high": 0.33117,
+          "pct_change_per_sd": null,
+          "p_value": 0.585475393922414
+        },
+        "non_hdl_chol": {
+          "n": 13097,
+          "beta": -1.2296,
+          "se": 0.69357,
+          "ci_low": -2.58899,
+          "ci_high": 0.12979,
+          "pct_change_per_sd": null,
+          "p_value": 0.07625101938607926
+        }
+      },
+      "per_biomarker_hr": {
+        "URX_MBP": {
+          "cvd": {
+            "beta": 0.1464,
+            "se": 0.0669,
+            "HR": 1.1577,
+            "CI_95_low": 1.0153,
+            "CI_95_high": 1.3199,
+            "p_value": 0.0287,
+            "n": 13085,
+            "n_events": 516
+          },
+          "all_cause": {
+            "beta": 0.1804,
+            "se": 0.0378,
+            "HR": 1.1977,
+            "CI_95_low": 1.1121,
+            "CI_95_high": 1.2897,
+            "p_value": 1.82e-06,
+            "n": 13085,
+            "n_events": 1648
+          }
+        },
+        "URX_MIBP": {
+          "cvd": {
+            "beta": -0.0112,
+            "se": 0.0841,
+            "HR": 0.9889,
+            "CI_95_low": 0.8386,
+            "CI_95_high": 1.166,
+            "p_value": 0.8942,
+            "n": 13085,
+            "n_events": 516
+          },
+          "all_cause": {
+            "beta": 0.0902,
+            "se": 0.0447,
+            "HR": 1.0944,
+            "CI_95_low": 1.0026,
+            "CI_95_high": 1.1947,
+            "p_value": 0.04358,
+            "n": 13085,
+            "n_events": 1648
+          }
+        },
+        "URX_MBZP": {
+          "cvd": {
+            "beta": 0.1838,
+            "se": 0.0735,
+            "HR": 1.2017,
+            "CI_95_low": 1.0405,
+            "CI_95_high": 1.3879,
+            "p_value": 0.01239,
+            "n": 13085,
+            "n_events": 516
+          },
+          "all_cause": {
+            "beta": 0.1784,
+            "se": 0.0411,
+            "HR": 1.1953,
+            "CI_95_low": 1.1029,
+            "CI_95_high": 1.2954,
+            "p_value": 1.394e-05,
+            "n": 13085,
+            "n_events": 1648
+          }
+        },
+        "URX_MEHP": {
+          "cvd": {
+            "beta": 0.1347,
+            "se": 0.074,
+            "HR": 1.1442,
+            "CI_95_low": 0.9897,
+            "CI_95_high": 1.3228,
+            "p_value": 0.06869,
+            "n": 13085,
+            "n_events": 516
+          },
+          "all_cause": {
+            "beta": 0.0518,
+            "se": 0.0382,
+            "HR": 1.0532,
+            "CI_95_low": 0.9772,
+            "CI_95_high": 1.135,
+            "p_value": 0.175,
+            "n": 13085,
+            "n_events": 1648
+          }
+        },
+        "URX_MEHHP": {
+          "cvd": {
+            "beta": 0.0511,
+            "se": 0.0829,
+            "HR": 1.0524,
+            "CI_95_low": 0.8945,
+            "CI_95_high": 1.2381,
+            "p_value": 0.5381,
+            "n": 13085,
+            "n_events": 516
+          },
+          "all_cause": {
+            "beta": 0.0792,
+            "se": 0.0425,
+            "HR": 1.0824,
+            "CI_95_low": 0.9959,
+            "CI_95_high": 1.1764,
+            "p_value": 0.06235,
+            "n": 13085,
+            "n_events": 1648
+          }
+        },
+        "URX_MEOHP": {
+          "cvd": {
+            "beta": 0.1084,
+            "se": 0.0828,
+            "HR": 1.1145,
+            "CI_95_low": 0.9475,
+            "CI_95_high": 1.3109,
+            "p_value": 0.1907,
+            "n": 13085,
+            "n_events": 516
+          },
+          "all_cause": {
+            "beta": 0.0816,
+            "se": 0.0433,
+            "HR": 1.085,
+            "CI_95_low": 0.9967,
+            "CI_95_high": 1.1811,
+            "p_value": 0.05966,
+            "n": 13085,
+            "n_events": 1648
+          }
+        },
+        "URX_MECPP": {
+          "cvd": {
+            "beta": 0.0808,
+            "se": 0.0888,
+            "HR": 1.0842,
+            "CI_95_low": 0.911,
+            "CI_95_high": 1.2904,
+            "p_value": 0.3628,
+            "n": 13085,
+            "n_events": 516
+          },
+          "all_cause": {
+            "beta": 0.0662,
+            "se": 0.0449,
+            "HR": 1.0685,
+            "CI_95_low": 0.9784,
+            "CI_95_high": 1.1668,
+            "p_value": 0.1405,
+            "n": 13085,
+            "n_events": 1648
+          }
+        }
+      },
+      "km_curves": {
+        "cvd_q1": {
+          "years": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18
+          ],
+          "cum_mortality_pct": [
+            0.0,
+            0.107,
+            0.234,
+            0.591,
+            0.866,
+            1.233,
+            1.449,
+            1.751,
+            2.347,
+            2.497,
+            2.605,
+            2.995,
+            3.823,
+            4.509,
+            5.297,
+            5.944,
+            5.988,
+            7.004,
+            7.004
+          ]
+        },
+        "cvd_q23": {
+          "years": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18
+          ],
+          "cum_mortality_pct": [
+            0.008,
+            0.287,
+            0.559,
+            0.829,
+            1.037,
+            1.458,
+            1.753,
+            2.214,
+            2.558,
+            2.928,
+            3.285,
+            3.513,
+            3.983,
+            4.49,
+            4.857,
+            5.266,
+            5.442,
+            6.257,
+            6.257
+          ]
+        },
+        "cvd_q4": {
+          "years": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18
+          ],
+          "cum_mortality_pct": [
+            0.0,
+            0.217,
+            0.317,
+            0.452,
+            0.56,
+            0.72,
+            1.054,
+            1.36,
+            1.491,
+            1.758,
+            1.917,
+            2.148,
+            2.399,
+            2.724,
+            2.819,
+            2.932,
+            3.43,
+            3.917,
+            4.425
+          ]
+        },
+        "allcause_q1": {
+          "years": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18
+          ],
+          "cum_mortality_pct": [
+            0.0,
+            0.724,
+            1.147,
+            1.97,
+            2.938,
+            4.209,
+            5.433,
+            6.812,
+            7.945,
+            9.237,
+            9.759,
+            11.608,
+            13.264,
+            14.681,
+            16.962,
+            18.188,
+            19.602,
+            21.278,
+            23.231
+          ]
+        },
+        "allcause_q4": {
+          "years": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18
+          ],
+          "cum_mortality_pct": [
+            0.0,
+            0.547,
+            1.198,
+            1.999,
+            2.631,
+            3.228,
+            4.145,
+            5.023,
+            5.842,
+            6.775,
+            7.58,
+            8.546,
+            9.507,
+            10.569,
+            11.1,
+            11.939,
+            13.377,
+            14.294,
+            14.776
+          ]
+        }
+      },
+      "quintile_dose_response": {
+        "cvd": [
+          {
+            "quintile": 1,
+            "median_x": -1.267,
+            "HR": 1.0,
+            "CI_low": 1.0,
+            "CI_high": 1.0,
+            "p": 1.0
+          },
+          {
+            "quintile": 2,
+            "median_x": -0.533,
+            "HR": 1.1158,
+            "CI_low": 0.7243,
+            "CI_high": 1.719,
+            "p": 0.6192
+          },
+          {
+            "quintile": 3,
+            "median_x": -0.004,
+            "HR": 1.1886,
+            "CI_low": 0.7677,
+            "CI_high": 1.8403,
+            "p": 0.4385
+          },
+          {
+            "quintile": 4,
+            "median_x": 0.514,
+            "HR": 1.1665,
+            "CI_low": 0.6347,
+            "CI_high": 2.1438,
+            "p": 0.62
+          },
+          {
+            "quintile": 5,
+            "median_x": 1.251,
+            "HR": 1.9584,
+            "CI_low": 0.9978,
+            "CI_high": 3.8439,
+            "p": 0.05074
+          }
+        ],
+        "allcause": [
+          {
+            "quintile": 1,
+            "median_x": -1.267,
+            "HR": 1.0,
+            "CI_low": 1.0,
+            "CI_high": 1.0,
+            "p": 1.0
+          },
+          {
+            "quintile": 2,
+            "median_x": -0.533,
+            "HR": 1.2146,
+            "CI_low": 0.949,
+            "CI_high": 1.5546,
+            "p": 0.1225
+          },
+          {
+            "quintile": 3,
+            "median_x": -0.004,
+            "HR": 1.1848,
+            "CI_low": 0.8926,
+            "CI_high": 1.5727,
+            "p": 0.2404
+          },
+          {
+            "quintile": 4,
+            "median_x": 0.514,
+            "HR": 1.2782,
+            "CI_low": 0.9032,
+            "CI_high": 1.8089,
+            "p": 0.166
+          },
+          {
+            "quintile": 5,
+            "median_x": 1.251,
+            "HR": 1.3462,
+            "CI_low": 0.9147,
+            "CI_high": 1.9813,
+            "p": 0.1316
+          }
+        ]
+      }
+    },
+    "urine_industrial_chlorophenols": {
+      "n_total": 12126,
+      "n_mortality_eligible": 12097,
+      "n_cvd_deaths": 360,
+      "n_allcause_deaths": 1235,
+      "cvd_m1_per_sd": {
+        "beta": -0.0115,
+        "se": 0.0727,
+        "HR": 0.9885,
+        "CI_95_low": 0.8572,
+        "CI_95_high": 1.14,
+        "p_value": 0.8739,
+        "n": 10324,
+        "n_events": 298
+      },
+      "cvd_m2_full_per_sd": {
+        "beta": 0.0119,
+        "se": 0.0757,
+        "HR": 1.012,
+        "CI_95_low": 0.8724,
+        "CI_95_high": 1.174,
+        "p_value": 0.8747,
+        "n": 9963,
+        "n_events": 288
+      },
+      "cvd_lag2yr_m1_per_sd": {
+        "beta": 0.0035,
+        "se": 0.0786,
+        "HR": 1.0035,
+        "CI_95_low": 0.8602,
+        "CI_95_high": 1.1706,
+        "p_value": 0.9647,
+        "n": 9541,
+        "n_events": 248
+      },
+      "allcause_m1_per_sd": {
+        "beta": -0.0577,
+        "se": 0.0437,
+        "HR": 0.944,
+        "CI_95_low": 0.8666,
+        "CI_95_high": 1.0283,
+        "p_value": 0.1865,
+        "n": 10324,
+        "n_events": 991
+      },
+      "allcause_m2_full_per_sd": {
+        "beta": -0.0485,
+        "se": 0.0456,
+        "HR": 0.9526,
+        "CI_95_low": 0.8713,
+        "CI_95_high": 1.0416,
+        "p_value": 0.2867,
+        "n": 9963,
+        "n_events": 946
+      },
+      "allcause_lag2yr_m1_per_sd": {
+        "beta": -0.0484,
+        "se": 0.0487,
+        "HR": 0.9528,
+        "CI_95_low": 0.866,
+        "CI_95_high": 1.0482,
+        "p_value": 0.3205,
+        "n": 9541,
+        "n_events": 830
+      },
+      "wqs_axis_weights_cvd": {
+        "axis_ahr_z": 0.1429,
+        "axis_er_stress_apoptosis_z": 0.1429,
+        "axis_herg_z": 0.1429,
+        "axis_inflammation_fibrosis_z": 0.1429,
+        "axis_mito_mmp_z": 0.1429,
+        "axis_ppar_lxr_fxr_z": 0.1429,
+        "axis_vascular_endothelial_z": 0.1429
+      },
+      "temporal_split": {
+        "discovery_1999_2008": {
+          "n": 3300,
+          "cvd_deaths": 174,
+          "cvd": {
+            "beta": 0.0768,
+            "se": 0.1053,
+            "HR": 1.0799,
+            "CI_95_low": 0.8784,
+            "CI_95_high": 1.3275,
+            "p_value": 0.4657,
+            "n": 2872,
+            "n_events": 146
+          },
+          "allcause": {
+            "beta": 0.0067,
+            "se": 0.0599,
+            "HR": 1.0068,
+            "CI_95_low": 0.8953,
+            "CI_95_high": 1.1321,
+            "p_value": 0.9103,
+            "n": 2872,
+            "n_events": 477
+          }
+        },
+        "replication_2009_2018": {
+          "n": 8797,
+          "cvd_deaths": 186,
+          "cvd": {
+            "beta": -0.0718,
+            "se": 0.1039,
+            "HR": 0.9307,
+            "CI_95_low": 0.7592,
+            "CI_95_high": 1.1409,
+            "p_value": 0.4894,
+            "n": 7452,
+            "n_events": 152
+          },
+          "allcause": {
+            "beta": -0.107,
+            "se": 0.0645,
+            "HR": 0.8985,
+            "CI_95_low": 0.7918,
+            "CI_95_high": 1.0197,
+            "p_value": 0.09723,
+            "n": 7452,
+            "n_events": 514
+          }
+        }
+      },
+      "subclinical_cardiac_phenotypes": {
+        "log_crp": {
+          "n": 7318,
+          "beta": 0.00354,
+          "se": 0.01878,
+          "ci_low": -0.03327,
+          "ci_high": 0.04035,
+          "pct_change_per_sd": 0.35,
+          "p_value": 0.8503831983007535
+        },
+        "sbp": {
+          "n": 9999,
+          "beta": -0.13645,
+          "se": 0.21712,
+          "ci_low": -0.56201,
+          "ci_high": 0.28911,
+          "pct_change_per_sd": null,
+          "p_value": 0.5297167590722425
+        },
+        "non_hdl_chol": {
+          "n": 10335,
+          "beta": -0.93823,
+          "se": 0.60967,
+          "ci_low": -2.13319,
+          "ci_high": 0.25673,
+          "pct_change_per_sd": null,
+          "p_value": 0.12382690848012312
+        }
+      },
+      "per_biomarker_hr": {
+        "URX_BPA": {
+          "cvd": {
+            "beta": 0.1706,
+            "se": 0.0839,
+            "HR": 1.186,
+            "CI_95_low": 1.0061,
+            "CI_95_high": 1.3981,
+            "p_value": 0.04209,
+            "n": 10324,
+            "n_events": 298
+          },
+          "all_cause": {
+            "beta": 0.1177,
+            "se": 0.0473,
+            "HR": 1.1249,
+            "CI_95_low": 1.0252,
+            "CI_95_high": 1.2342,
+            "p_value": 0.01289,
+            "n": 10324,
+            "n_events": 991
+          }
+        },
+        "URX_TRICLOSAN": {
+          "cvd": {
+            "beta": -0.0402,
+            "se": 0.0714,
+            "HR": 0.9606,
+            "CI_95_low": 0.8351,
+            "CI_95_high": 1.1049,
+            "p_value": 0.5733,
+            "n": 10324,
+            "n_events": 298
+          },
+          "all_cause": {
+            "beta": -0.0794,
+            "se": 0.0425,
+            "HR": 0.9237,
+            "CI_95_low": 0.8499,
+            "CI_95_high": 1.0039,
+            "p_value": 0.0617,
+            "n": 10324,
+            "n_events": 991
+          }
+        },
+        "URX_24DCP": {
+          "cvd": {
+            "beta": 0.0142,
+            "se": 0.1268,
+            "HR": 1.0143,
+            "CI_95_low": 0.7911,
+            "CI_95_high": 1.3005,
+            "p_value": 0.9107,
+            "n": 10324,
+            "n_events": 298
+          },
+          "all_cause": {
+            "beta": 0.0291,
+            "se": 0.0586,
+            "HR": 1.0295,
+            "CI_95_low": 0.9178,
+            "CI_95_high": 1.1549,
+            "p_value": 0.6194,
+            "n": 10324,
+            "n_events": 991
+          }
+        },
+        "URX_25DCP": {
+          "cvd": {
+            "beta": 0.0178,
+            "se": 0.1205,
+            "HR": 1.018,
+            "CI_95_low": 0.8039,
+            "CI_95_high": 1.2891,
+            "p_value": 0.8824,
+            "n": 10324,
+            "n_events": 298
+          },
+          "all_cause": {
+            "beta": 0.0267,
+            "se": 0.0538,
+            "HR": 1.0271,
+            "CI_95_low": 0.9244,
+            "CI_95_high": 1.1412,
+            "p_value": 0.6189,
+            "n": 10324,
+            "n_events": 991
+          }
+        }
+      }
+    },
+    "urine_cosmetic_control": {
+      "n_total": 13616,
+      "n_mortality_eligible": 13584,
+      "n_cvd_deaths": 502,
+      "n_allcause_deaths": 1627,
+      "cvd_m1_per_sd": {
+        "beta": -0.0711,
+        "se": 0.074,
+        "HR": 0.9314,
+        "CI_95_low": 0.8056,
+        "CI_95_high": 1.0768,
+        "p_value": 0.3368,
+        "n": 11638,
+        "n_events": 417
+      },
+      "cvd_m2_full_per_sd": {
+        "beta": -0.0432,
+        "se": 0.0762,
+        "HR": 0.9577,
+        "CI_95_low": 0.8248,
+        "CI_95_high": 1.112,
+        "p_value": 0.5706,
+        "n": 11199,
+        "n_events": 398
+      },
+      "cvd_lag2yr_m1_per_sd": {
+        "beta": -0.0594,
+        "se": 0.0823,
+        "HR": 0.9423,
+        "CI_95_low": 0.8019,
+        "CI_95_high": 1.1073,
+        "p_value": 0.4705,
+        "n": 10816,
+        "n_events": 357
+      },
+      "allcause_m1_per_sd": {
+        "beta": -0.1329,
+        "se": 0.0432,
+        "HR": 0.8755,
+        "CI_95_low": 0.8045,
+        "CI_95_high": 0.9529,
+        "p_value": 0.002082,
+        "n": 11638,
+        "n_events": 1331
+      },
+      "allcause_m2_full_per_sd": {
+        "beta": -0.1216,
+        "se": 0.0445,
+        "HR": 0.8855,
+        "CI_95_low": 0.8115,
+        "CI_95_high": 0.9662,
+        "p_value": 0.006312,
+        "n": 11199,
+        "n_events": 1260
+      },
+      "allcause_lag2yr_m1_per_sd": {
+        "beta": -0.0947,
+        "se": 0.0478,
+        "HR": 0.9096,
+        "CI_95_low": 0.8282,
+        "CI_95_high": 0.999,
+        "p_value": 0.04768,
+        "n": 10816,
+        "n_events": 1133
+      },
+      "wqs_axis_weights_cvd": {
+        "axis_ahr_z": 0.1429,
+        "axis_er_stress_apoptosis_z": 0.1429,
+        "axis_herg_z": 0.1429,
+        "axis_inflammation_fibrosis_z": 0.1429,
+        "axis_mito_mmp_z": 0.1429,
+        "axis_ppar_lxr_fxr_z": 0.1429,
+        "axis_vascular_endothelial_z": 0.1429
+      },
+      "temporal_split": {
+        "discovery_1999_2008": {
+          "n": 4785,
+          "cvd_deaths": 316,
+          "cvd": {
+            "beta": -0.0637,
+            "se": 0.0991,
+            "HR": 0.9382,
+            "CI_95_low": 0.7727,
+            "CI_95_high": 1.1393,
+            "p_value": 0.5199,
+            "n": 4184,
+            "n_events": 265
+          },
+          "allcause": {
+            "beta": -0.1082,
+            "se": 0.0579,
+            "HR": 0.8974,
+            "CI_95_low": 0.8011,
+            "CI_95_high": 1.0054,
+            "p_value": 0.0618,
+            "n": 4184,
+            "n_events": 817
+          }
+        },
+        "replication_2009_2018": {
+          "n": 8799,
+          "cvd_deaths": 186,
+          "cvd": {
+            "beta": -0.0725,
+            "se": 0.1178,
+            "HR": 0.9301,
+            "CI_95_low": 0.7383,
+            "CI_95_high": 1.1715,
+            "p_value": 0.5381,
+            "n": 7454,
+            "n_events": 152
+          },
+          "allcause": {
+            "beta": -0.1436,
+            "se": 0.0664,
+            "HR": 0.8662,
+            "CI_95_low": 0.7605,
+            "CI_95_high": 0.9867,
+            "p_value": 0.03059,
+            "n": 7454,
+            "n_events": 514
+          }
+        }
+      },
+      "subclinical_cardiac_phenotypes": {
+        "log_hs_ctnt": {
+          "n": 1259,
+          "beta": 0.00054,
+          "se": 0.03313,
+          "ci_low": -0.06439,
+          "ci_high": 0.06547,
+          "pct_change_per_sd": 0.05,
+          "p_value": 0.9869867382327282
+        },
+        "log_hs_ctni": {
+          "n": 1259,
+          "beta": -0.04591,
+          "se": 0.04629,
+          "ci_low": -0.13663,
+          "ci_high": 0.04482,
+          "pct_change_per_sd": -4.49,
+          "p_value": 0.3213095370814991
+        },
+        "log_nt_probnp": {
+          "n": 1260,
+          "beta": -0.0826,
+          "se": 0.07308,
+          "ci_low": -0.22584,
+          "ci_high": 0.06063,
+          "pct_change_per_sd": -7.93,
+          "p_value": 0.2583435786323196
+        },
+        "log_crp": {
+          "n": 8636,
+          "beta": -0.01967,
+          "se": 0.01781,
+          "ci_low": -0.05459,
+          "ci_high": 0.01524,
+          "pct_change_per_sd": -1.95,
+          "p_value": 0.26947810815560835
+        },
+        "sbp": {
+          "n": 11240,
+          "beta": 0.17005,
+          "se": 0.22111,
+          "ci_low": -0.26333,
+          "ci_high": 0.60343,
+          "pct_change_per_sd": null,
+          "p_value": 0.44184839224594974
+        },
+        "non_hdl_chol": {
+          "n": 11653,
+          "beta": -1.24405,
+          "se": 0.61042,
+          "ci_low": -2.44048,
+          "ci_high": -0.04763,
+          "pct_change_per_sd": null,
+          "p_value": 0.04154717865360413
+        }
+      },
+      "per_biomarker_hr": {
+        "URX_BP3": {
+          "cvd": {
+            "beta": -0.1028,
+            "se": 0.0699,
+            "HR": 0.9023,
+            "CI_95_low": 0.7868,
+            "CI_95_high": 1.0347,
+            "p_value": 0.1412,
+            "n": 11638,
+            "n_events": 417
+          },
+          "all_cause": {
+            "beta": -0.1315,
+            "se": 0.0384,
+            "HR": 0.8768,
+            "CI_95_low": 0.8132,
+            "CI_95_high": 0.9453,
+            "p_value": 0.0006181,
+            "n": 11638,
+            "n_events": 1331
+          }
+        },
+        "URX_MPB": {
+          "cvd": {
+            "beta": 0.033,
+            "se": 0.0738,
+            "HR": 1.0336,
+            "CI_95_low": 0.8944,
+            "CI_95_high": 1.1943,
+            "p_value": 0.6545,
+            "n": 11638,
+            "n_events": 417
+          },
+          "all_cause": {
+            "beta": -0.0448,
+            "se": 0.0421,
+            "HR": 0.9562,
+            "CI_95_low": 0.8804,
+            "CI_95_high": 1.0385,
+            "p_value": 0.2874,
+            "n": 11638,
+            "n_events": 1331
+          }
+        },
+        "URX_PPB": {
+          "cvd": {
+            "beta": -0.033,
+            "se": 0.0693,
+            "HR": 0.9675,
+            "CI_95_low": 0.8447,
+            "CI_95_high": 1.1082,
+            "p_value": 0.6337,
+            "n": 11638,
+            "n_events": 417
+          },
+          "all_cause": {
+            "beta": -0.0791,
+            "se": 0.04,
+            "HR": 0.924,
+            "CI_95_low": 0.8542,
+            "CI_95_high": 0.9994,
+            "p_value": 0.04826,
+            "n": 11638,
+            "n_events": 1331
+          }
+        }
+      }
+    },
+    "serum_pfas": {
+      "n_total": 13128,
+      "n_mortality_eligible": 13098,
+      "n_cvd_deaths": 514,
+      "n_allcause_deaths": 1658,
+      "cvd_m1_per_sd": {
+        "beta": -0.1508,
+        "se": 0.0665,
+        "HR": 0.86,
+        "CI_95_low": 0.755,
+        "CI_95_high": 0.9797,
+        "p_value": 0.02329,
+        "n": 11772,
+        "n_events": 443
+      },
+      "cvd_m2_full_per_sd": {
+        "beta": -0.1608,
+        "se": 0.0672,
+        "HR": 0.8515,
+        "CI_95_low": 0.7464,
+        "CI_95_high": 0.9712,
+        "p_value": 0.01664,
+        "n": 11293,
+        "n_events": 416
+      },
+      "cvd_lag2yr_m1_per_sd": {
+        "beta": -0.1116,
+        "se": 0.073,
+        "HR": 0.8944,
+        "CI_95_low": 0.7751,
+        "CI_95_high": 1.0321,
+        "p_value": 0.1267,
+        "n": 10924,
+        "n_events": 376
+      },
+      "allcause_m1_per_sd": {
+        "beta": -0.1825,
+        "se": 0.0369,
+        "HR": 0.8332,
+        "CI_95_low": 0.7751,
+        "CI_95_high": 0.8957,
+        "p_value": 7.498e-07,
+        "n": 11772,
+        "n_events": 1450
+      },
+      "allcause_m2_full_per_sd": {
+        "beta": -0.1766,
+        "se": 0.0376,
+        "HR": 0.8381,
+        "CI_95_low": 0.7786,
+        "CI_95_high": 0.9021,
+        "p_value": 2.569e-06,
+        "n": 11293,
+        "n_events": 1366
+      },
+      "allcause_lag2yr_m1_per_sd": {
+        "beta": -0.1682,
+        "se": 0.0421,
+        "HR": 0.8452,
+        "CI_95_low": 0.7783,
+        "CI_95_high": 0.9178,
+        "p_value": 6.396e-05,
+        "n": 10924,
+        "n_events": 1226
+      },
+      "wqs_axis_weights_cvd": {
+        "axis_ahr_z": 0.1429,
+        "axis_er_stress_apoptosis_z": 0.1429,
+        "axis_herg_z": 0.1429,
+        "axis_inflammation_fibrosis_z": 0.1429,
+        "axis_mito_mmp_z": 0.1429,
+        "axis_ppar_lxr_fxr_z": 0.1429,
+        "axis_vascular_endothelial_z": 0.1429
+      },
+      "temporal_split": {
+        "discovery_1999_2008": {
+          "n": 4672,
+          "cvd_deaths": 319,
+          "cvd": {
+            "beta": -0.0651,
+            "se": 0.0914,
+            "HR": 0.937,
+            "CI_95_low": 0.7833,
+            "CI_95_high": 1.1209,
+            "p_value": 0.4766,
+            "n": 4297,
+            "n_events": 282
+          },
+          "allcause": {
+            "beta": -0.1802,
+            "se": 0.0503,
+            "HR": 0.8351,
+            "CI_95_low": 0.7567,
+            "CI_95_high": 0.9216,
+            "p_value": 0.0003401,
+            "n": 4297,
+            "n_events": 910
+          }
+        },
+        "replication_2009_2018": {
+          "n": 8426,
+          "cvd_deaths": 195,
+          "cvd": {
+            "beta": -0.2928,
+            "se": 0.09,
+            "HR": 0.7462,
+            "CI_95_low": 0.6255,
+            "CI_95_high": 0.8901,
+            "p_value": 0.00114,
+            "n": 7475,
+            "n_events": 161
+          },
+          "allcause": {
+            "beta": -0.175,
+            "se": 0.057,
+            "HR": 0.8395,
+            "CI_95_low": 0.7508,
+            "CI_95_high": 0.9387,
+            "p_value": 0.002132,
+            "n": 7475,
+            "n_events": 540
+          }
+        }
+      },
+      "subclinical_cardiac_phenotypes": {
+        "log_hs_ctnt": {
+          "n": 1331,
+          "beta": -0.03193,
+          "se": 0.01872,
+          "ci_low": -0.06862,
+          "ci_high": 0.00476,
+          "pct_change_per_sd": -3.14,
+          "p_value": 0.08805842450369328
+        },
+        "log_hs_ctni": {
+          "n": 1330,
+          "beta": -0.05741,
+          "se": 0.02786,
+          "ci_low": -0.112,
+          "ci_high": -0.00281,
+          "pct_change_per_sd": -5.58,
+          "p_value": 0.03931611551652803
+        },
+        "log_nt_probnp": {
+          "n": 1331,
+          "beta": -0.09764,
+          "se": 0.03899,
+          "ci_low": -0.17406,
+          "ci_high": -0.02122,
+          "pct_change_per_sd": -9.3,
+          "p_value": 0.012267344068250585
+        },
+        "log_crp": {
+          "n": 8806,
+          "beta": -0.01627,
+          "se": 0.02015,
+          "ci_low": -0.05576,
+          "ci_high": 0.02322,
+          "pct_change_per_sd": -1.61,
+          "p_value": 0.4194302356039228
+        },
+        "sbp": {
+          "n": 11338,
+          "beta": 0.46582,
+          "se": 0.24601,
+          "ci_low": -0.01635,
+          "ci_high": 0.948,
+          "pct_change_per_sd": null,
+          "p_value": 0.05828886778587661
+        },
+        "non_hdl_chol": {
+          "n": 11785,
+          "beta": 3.25553,
+          "se": 0.67467,
+          "ci_low": 1.93319,
+          "ci_high": 4.57788,
+          "pct_change_per_sd": null,
+          "p_value": 1.397251384371856e-06
+        }
+      },
+      "per_biomarker_hr": {
+        "SER_PFOA": {
+          "cvd": {
+            "beta": -0.179,
+            "se": 0.0653,
+            "HR": 0.8361,
+            "CI_95_low": 0.7356,
+            "CI_95_high": 0.9503,
+            "p_value": 0.006131,
+            "n": 11772,
+            "n_events": 443
+          },
+          "all_cause": {
+            "beta": -0.1681,
+            "se": 0.038,
+            "HR": 0.8453,
+            "CI_95_low": 0.7846,
+            "CI_95_high": 0.9106,
+            "p_value": 9.729e-06,
+            "n": 11772,
+            "n_events": 1450
+          }
+        },
+        "SER_PFOS": {
+          "cvd": {
+            "beta": -0.1174,
+            "se": 0.0727,
+            "HR": 0.8892,
+            "CI_95_low": 0.7712,
+            "CI_95_high": 1.0253,
+            "p_value": 0.1062,
+            "n": 11772,
+            "n_events": 443
+          },
+          "all_cause": {
+            "beta": -0.1719,
+            "se": 0.0396,
+            "HR": 0.8421,
+            "CI_95_low": 0.7792,
+            "CI_95_high": 0.91,
+            "p_value": 1.413e-05,
+            "n": 11772,
+            "n_events": 1450
+          }
+        },
+        "SER_PFHXS": {
+          "cvd": {
+            "beta": -0.1452,
+            "se": 0.0597,
+            "HR": 0.8649,
+            "CI_95_low": 0.7694,
+            "CI_95_high": 0.9721,
+            "p_value": 0.01495,
+            "n": 11772,
+            "n_events": 443
+          },
+          "all_cause": {
+            "beta": -0.1068,
+            "se": 0.0363,
+            "HR": 0.8987,
+            "CI_95_low": 0.837,
+            "CI_95_high": 0.965,
+            "p_value": 0.003272,
+            "n": 11772,
+            "n_events": 1450
+          }
+        },
+        "SER_PFNA": {
+          "cvd": {
+            "beta": -0.0462,
+            "se": 0.0754,
+            "HR": 0.9548,
+            "CI_95_low": 0.8237,
+            "CI_95_high": 1.1068,
+            "p_value": 0.5395,
+            "n": 11772,
+            "n_events": 443
+          },
+          "all_cause": {
+            "beta": -0.1501,
+            "se": 0.0385,
+            "HR": 0.8606,
+            "CI_95_low": 0.7981,
+            "CI_95_high": 0.928,
+            "p_value": 9.541e-05,
+            "n": 11772,
+            "n_events": 1450
+          }
+        }
+      }
+    }
+  }
+}

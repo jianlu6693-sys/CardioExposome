@@ -1,0 +1,92 @@
+{
+  "nt_probnp_exact_strata_n": {
+    "full_cohort_model1": {
+      "nt_probnp_n": 2589,
+      "nt_probnp_pct": 9.82,
+      "nt_probnp_p": 0.0007232,
+      "cvd_n": 13069,
+      "cvd_events": 512,
+      "cvd_hr": 1.256,
+      "cvd_p": 0.001778
+    },
+    "full_cohort_plus_log_cotinine": {
+      "nt_probnp_n": 2577,
+      "nt_probnp_pct": 11.96,
+      "nt_probnp_p": 0.001964,
+      "cvd_n": 13051,
+      "cvd_events": 510,
+      "cvd_hr": 1.1224,
+      "cvd_p": 0.1632
+    },
+    "biochem_nonsmoker_cot_lt_10": {
+      "nt_probnp_n": 1906,
+      "nt_probnp_pct": 9.98,
+      "nt_probnp_p": 0.005829,
+      "cvd_n": 9738,
+      "cvd_events": 391,
+      "cvd_hr": 1.0861,
+      "cvd_p": 0.286
+    },
+    "strict_nonsmoker_cot_lt_3": {
+      "nt_probnp_n": 1857,
+      "nt_probnp_pct": 10.98,
+      "nt_probnp_p": 0.002572,
+      "cvd_n": 9511,
+      "cvd_events": 385,
+      "cvd_hr": 1.0722,
+      "cvd_p": 0.3737
+    },
+    "never_smoker_self_and_cot_lt_10": {
+      "nt_probnp_n": 1229,
+      "nt_probnp_pct": 15.74,
+      "nt_probnp_p": 0.0003267,
+      "cvd_n": 6725,
+      "cvd_events": 194,
+      "cvd_hr": 1.2541,
+      "cvd_p": 0.05777
+    },
+    "never_smoker_self_report": {
+      "nt_probnp_n": 1302,
+      "nt_probnp_pct": 14.71,
+      "nt_probnp_p": 0.000452,
+      "cvd_n": 7094,
+      "cvd_events": 203,
+      "cvd_hr": 1.2633,
+      "cvd_p": 0.04384
+    }
+  },
+  "model_weights_ohpah": {
+    "URX_1OHNAP": 0.1324,
+    "URX_2OHNAP": 0.1441,
+    "URX_3OHFLU": 0.1681,
+    "URX_2OHFLU": 0.1681,
+    "URX_1OHPHE": 0.173,
+    "URX_1OHPYR": 0.2143
+  },
+  "cvd_cox_equal_weight": {
+    "beta": 0.1678,
+    "se": 0.0743,
+    "HR": 1.1827,
+    "CI_95_low": 1.0224,
+    "CI_95_high": 1.3681,
+    "p_value": 0.02396
+  },
+  "cvd_cox_model_weighted": {
+    "beta": 0.161,
+    "se": 0.0739,
+    "HR": 1.1747,
+    "CI_95_low": 1.0163,
+    "CI_95_high": 1.3578,
+    "p_value": 0.0293
+  },
+  "nt_probnp_equal_weight": {
+    "pct": 9.34,
+    "t": 3.175,
+    "p": 0.001498
+  },
+  "nt_probnp_model_weighted": {
+    "pct": 9.21,
+    "t": 3.145,
+    "p": 0.001661
+  }
+}

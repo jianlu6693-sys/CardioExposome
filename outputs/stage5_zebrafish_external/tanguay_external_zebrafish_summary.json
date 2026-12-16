@@ -1,0 +1,121 @@
+{
+  "n_resolved_pahs": 48,
+  "n_unseen_pahs": 47,
+  "n_active_edem": 10,
+  "all_pahs_metrics": {
+    "ahr_class_prob": {
+      "label": "AhR Activation (L3)",
+      "auroc": 0.7237,
+      "prauc": 0.3621,
+      "spearman_rho_vs_edem_rate": 0.3396,
+      "spearman_p": 0.01819
+    },
+    "vascular_endothelial_class_prob": {
+      "label": "Vascular BioMAP (L3)",
+      "auroc": 0.6263,
+      "prauc": 0.3127,
+      "spearman_rho_vs_edem_rate": 0.349,
+      "spearman_p": 0.01504
+    },
+    "mito_mmp_class_prob": {
+      "label": "Mito MMP (L2)",
+      "auroc": 0.6421,
+      "prauc": 0.3962,
+      "spearman_rho_vs_edem_rate": 0.3231,
+      "spearman_p": 0.02511
+    },
+    "er_stress_apoptosis_class_prob": {
+      "label": "ER/Apoptosis (L2)",
+      "auroc": 0.6395,
+      "prauc": 0.3288,
+      "spearman_rho_vs_edem_rate": 0.3618,
+      "spearman_p": 0.01151
+    },
+    "ppar_lxr_fxr_class_prob": {
+      "label": "PPAR/LXR/FXR (L3)",
+      "auroc": 0.6474,
+      "prauc": 0.3497,
+      "spearman_rho_vs_edem_rate": 0.3524,
+      "spearman_p": 0.01404
+    },
+    "zebrafish_cardio_class_prob": {
+      "label": "Zebrafish Cardio (L4)",
+      "auroc": 0.6474,
+      "prauc": 0.3602,
+      "spearman_rho_vs_edem_rate": 0.3903,
+      "spearman_p": 0.006101
+    },
+    "robust_pod_pac50": {
+      "label": "CardioExposome Robust POD",
+      "auroc": 0.6803,
+      "prauc": 0.3377,
+      "spearman_rho_vs_edem_rate": 0.3706,
+      "spearman_p": 0.009513
+    },
+    "composite_pah_cardio_score": {
+      "label": "Multi-Axis Composite (AhR+Vasc+Mito)",
+      "auroc": 0.6711,
+      "prauc": 0.3553,
+      "spearman_rho_vs_edem_rate": 0.2986,
+      "spearman_p": 0.03928
+    }
+  },
+  "strictly_unseen_pahs_metrics": {
+    "ahr_class_prob": {
+      "label": "AhR Activation (L3)",
+      "auroc": 0.7135,
+      "prauc": 0.3386,
+      "spearman_rho_vs_edem_rate": 0.319,
+      "spearman_p": 0.02886
+    },
+    "vascular_endothelial_class_prob": {
+      "label": "Vascular BioMAP (L3)",
+      "auroc": 0.5994,
+      "prauc": 0.2781,
+      "spearman_rho_vs_edem_rate": 0.3209,
+      "spearman_p": 0.02786
+    },
+    "mito_mmp_class_prob": {
+      "label": "Mito MMP (L2)",
+      "auroc": 0.617,
+      "prauc": 0.3697,
+      "spearman_rho_vs_edem_rate": 0.2955,
+      "spearman_p": 0.04371
+    },
+    "er_stress_apoptosis_class_prob": {
+      "label": "ER/Apoptosis (L2)",
+      "auroc": 0.6082,
+      "prauc": 0.2829,
+      "spearman_rho_vs_edem_rate": 0.3302,
+      "spearman_p": 0.0234
+    },
+    "ppar_lxr_fxr_class_prob": {
+      "label": "PPAR/LXR/FXR (L3)",
+      "auroc": 0.617,
+      "prauc": 0.3039,
+      "spearman_rho_vs_edem_rate": 0.3191,
+      "spearman_p": 0.0288
+    },
+    "zebrafish_cardio_class_prob": {
+      "label": "Zebrafish Cardio (L4)",
+      "auroc": 0.6111,
+      "prauc": 0.2902,
+      "spearman_rho_vs_edem_rate": 0.3516,
+      "spearman_p": 0.01537
+    },
+    "robust_pod_pac50": {
+      "label": "CardioExposome Robust POD",
+      "auroc": 0.6652,
+      "prauc": 0.3122,
+      "spearman_rho_vs_edem_rate": 0.352,
+      "spearman_p": 0.01526
+    },
+    "composite_pah_cardio_score": {
+      "label": "Multi-Axis Composite (AhR+Vasc+Mito)",
+      "auroc": 0.6433,
+      "prauc": 0.3098,
+      "spearman_rho_vs_edem_rate": 0.2628,
+      "spearman_p": 0.07428
+    }
+  }
+}

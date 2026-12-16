@@ -1,0 +1,195 @@
+# Stage 1 Configuration: 4-Layer 14-Axis Panoramic Cardiotoxome & Anti-Leakage Splits
+
+paths:
+  raw_dir: "data/raw"
+  interim_dir: "data/interim"
+  processed_dir: "data/processed"
+
+standardization:
+  keep_stereochemistry: true
+  canonicalize_tautomer: false      # Preserve stereo; deduplicate & prevent leakage via inchikey14
+  min_heavy_atoms: 3
+  max_mw: 1200.0
+  exclude_metals_from_qsar: true    # Metals/organometallics saved separately in organometallic_registry
+  exclude_mixtures: true            # Strip standard salts; flag true multi-organic mixtures
+
+# 4-Layer Panoramic Cardiotoxome Taxonomy (used for Figure 1, decoupled multi-task branches, and IVIVE)
+cardiotoxome_layers:
+  electrophysiology_calcium:
+    - herg
+    - nav15
+    - cav12
+    - ca_signaling
+  cardiomyocyte_injury:
+    - mito_mmp
+    - oxidative_stress
+    - er_stress_apoptosis
+  vascular_systemic:
+    - vascular_endothelial
+    - inflammation_fibrosis
+    - ahr
+    - ppar_lxr_fxr
+    - neurohumoral
+  in_vivo_clinical:
+    - zebrafish_cardio
+    - dictrank
+
+chembl:
+  targets:
+    # --- Layer 1: Electrophysiology & Excitation-Contraction Coupling ---
+    herg:
+      target_chembl_id: "CHEMBL240"
+      axis: "herg"
+      regression_endpoint: "herg_pic50"
+      name: "hERG (KCNH2)"
+      active_threshold_uM: 10.0     # <= 10 uM active (pIC50 >= 5.0)
+    nav15:
+      target_chembl_id: "CHEMBL1980"
+      axis: "nav15"
+      regression_endpoint: "nav15_pic50"
+      name: "Nav1.5 (SCN5A)"
+      active_threshold_uM: 10.0
+    cav12:
+      target_chembl_id: "CHEMBL1940"
+      axis: "cav12"
+      regression_endpoint: "cav12_pic50"
+      name: "Cav1.2 (CACNA1C)"
+      active_threshold_uM: 10.0
+    ryr2:
+      target_chembl_id: "CHEMBL4745"
+      axis: "ca_signaling"
+      regression_endpoint: "ca_signaling_pac50"
+      name: "Ryanodine receptor 2 (RYR2)"
+      active_threshold_uM: 10.0
+    # --- Layer 3: Neurohumoral & Blood Pressure Regulation (unified with ToxCast GPCRs) ---
+    adrb1:
+      target_chembl_id: "CHEMBL213"
+      axis: "neurohumoral"
+      regression_endpoint: "neurohumoral_pic50"
+      name: "Beta-1 adrenergic receptor (ADRB1)"
+      active_threshold_uM: 10.0
+    adrb2:
+      target_chembl_id: "CHEMBL210"
+      axis: "neurohumoral"
+      regression_endpoint: "neurohumoral_pic50"
+      name: "Beta-2 adrenergic receptor (ADRB2)"
+      active_threshold_uM: 10.0
+    agtr1:
+      target_chembl_id: "CHEMBL227"
+      axis: "neurohumoral"
+      regression_endpoint: "neurohumoral_pic50"
+      name: "Angiotensin II type 1 receptor (AGTR1)"
+      active_threshold_uM: 10.0
+  standard_types: ["IC50", "Ki"]
+  assay_types: ["B"]
+  max_records_per_target: 25000
+
+dictrank:
+  # Official FDA DICTrank dataset URL (may require manual download if FDA portal redirects)
+  url: "https://www.fda.gov/media/172921/download"
+  local_filename: "dictrank_dataset_508.xlsx"
+
+toxcast:
+  # Strict exclusion regexes: drop viability/SRB cytotoxicity counter-screens and raw single-channel readouts
+  exclude_assay_patterns:
+    - "_viability$"
+    - "_SRB$"
+    - "_ch1$"
+    - "_ch2$"
+    - "_fitc$"
+    - "_rhodamine$"
+    - "_Vis$"
+    - "AutoFluor"
+  # Curated mechanistic axis regex rules verified against EPA invitrodb v4.3 assay_annotations
+  endpoint_assay_patterns:
+    # --- Layer 2: Cardiomyocyte Structural & Bioenergetic Injury ---
+    mito_mmp:
+      - "^TOX21_MMP_ratio$"
+      - "^APR_HepG2_MitoMembPot_"
+      - "^BSK_.*Mito"
+    oxidative_stress:
+      - "^TOX21_ARE_BLA_Agonist_ratio$"
+      - "^APR_HepG2_OxidativeStress_"
+      - "^ATG_NRF2_ARE_CIS$"
+    ca_signaling:
+      - "^NVS_IC_rCa"
+      - "^NVS_IC_rKCaCh$"
+      - "^TOX21_.*Calcium"
+      - "^ACEA_.*Cardio"
+    er_stress_apoptosis:
+      - "^TOX21_.*Casp3_7"
+      - "^TOX21_p53_BLA_p[0-9]_ratio$"
+      - "^APR_HepG2_p53Act_"
+      - "^APR_HepG2_CellLoss_"
+      - "^ATG_XBP1"
+      - "^TOX21_.*XBP1"
+      - "^TOX21_.*CHOP"
+    # --- Layer 3: Vascular, Inflammation/Fibrosis & Metabolic-Neurohumoral Regulation ---
+    vascular_endothelial:
+      - "^BSK_3C_(Eselectin|ICAM1|VCAM1|Thrombomodulin|TissueFactor|uPAR)$"
+      - "^BSK_4H_(VCAM1|Pselectin|VEGFRII|uPAR)$"
+      - "^BSK_CASM3C_(VCAM1|TissueFactor|Thrombomodulin|PAI1|LDLR|uPAR|SAA)$"
+    inflammation_fibrosis:
+      - "^TOX21_NFkB_BLA_agonist_ratio$"
+      - "^TOX21_AP1_BLA_agonist_ratio$"
+      - "^ATG_NF_kB_CIS$"
+      - "^ATG_AP_1_CIS$"
+      - "^BSK_3C_(IL8|MCP1)$"
+      - "^BSK_4H_(MCP1|Eotaxin3)$"
+      - "^BSK_CASM3C_(IL6|IL8|MCP1|MCSF)$"
+      - "^BSK_.*(TNFa|MMP1|MMP9|Collagen|TIMP)"
+    ahr:
+      - "^TOX21_AhR_LUC_Agonist$"
+      - "^ATG_Ahr_CIS$"
+    ppar_lxr_fxr:
+      - "^ATG_(PPARa|PPARd|PPARg|LXRa|LXRb|FXR)_TRANS$"
+      - "^TOX21_(PPARd|PPARg|FXR)_BLA_(Agonist|Antagonist)_ratio$"
+    neurohumoral:
+      - "^NVS_GPCR_hAdrb1$"
+      - "^NVS_GPCR_hAdrb2$"
+      - "^NVS_GPCR_hAT1$"
+    # --- Layer 4: In Vivo Developmental Cardiotoxicity (Tanguay + EPA Padilla Zebrafish) ---
+    zebrafish_cardio:
+      - "^Tanguay_ZF_120hpf_PE_legacy$"
+      - "^Tanguay_ZF_120hpf_EDEM$"
+      - "^Tanguay_ZF_120hpf_CIRC_legacy$"
+      - "^CCTE_Padilla_ZF_Score\\.Edema$"
+      - "^CCTE_Padilla_ZF_Score\\.Blood_pooling$"
+  active_threshold_uM: 30.0
+  er_stress_max_ac50_uM: 50.0       # Hard cap (<= 50 uM, pAC50 >= 4.30) for er_stress_apoptosis to exclude osmotic/solvent hits
+  tcpl_min_hitcall: 0.9             # Official EPA invitrodb v4.3 tcplfit2 continuous hitcall threshold
+  analytical_qc_exclude_t0: ["F", "Fc", "Fns", "Z"]
+  # EPA Cytotoxicity Burst specificity filter (Judson et al., Toxicol. Sci. 2016)
+  cytotox_burst_filter:
+    enabled: true
+    min_zscore: 3.0                 # Z = (cytotox_median_log - log10(ac50_uM)) / global_mad >= 3.0
+    require_below_lower_bound: true # Also require ac50_uM < cytotox_lower_bound_um
+    exempt_axes:                    # Apoptosis/cell-loss & whole-organism zebrafish are exempt
+      - "er_stress_apoptosis"
+      - "zebrafish_cardio"
+
+conflict_resolution:
+  # Higher integer = higher authority when resolving intra-assay conflicts for the same (inchikey14, assay_id)
+  source_authority:
+    fda_dictrank: 100
+    chembl_curated: 90
+    tdc_herg_karim: 85
+    tdc_herg: 80
+    toxcast_invitrodb: 75
+    zebrafish_hts: 70
+    sider: 50
+    demo_curated: 60
+  regression_max_std_log10: 1.0     # Intra-assay replicate conflict cutoff (log10 units)
+  drop_unresolved_conflicts: true
+  # Inter-assay aggregation across complementary assays within the SAME mechanistic axis:
+  # "most_sensitive" -> max(pAC50) (= min AC50 in uM, conservative for toxicology & IVIVE)
+  # "median"         -> median(pAC50) across active assays in the axis
+  axis_aggregation_mode: "most_sensitive"
+
+splits:
+  random_seed: 42
+  scaffold_split_ratios:
+    train: 0.80
+    val: 0.10
+    test: 0.10
+  ood_val_ratio_of_drugs: 0.15      # Val fraction carved by scaffold from pure drug set in Drug->Env OOD split

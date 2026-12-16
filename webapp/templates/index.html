@@ -1,0 +1,1051 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CardioExposome — Scientific Companion Web Server</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.plot.ly/plotly-2.27.0.min.js"></script>
+  <script src="https://3Dmol.org/build/3Dmol-min.js"></script>
+  <script type="text/javascript" src="https://jsme-editor.github.io/dist/jsme/jsme.nocache.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    body { background: #F8FAFC; color: #1E293B; font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; }
+    .font-mono { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace; }
+    .card { background: #FFFFFF; border: 1px solid #E2E8F0; box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04); }
+    .tab-btn { transition: all 0.16s ease; border-bottom: 2px solid transparent; }
+    .tab-btn.active { color: #1D4ED8; border-bottom-color: #1D4ED8; background: #EFF6FF; font-weight: 700; }
+    .sub-btn { transition: all 0.15s ease; }
+    .sub-btn.active { background: #0F172A; color: #FFFFFF; border-color: #0F172A; font-weight: 600; }
+    .svg-box svg { width: 100%; height: auto; max-height: 235px; background: #FFFFFF; border-radius: 0.5rem; }
+    .mini-svg svg { width: 100%; height: auto; max-height: 145px; background: #FFFFFF; border-radius: 0.45rem; }
+    #viewer3d { width: 100%; height: 495px; position: relative; border-radius: 0.65rem; overflow: hidden; border: 1px solid #CBD5E1; }
+    ::-webkit-scrollbar { width: 7px; height: 7px; }
+    ::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 4px; }
+  </style>
+</head>
+<body class="min-h-screen antialiased flex flex-col">
+  <!-- Top Scientific Publication Header (SwissADME / ADMETlab / Nature Portal Style) -->
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-lg bg-slate-900 flex items-center justify-center font-extrabold text-white tracking-tight text-sm shadow-sm">CE</div>
+        <div>
+          <div class="flex items-center gap-2">
+            <h1 class="text-base sm:text-lg font-extrabold tracking-tight text-slate-900">CardioExposome</h1>
+            <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-blue-50 text-blue-700 border border-blue-200">Companion Web Server · 19 Axes</span>
+          </div>
+          <p class="text-[11px] text-slate-500">Directional Multi-Scale Cardiotoxicity · 84,511 Transformation Edges · Split-Route IVIVE · Structural Pockets · NHANES (N=50,201)</p>
+        </div>
+      </div>
+      <div class="flex items-center gap-2 text-xs">
+        <button onclick="openModal('modal-api')" class="px-3 py-1.5 rounded-lg border border-slate-200 text-slate-700 hover:bg-slate-50 font-medium">API &amp; Methods</button>
+        <button onclick="openModal('modal-cite')" class="px-3 py-1.5 rounded-lg bg-slate-900 text-white hover:bg-slate-800 font-semibold">Cite Paper</button>
+      </div>
+    </div>
+    <!-- Clean Academic Tab Strip -->
+    <div class="border-t border-slate-100 bg-white">
+      <nav class="max-w-7xl mx-auto px-4 sm:px-6 flex overflow-x-auto gap-1" id="nav-tabs">
+        <button onclick="switchTab('predict')" id="btn-predict" class="tab-btn active px-3.5 py-2.5 text-xs text-slate-600 hover:text-slate-900 whitespace-nowrap">1. Live Predictor &amp; Bioactivation</button>
+        <button onclick="switchTab('darkmatter')" id="btn-darkmatter" class="tab-btn px-3.5 py-2.5 text-xs text-slate-600 hover:text-slate-900 whitespace-nowrap">2. Dark-Matter &amp; HRMS Screener</button>
+        <button onclick="switchTab('ivive')" id="btn-ivive" class="tab-btn px-3.5 py-2.5 text-xs text-slate-600 hover:text-slate-900 whitespace-nowrap">3. Split-Route IVIVE Sandbox</button>
+        <button onclick="switchTab('cryoem')" id="btn-cryoem" class="tab-btn px-3.5 py-2.5 text-xs text-slate-600 hover:text-slate-900 whitespace-nowrap">4. 3D Cryo-EM &amp; Crystal Pockets</button>
+        <button onclick="switchTab('evidence')" id="btn-evidence" class="tab-btn px-3.5 py-2.5 text-xs text-slate-600 hover:text-slate-900 whitespace-nowrap">5. NHANES 50k, Zebrafish &amp; Audit</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto w-full px-4 sm:px-6 py-5 space-y-5 flex-1">
+    <!-- ===================================================================== -->
+    <!-- MODULE 1: LIVE PREDICTOR & BIOACTIVATION STUDIO                       -->
+    <!-- ===================================================================== -->
+    <section id="tab-predict" class="space-y-5">
+      <div class="card rounded-xl p-5 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-sm sm:text-base font-bold text-slate-900">Module 1 · Live Cardiotoxicity Profiler &amp; Bioactivation Studio</h2>
+            <p class="text-xs text-slate-500">Enter a SMILES string, chemical name, InChIKey, or draw a 2D structure. Outputs 19-axis Hurdle potencies, 90% Split Conformal intervals, Tanimoto AD status, nearest training neighbor, and 1-step transformation products.</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="text-[11px] font-semibold px-2.5 py-1 rounded-md bg-emerald-50 text-emerald-700 border border-emerald-200">15/18 Positive R² · 90.9% Conformal Cov</span>
+            <button onclick="exportSessionJSON()" id="btn-export-json" class="hidden text-[11px] font-semibold px-2.5 py-1 rounded-md border border-slate-300 text-slate-700 hover:bg-slate-50">Export JSON</button>
+          </div>
+        </div>
+
+        <!-- 4 Reviewer Showcase Pills + Controls -->
+        <div class="bg-slate-50 border border-slate-200 rounded-lg p-3 space-y-2">
+          <div class="flex flex-wrap gap-1.5 items-center">
+            <span class="text-[11px] font-bold text-slate-700 mr-1">One-Click Manuscript Showcase:</span>
+            {% for p in presets if p.primary %}
+            <button onclick="loadPreset('{{ p.smiles }}', {{ p.exposure }}, '{{ p.origin }}')"
+              class="text-xs px-3 py-1 rounded-full font-semibold border transition {% if p.badge=='env' %}bg-rose-50 border-rose-200 text-rose-700 hover:bg-rose-100{% elif p.badge=='consumer' %}bg-amber-50 border-amber-200 text-amber-800 hover:bg-amber-100{% elif p.badge=='pharma' %}bg-blue-50 border-blue-200 text-blue-700 hover:bg-blue-100{% else %}bg-emerald-50 border-emerald-200 text-emerald-700 hover:bg-emerald-100{% endif %}">
+              {{ p.name }}
+            </button>
+            {% endfor %}
+          </div>
+          <div class="flex flex-wrap gap-1.5 items-center">
+            <span class="text-[11px] text-slate-500 mr-1">Additional Examples:</span>
+            {% for p in presets if not p.primary %}
+            <button onclick="loadPreset('{{ p.smiles }}', {{ p.exposure }}, '{{ p.origin }}')" class="text-[11px] px-2.5 py-0.5 rounded-full bg-white hover:bg-slate-100 text-slate-600 border border-slate-200 transition">
+              {{ p.name }}
+            </button>
+            {% endfor %}
+          </div>
+        </div>
+
+        <!-- Query Bar -->
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-3 items-end">
+          <div class="md:col-span-5">
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Canonical SMILES / Chemical Name / InChIKey</label>
+            <input id="inp-smiles" type="text" value="CC(C)(C)CC(C)(C)c1ccc(O)cc1" placeholder="e.g., 2-tert-Octylphenol, PCMX, Metoprolol, or SMILES..."
+              class="w-full px-3 py-2 rounded-lg bg-white border border-slate-300 text-sm text-slate-900 font-mono focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500" />
+          </div>
+          <div class="md:col-span-2">
+            <label class="block text-xs font-semibold text-slate-700 mb-1">SEEM3 Intake (mg/kg/d)</label>
+            <input id="inp-exp" type="number" step="0.00001" value="0.385"
+              class="w-full px-3 py-2 rounded-lg bg-white border border-slate-300 text-sm text-slate-900 font-mono focus:outline-none focus:ring-2 focus:ring-blue-500" />
+          </div>
+          <div class="md:col-span-2">
+            <label class="block text-xs font-semibold text-slate-700 mb-1">IVIVE Route</label>
+            <select id="inp-origin" class="w-full px-3 py-2 rounded-lg bg-white border border-slate-300 text-xs text-slate-800">
+              <option value="environmental">Track A: Env. Oral TP</option>
+              <option value="human_hepatic" selected>Track B: Hepatic CYP450</option>
+            </select>
+          </div>
+          <div class="md:col-span-3 flex gap-2">
+            <button onclick="toggleSketcher()" class="px-3 py-2 rounded-lg bg-white hover:bg-slate-50 text-xs font-semibold text-slate-700 border border-slate-300">2D Sketcher</button>
+            <button id="btn-run-predict" onclick="runPrediction()"
+              class="flex-1 py-2 px-4 rounded-lg bg-blue-600 hover:bg-blue-700 text-white font-semibold text-sm shadow-sm transition">
+              Run Analysis
+            </button>
+          </div>
+        </div>
+
+        <!-- Optional 2D JSME Sketcher Drawer -->
+        <div id="sketcher-drawer" class="hidden border border-slate-200 rounded-lg p-3 bg-slate-50 space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold text-slate-800">2D Molecular Sketcher (JSME)</span>
+            <div class="flex gap-2">
+              <button onclick="applySketcher()" class="px-3 py-1 rounded-md bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold">Apply Drawn SMILES</button>
+              <button onclick="toggleSketcher()" class="px-2.5 py-1 rounded-md bg-white border border-slate-300 text-slate-600 text-xs">Close</button>
+            </div>
+          </div>
+          <div id="jsme_container" class="bg-white rounded border border-slate-200 overflow-hidden" style="width:100%; height:310px;"></div>
+        </div>
+      </div>
+
+      <!-- KPI Summary Strip -->
+      <div id="pred-kpis" class="grid grid-cols-2 md:grid-cols-5 gap-3 hidden">
+        <div class="card rounded-xl p-3.5">
+          <div class="text-[11px] font-medium text-slate-500">Robust 2nd-Axis POD</div>
+          <div id="kpi-pod" class="text-xl font-extrabold text-blue-700 mt-0.5 font-mono">—</div>
+          <div id="kpi-topax" class="text-[11px] text-slate-600 truncate">—</div>
+        </div>
+        <div class="card rounded-xl p-3.5">
+          <div class="text-[11px] font-medium text-slate-500">Applicability Domain (Tanimoto)</div>
+          <div id="kpi-ad" class="text-xl font-extrabold mt-0.5">—</div>
+          <div id="kpi-ad-sub" class="text-[11px] text-slate-600">—</div>
+        </div>
+        <div class="card rounded-xl p-3.5">
+          <div class="text-[11px] font-medium text-slate-500">Human Equivalent Dose (AED)</div>
+          <div id="kpi-aed" class="text-xl font-extrabold text-amber-700 mt-0.5 font-mono">—</div>
+          <div id="kpi-adme" class="text-[11px] text-slate-600 font-mono">—</div>
+        </div>
+        <div class="card rounded-xl p-3.5">
+          <div class="text-[11px] font-medium text-slate-500">Point BER_U95 &amp; P(&lt;100)</div>
+          <div id="kpi-ber" class="text-xl font-extrabold text-rose-700 mt-0.5 font-mono">—</div>
+          <div id="kpi-mcci" class="text-[11px] text-slate-600 font-mono">—</div>
+        </div>
+        <div class="card rounded-xl p-3.5">
+          <div class="text-[11px] font-medium text-slate-500">HRMS Exact Mass [M+H]+</div>
+          <div id="kpi-mz" class="text-xl font-extrabold text-slate-900 mt-0.5 font-mono">—</div>
+          <div id="kpi-mw" class="text-[11px] text-slate-600 font-mono">—</div>
+        </div>
+      </div>
+
+      <!-- Main Prediction Body -->
+      <div id="pred-body" class="grid grid-cols-1 lg:grid-cols-12 gap-5 hidden">
+        <div class="lg:col-span-5 space-y-4">
+          <div class="card rounded-xl p-4 space-y-2.5">
+            <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+              <h3 class="text-sm font-bold text-slate-900">2D Atom-Occlusion Toxicophore Saliency</h3>
+              <span class="text-[10px] font-semibold px-2 py-0.5 rounded bg-rose-50 text-rose-700 border border-rose-200">Red/Amber = High Attribution</span>
+            </div>
+            <div id="svg-container" class="svg-box flex items-center justify-center border border-slate-100 rounded-lg p-1"></div>
+            <div class="text-[11px] text-slate-600 space-y-1 pt-1">
+              <div><strong class="text-slate-800">Resolved:</strong> <span id="out-name" class="font-semibold text-blue-700"></span> · <strong class="text-slate-800">InChIKey:</strong> <span id="out-ik" class="font-mono text-slate-700"></span></div>
+              <div><strong class="text-slate-800">IVIVE Route:</strong> <span id="out-route" class="text-teal-700 font-medium"></span></div>
+            </div>
+          </div>
+
+          <div class="card rounded-xl p-4 space-y-2.5">
+            <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+              <h3 class="text-sm font-bold text-slate-900">Nearest Training Neighbor (Tanimoto AD)</h3>
+              <span id="nn-sim-badge" class="text-[11px] px-2 py-0.5 rounded bg-emerald-50 text-emerald-700 border border-emerald-200 font-bold font-mono">—</span>
+            </div>
+            <div class="grid grid-cols-12 gap-3 items-center">
+              <div id="nn-svg" class="col-span-6 mini-svg border border-slate-100 rounded-lg"></div>
+              <div class="col-span-6 text-[11px] space-y-1.5">
+                <div id="nn-name" class="font-bold text-slate-900 truncate">—</div>
+                <div id="nn-domain" class="text-slate-500">—</div>
+                <div id="nn-axes" class="text-blue-700 text-[10px] font-medium leading-snug">—</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7 card rounded-xl p-4 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-2">
+            <h3 class="text-sm font-bold text-slate-900">4-Layer 19-Axis Profile (90% Split Conformal CIs &amp; P(Active))</h3>
+            <div class="flex gap-1 text-[11px]">
+              <button onclick="setChartMode('bar')" id="btn-mode-bar" class="sub-btn active px-2.5 py-1 rounded-md border border-slate-300">Conformal CI Bars</button>
+              <button onclick="setChartMode('radar')" id="btn-mode-radar" class="sub-btn px-2.5 py-1 rounded-md border border-slate-300 text-slate-700">19-Axis Radar</button>
+            </div>
+          </div>
+          <div id="plot-19axis" style="height:430px;"></div>
+          <div class="overflow-x-auto max-h-[215px] border-t border-slate-200 pt-2">
+            <table class="w-full text-[11px] text-left">
+              <thead class="text-slate-500 bg-slate-50 sticky top-0 border-b border-slate-200">
+                <tr><th class="py-1.5 px-2">Cardiovascular Axis</th><th class="px-2">P(active)</th><th class="px-2">Hurdle ± q90</th><th class="px-2">AD Tanimoto</th><th class="px-2">Regression Reliability Tier</th></tr>
+              </thead>
+              <tbody id="tbody-ad-lights" class="divide-y divide-slate-100"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Simulated TPs -->
+      <div id="pred-tps-card" class="card rounded-xl p-4 hidden space-y-3">
+        <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+          <h3 class="text-sm font-bold text-slate-900">Live 1-Step Bioactivation Simulator (20 Environmental &amp; CYP450 SMARTS Rules)</h3>
+          <span class="text-[11px] text-slate-500">Click "Inspect TP" to run full 19-axis &amp; IVIVE profiling on any generated transformation product</span>
+        </div>
+        <div id="tp-cards-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- MODULE 2: 84,511-EDGE DARK-MATTER & LC-HRMS SCREENER                  -->
+    <!-- ===================================================================== -->
+    <section id="tab-darkmatter" class="hidden space-y-4">
+      <div class="card rounded-xl p-5 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-base font-bold text-slate-900">Module 2 · 84,511-Edge Dark-Matter Atlas &amp; LC-HRMS Suspect Screener</h2>
+            <p class="text-xs text-slate-500">Screen 13,030 bioactivated TPs (867 Tier-1 SusDat/Blood-Exposome; 12,163 Tier-2 unmonitored; 10,614 in Tanimoto ≥ 0.25 AD) by exact mass m/z, LogP, reaction, or BER &lt; 100.</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <div id="dm-badge" class="text-xs font-semibold text-blue-700 bg-blue-50 border border-blue-200 px-3 py-1 rounded-lg">Loading…</div>
+            <button onclick="exportDarkMatterCSV()" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold shadow-sm">Export NORMAN CSV</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 md:grid-cols-12 gap-2.5 bg-slate-50 p-3 rounded-lg border border-slate-200">
+          <input id="dm-search" type="text" placeholder="Parent / InChIKey-14 / SMILES..." class="col-span-2 md:col-span-3 px-3 py-1.5 rounded-lg bg-white border border-slate-300 text-xs text-slate-900" />
+          <input id="dm-mz" type="number" step="0.0001" placeholder="Exact m/z (e.g. 223.169)" class="md:col-span-2 px-2.5 py-1.5 rounded-lg bg-white border border-slate-300 text-xs text-slate-900 font-mono" />
+          <select id="dm-adduct" class="md:col-span-1 px-2 py-1.5 rounded-lg bg-white border border-slate-300 text-xs text-slate-800"><option value="pos">[M+H]+</option><option value="neg">[M-H]-</option></select>
+          <select id="dm-ppm" class="md:col-span-1 px-2 py-1.5 rounded-lg bg-white border border-slate-300 text-xs text-slate-800"><option value="5">±5 ppm</option><option value="10" selected>±10 ppm</option><option value="25">±25 ppm</option></select>
+          <input id="dm-logp-min" type="number" step="0.5" placeholder="LogP min" class="md:col-span-1 px-2 py-1.5 rounded-lg bg-white border border-slate-300 text-xs text-slate-900" />
+          <input id="dm-logp-max" type="number" step="0.5" placeholder="LogP max" class="md:col-span-1 px-2 py-1.5 rounded-lg bg-white border border-slate-300 text-xs text-slate-900" />
+          <select id="dm-domain" class="md:col-span-2 px-2 py-1.5 rounded-lg bg-white border border-slate-300 text-xs text-slate-800">
+            <option value="all">All Parent Domains</option>
+            <option value="Pesticide">Pesticide / Agrochem</option>
+            <option value="Consumer">Consumer / UV / Plastic</option>
+            <option value="Industrial">Industrial / Env.</option>
+            <option value="Pharma">Pharma / PPCP</option>
+          </select>
+          <button onclick="loadDarkMatter()" class="md:col-span-1 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold">Screen</button>
+
+          <select id="dm-tier" class="col-span-2 md:col-span-3 px-2.5 py-1.5 rounded-lg bg-white border border-slate-300 text-xs text-slate-800">
+            <option value="all">All 13,030 Bioactivated Edges</option>
+            <option value="tier1">Tier-1 SusDat/Blood-Exposome (867)</option>
+            <option value="tier2">Tier-2 Unmonitored Dark Matter (12,163)</option>
+            <option value="ber_lt100">IVIVE High-Risk BER_U95 &lt; 100</option>
+          </select>
+          <select id="dm-tanimoto" class="md:col-span-3 px-2.5 py-1.5 rounded-lg bg-white border border-slate-300 text-xs text-slate-800">
+            <option value="all">All Tanimoto Levels</option>
+            <option value="novel_ad" selected>Novel Bioactivations (0.25 ≤ T &lt; 1.00)</option>
+            <option value="rediscovery">Internal Rediscoveries (T = 1.000)</option>
+            <option value="in_ad">All In-Domain (T ≥ 0.25)</option>
+          </select>
+          <select id="dm-axis" class="md:col-span-3 px-2.5 py-1.5 rounded-lg bg-white border border-slate-300 text-xs text-slate-800">
+            <option value="all">All 18 Quantitative Axes</option>
+            <option value="vegfr_angiogenesis">VEGFR2 Anti-Angiogenesis (R²=0.46)</option>
+            <option value="thyroid_endocrine_cardiac">Thyroid-Cardiac (R²=0.08)</option>
+            <option value="sympathomimetic_agonist">Sympathomimetic Agonist (R²=0.69)</option>
+            <option value="htr2b_valvulopathy">5-HT2B Valvulopathy (R²=0.26)</option>
+            <option value="pparg_agonist">PPARγ Agonist (R²=0.06)</option>
+            <option value="ahr">AhR Activation (R²=0.33)</option>
+            <option value="cav12">Cav1.2 Ca2+ (R²=0.78)</option>
+            <option value="mito_mmp">Mitochondrial MMP (Prior)</option>
+          </select>
+          <select id="dm-rxn" class="md:col-span-3 px-2.5 py-1.5 rounded-lg bg-white border border-slate-300 text-xs text-slate-800">
+            <option value="all">All Reaction Classes</option>
+            <option value="aromatic_hydroxylation">Aromatic Hydroxylation</option>
+            <option value="photolysis_hydroxylation">Photolysis Hydroxylation</option>
+            <option value="disinfection_chlorination">Disinfection Chlorination</option>
+            <option value="o_dealkylation">O-Dealkylation</option>
+            <option value="n_dealkylation">N-Dealkylation</option>
+            <option value="esterase_hydrolysis">Esterase Hydrolysis</option>
+          </select>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+          <div class="lg:col-span-8 border border-slate-200 rounded-xl p-3 bg-white">
+            <div class="text-xs font-bold text-slate-800 mb-1">Interactive Bioactivation Volcano (Click any dot to compare Parent → TP)</div>
+            <div id="plot-dm-volcano" style="height:310px;"></div>
+          </div>
+          <div class="lg:col-span-4 border border-slate-200 rounded-xl p-3 bg-slate-50 flex flex-col justify-between space-y-2">
+            <div class="text-xs font-bold text-slate-900">Selected Parent → TP Comparison</div>
+            <div id="dm-pair-meta" class="text-[11px] text-slate-600">Click any volcano scatter point or table row to compare 2D Parent vs. Bioactivated TP structures.</div>
+            <div class="grid grid-cols-2 gap-2">
+              <div class="bg-white p-1.5 rounded border border-slate-200"><div class="text-[10px] font-semibold text-blue-700 mb-0.5">Parent</div><div id="dm-par-svg" class="mini-svg"></div></div>
+              <div class="bg-white p-1.5 rounded border border-rose-200"><div class="text-[10px] font-semibold text-rose-700 mb-0.5">Bioactivated TP</div><div id="dm-tp-svg" class="mini-svg"></div></div>
+            </div>
+            <button id="dm-send-studio" class="hidden w-full py-1.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold">Inspect TP in Live Studio</button>
+          </div>
+        </div>
+
+        <div class="overflow-x-auto max-h-[380px] border border-slate-200 rounded-lg">
+          <table class="w-full text-xs text-left">
+            <thead class="text-slate-600 bg-slate-50 border-b border-slate-200 sticky top-0">
+              <tr>
+                <th class="py-2 px-3">Parent Compound</th>
+                <th class="py-2 px-3">Reaction / Origin</th>
+                <th class="py-2 px-3">Top Axis</th>
+                <th class="py-2 px-3">ΔpAC50 (TP)</th>
+                <th class="py-2 px-3">Tanimoto</th>
+                <th class="py-2 px-3">[M+H]+ / LogP</th>
+                <th class="py-2 px-3">Tier / BER</th>
+                <th class="py-2 px-3">Action</th>
+              </tr>
+            </thead>
+            <tbody id="tbody-dm" class="divide-y divide-slate-100 bg-white"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- MODULE 3: SPLIT-ROUTE IVIVE & 10,000-DRAW MONTE CARLO SANDBOX         -->
+    <!-- ===================================================================== -->
+    <section id="tab-ivive" class="hidden space-y-4">
+      <div class="card rounded-xl p-5 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-base font-bold text-slate-900">Module 3 · Split-Route Human IVIVE &amp; 10,000-Draw Monte Carlo Risk Sandbox</h2>
+            <p class="text-xs text-slate-500">Real-time mass-balance toxicokinetics contrasting Environmental Oral TPs (<span class="font-semibold text-rose-700">AED_oral vs. SEEM3</span>) against Hepatic CYP450 Metabolites (<span class="font-semibold text-teal-700">Css,free vs. POD_free</span>).</p>
+          </div>
+          <div id="iv-verdict-badge" class="text-xs font-bold px-3 py-1 rounded-lg bg-slate-100 text-slate-700 border border-slate-200">Ready</div>
+        </div>
+
+        <div class="flex flex-wrap gap-1.5 items-center bg-slate-50 p-2.5 rounded-lg border border-slate-200">
+          <span class="text-[11px] font-bold text-slate-700 mr-1">IVIVE Showcase Molecules:</span>
+          <button onclick="setIvivePreset('2-tert-Octylphenol','human_hepatic')" class="text-[11px] px-2.5 py-1 rounded-full bg-rose-50 text-rose-700 border border-rose-200 hover:bg-rose-100 font-medium">2-tert-Octylphenol (VEGFR2)</button>
+          <button onclick="setIvivePreset('PCMX','environmental')" class="text-[11px] px-2.5 py-1 rounded-full bg-amber-50 text-amber-800 border border-amber-200 hover:bg-amber-100 font-medium">PCMX (Thyroid)</button>
+          <button onclick="setIvivePreset('4-Ethylanisole','human_hepatic')" class="text-[11px] px-2.5 py-1 rounded-full bg-blue-50 text-blue-700 border border-blue-200 hover:bg-blue-100 font-medium">4-Ethylanisole → 4-Ethylphenol</button>
+          <button onclick="setIvivePreset('Diundecyl Phthalate','human_hepatic')" class="text-[11px] px-2.5 py-1 rounded-full bg-purple-50 text-purple-700 border border-purple-200 hover:bg-purple-100 font-medium">Diundecyl Phthalate (PPARγ)</button>
+          <button onclick="setIvivePreset('PBDE-47','human_hepatic')" class="text-[11px] px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 hover:bg-emerald-100 font-medium">PBDE-47 (TK-Cleared Control)</button>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-end">
+          <div class="md:col-span-3">
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Molecule (SMILES or Name)</label>
+            <input id="iv-query" type="text" value="2-tert-Octylphenol" class="w-full px-3 py-2 rounded-lg bg-white border border-slate-300 text-xs text-slate-900 font-mono" />
+          </div>
+          <div class="md:col-span-2">
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Mass-Balance Route</label>
+            <select id="iv-route" onchange="updateIviveSliderLabel(); runIviveSandbox()" class="w-full px-2.5 py-2 rounded-lg bg-white border border-slate-300 text-xs text-slate-800">
+              <option value="environmental">Env. Oral (AED_oral)</option>
+              <option value="human_hepatic" selected>Hepatic CYP450 (Css,free)</option>
+            </select>
+          </div>
+          <div class="md:col-span-3">
+            <label id="iv-slider-lbl" class="block text-xs font-semibold text-slate-700 mb-1">Hepatic Fraction fm: <span id="iv-pct-val" class="text-blue-700 font-bold">25%</span></label>
+            <input id="iv-pct" type="range" min="1" max="60" value="25" oninput="document.getElementById('iv-pct-val').textContent=this.value+'%'" onchange="runIviveSandbox()" class="w-full accent-blue-600" />
+          </div>
+          <div class="md:col-span-2">
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Exposure Scenario</label>
+            <select id="iv-scenario" onchange="runIviveSandbox()" class="w-full px-2.5 py-2 rounded-lg bg-white border border-slate-300 text-xs text-slate-800">
+              <option value="median">SEEM3 Median</option>
+              <option value="u95" selected>SEEM3 95th Upper</option>
+              <option value="sensitive">Sensitive Subpop. U95</option>
+            </select>
+          </div>
+          <div class="md:col-span-2 flex items-center gap-2">
+            <label class="flex items-center gap-1.5 text-xs text-slate-700 cursor-pointer font-medium">
+              <input id="iv-armitage" type="checkbox" checked onchange="runIviveSandbox()" class="accent-teal-600 w-4 h-4" />
+              <span>Armitage f_free</span>
+            </label>
+            <button onclick="runIviveSandbox()" class="ml-auto px-3 py-2 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold">Run MC</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2 md:grid-cols-5 gap-3">
+        <div class="card rounded-xl p-3"><div class="text-[11px] text-slate-500">Point BER_U95</div><div id="iv-k-ber" class="text-xl font-extrabold text-rose-700 font-mono">—</div><div id="iv-k-ci" class="text-[10px] text-slate-500 font-mono">—</div></div>
+        <div class="card rounded-xl p-3"><div class="text-[11px] text-slate-500">Posterior P(BER &lt; 100)</div><div id="iv-k-prob" class="text-xl font-extrabold text-amber-700 font-mono">—</div><div id="iv-k-ax" class="text-[10px] text-slate-500">—</div></div>
+        <div class="card rounded-xl p-3"><div class="text-[11px] text-slate-500">Armitage Free POD</div><div id="iv-k-free" class="text-xl font-extrabold text-teal-700 font-mono">—</div><div id="iv-k-loss" class="text-[10px] text-slate-500 font-mono">—</div></div>
+        <div class="card rounded-xl p-3"><div class="text-[11px] text-slate-500">Human AED</div><div id="iv-k-aed" class="text-xl font-extrabold text-blue-700 font-mono">—</div><div id="iv-k-exp" class="text-[10px] text-slate-500 font-mono">—</div></div>
+        <div class="card rounded-xl p-3"><div class="text-[11px] text-slate-500">Armitage OFF Reference</div><div id="iv-k-off" class="text-xl font-extrabold text-slate-700 font-mono">—</div><div class="text-[10px] text-slate-500">Nominal bias if omitted</div></div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+        <div class="lg:col-span-6 card rounded-xl p-4">
+          <h3 class="text-sm font-bold text-slate-900 mb-1">10,000-Draw QSAR-ADME Posterior log10(BER) Density</h3>
+          <div id="plot-iv-dist" style="height:320px;"></div>
+        </div>
+        <div class="lg:col-span-3 card rounded-xl p-4">
+          <h3 class="text-sm font-bold text-slate-900 mb-1">Risk Exceedance Gauge</h3>
+          <div id="plot-iv-gauge" style="height:320px;"></div>
+        </div>
+        <div class="lg:col-span-3 card rounded-xl p-4">
+          <h3 class="text-sm font-bold text-slate-900 mb-1">Yield / fm Sweep BER</h3>
+          <div id="plot-iv-sweep" style="height:320px;"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- MODULE 4: 3D CRYO-EM & CRYSTAL BINDING POCKET VIEWER                  -->
+    <!-- ===================================================================== -->
+    <section id="tab-cryoem" class="hidden space-y-4">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <div class="lg:col-span-4 card rounded-xl p-4 space-y-3">
+          <h2 class="text-sm font-bold text-slate-900">Module 4 · Human Cryo-EM &amp; Crystal Pockets (16 Complexes)</h2>
+          <p class="text-[11px] text-slate-500">AutoDock Vina 1.2.5 poses (unified exhaustiveness = 16) in human VEGFR2 (4ASD), PPARγ (6ONJ), TRβ (3GWS), 5-HT2B (6DRX), AhR (7ZUB), and hERG (7CN1) showing <strong class="text-amber-700">3D D–H···A ≥ 120° geometric H-bonds</strong> &amp; ±1.5–2.0 kcal/mol noise-floor disclosure.</p>
+          <div id="cryo-list" class="space-y-1.5 max-h-[455px] overflow-y-auto pr-1"></div>
+        </div>
+        <div class="lg:col-span-8 card rounded-xl p-4 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 id="cryo-title" class="text-sm font-bold text-slate-900">Select a structural complex…</h3>
+              <p id="cryo-sub" class="text-xs text-blue-700 font-medium"></p>
+            </div>
+            <div class="flex gap-1.5 text-[11px]">
+              <button onclick="toggle3DStyle('cartoon')" class="px-2.5 py-1 rounded-md bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-300 font-medium">Cartoon</button>
+              <button onclick="toggle3DStyle('surface')" class="px-2.5 py-1 rounded-md bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-300 font-medium">Surface</button>
+              <button onclick="toggleParentPose()" class="px-2.5 py-1 rounded-md bg-blue-50 hover:bg-blue-100 text-blue-800 border border-blue-200 font-medium">Toggle Parent Ghost</button>
+              <button onclick="toggleHBonds()" class="px-2.5 py-1 rounded-md bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 font-medium">Toggle H-Bonds</button>
+            </div>
+          </div>
+          <div class="relative">
+            <div id="viewer3d"></div>
+            <div class="absolute bottom-2 left-2 bg-slate-900/85 border border-slate-700 rounded-md px-2.5 py-1 text-[10px] text-slate-200 pointer-events-none">
+              Cyan Ghost = Parent · Gold Sticks = TP · Yellow Dashed = ≥120° H-Bonds · Vina Noise Floor ±1.5–2.0 kcal/mol
+            </div>
+          </div>
+          <div id="cryo-stats" class="grid grid-cols-2 md:grid-cols-4 gap-2 text-xs"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- MODULE 5: NHANES 50K, LIVE ZEBRAFISH (48 PAHs), & BENCHMARK AUDIT     -->
+    <!-- ===================================================================== -->
+    <section id="tab-evidence" class="hidden space-y-4">
+      <div class="card rounded-xl p-4 flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 class="text-base font-bold text-slate-900">Module 5 · Human Cohort (CDC NHANES N=50,201), Zebrafish (19,968 Wells), &amp; Audits</h2>
+          <p class="text-xs text-slate-500">Clinical biomarker decoupling across cotinine control strata, 18-year mortality curves, external zebrafish screening, and dual-scope Hard-Decoy benchmarks.</p>
+        </div>
+        <div class="flex gap-1.5 text-xs">
+          <button onclick="setEvidenceSub('nhanes')" id="sub-nhanes" class="sub-btn active px-3 py-1.5 rounded-lg border border-slate-300">Human NHANES (50k)</button>
+          <button onclick="setEvidenceSub('zebrafish')" id="sub-zebrafish" class="sub-btn px-3 py-1.5 rounded-lg border border-slate-300 text-slate-700">Zebrafish (48 PAHs)</button>
+          <button onclick="setEvidenceSub('bench')" id="sub-bench" class="sub-btn px-3 py-1.5 rounded-lg border border-slate-300 text-slate-700">19-Axis Benchmarks &amp; Rules</button>
+        </div>
+      </div>
+
+      <!-- SUB-VIEW 5A: NHANES -->
+      <div id="ev-nhanes" class="space-y-4">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+          <div class="card rounded-xl p-4 space-y-2">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h3 class="text-sm font-bold text-slate-900">Triple-Biomarker Dissociation across Cotinine Strata</h3>
+              <select id="nh-stratum" onchange="renderNhanesTriple()" class="px-2.5 py-1 rounded-lg bg-white border border-slate-300 text-xs text-slate-800 font-medium">
+                <option value="full_cohort_model1">Full Cohort (Model 1)</option>
+                <option value="full_cohort_plus_log_cotinine">+ Cont. Log-Cotinine</option>
+                <option value="biochem_nonsmoker_cot_lt_10">Cotinine &lt; 10 ng/mL</option>
+                <option value="strict_nonsmoker_cot_lt_3">Strict Cotinine &lt; 3 ng/mL</option>
+                <option value="never_smoker_self_report">Self-Reported Never-Smoker</option>
+                <option value="never_smoker_self_and_cot_lt_10" selected>Double-Screened Never-Smoker</option>
+              </select>
+            </div>
+            <div id="plot-nh-triple" style="height:310px;"></div>
+            <div class="text-[11px] text-slate-500">2001–04 stored sera (n=2,560 full sera): <strong class="text-rose-700">NT-proBNP surges +15.7%</strong> in double-screened never-smokers while <strong class="text-slate-700">hs-cTnT (-2.3%, p=0.091)</strong>, <strong class="text-slate-700">hs-cTnI (+1.1%, p=0.561)</strong>, and <strong class="text-slate-700">CRP</strong> remain null.</div>
+          </div>
+          <div class="card rounded-xl p-4">
+            <h3 class="text-sm font-bold text-slate-900 mb-2">18-Year Adjusted Cumulative CVD Mortality (2-OH-Fluorene)</h3>
+            <div id="plot-nh-km" style="height:345px;"></div>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+          <div class="card rounded-xl p-4">
+            <h3 class="text-sm font-bold text-slate-900 mb-2">OH-PAH Weighting Parity &amp; Collinear WQS (~14.3% Uniform)</h3>
+            <div id="plot-nh-wqs" style="height:295px;"></div>
+          </div>
+          <div class="card rounded-xl p-4">
+            <h3 class="text-sm font-bold text-slate-900 mb-2">25 Individual Biomarkers: CVD vs. All-Cause Mortality HR</h3>
+            <div id="plot-nh-quad" style="height:295px;"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SUB-VIEW 5B: ZEBRAFISH -->
+      <div id="ev-zebrafish" class="hidden space-y-4">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+          <div class="lg:col-span-8 card rounded-xl p-4">
+            <h3 class="text-sm font-bold text-slate-900 mb-1">External Live Zebrafish Embryo Validation (48 PAHs / 19,968 Wells)</h3>
+            <p class="text-[11px] text-slate-500 mb-2">Hover or click any PAH dot to inspect its structure, predicted AhR/Zebrafish scores, and measured live edema rate (all-axis-unseen n=39: ρ=0.34, p=0.035).</p>
+            <div id="plot-zf-scatter" style="height:400px;"></div>
+          </div>
+          <div class="lg:col-span-4 card rounded-xl p-4 space-y-3">
+            <h3 class="text-sm font-bold text-slate-900">Selected PAH Embryo Profile</h3>
+            <div id="zf-svg" class="svg-box flex items-center justify-center border border-slate-100 rounded-lg p-1"><span class="text-xs text-slate-400">Click any scatter point…</span></div>
+            <div id="zf-meta" class="text-xs text-slate-700 space-y-1"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SUB-VIEW 5C: BENCHMARKS -->
+      <div id="ev-bench" class="hidden space-y-4">
+        <div id="dual-hard-decoy-cards" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3"></div>
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+          <div class="card rounded-xl p-4">
+            <h3 class="text-sm font-bold text-slate-900 mb-2">19-Axis Unseen Murcko Scaffold AUROC</h3>
+            <div id="plot-bench-auroc" style="height:385px;"></div>
+          </div>
+          <div class="card rounded-xl p-4">
+            <h3 class="text-sm font-bold text-slate-900 mb-2">Active-Only 18-Axis Potency Regression (15/18 Positive R²)</h3>
+            <div id="plot-bench-reg" style="height:385px;"></div>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+          <div class="card rounded-xl p-4 overflow-x-auto max-h-[300px]">
+            <h3 class="text-sm font-bold text-slate-900 mb-2">OOD Assay-Siloing Audit</h3>
+            <table class="w-full text-xs text-left"><thead class="text-slate-600 bg-slate-50 border-b border-slate-200"><tr><th class="py-1.5 px-2">Axis</th><th>Drug-Only N</th><th>+721 Bridge N</th><th>Env OOD Test N</th></tr></thead><tbody id="tbody-ood" class="divide-y divide-slate-100"></tbody></table>
+          </div>
+          <div class="card rounded-xl p-4 overflow-x-auto max-h-[300px]">
+            <h3 class="text-sm font-bold text-slate-900 mb-2">All 20 Curated SMARTS Transformation Rules</h3>
+            <table class="w-full text-xs text-left"><thead class="text-slate-600 bg-slate-50 border-b border-slate-200"><tr><th class="py-1.5 px-2">#</th><th>Rule ID</th><th>Origin</th><th>Reaction Class</th></tr></thead><tbody id="tbody-smarts" class="divide-y divide-slate-100"></tbody></table>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Academic Footer -->
+  <footer class="border-t border-slate-200 bg-white mt-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-4 flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-500">
+      <div><strong>CardioExposome Companion Web Server</strong> · 4-Layer 19-Axis Pharmacologically Directional Atlas · CRAN R <code class="font-mono">httk 3.0.1</code> + CDC NHANES</div>
+      <div>Research use only · Transparent reporting of R² ≤ 0 priors &amp; Vina ±1.5–2.0 kcal/mol error floor</div>
+    </div>
+  </footer>
+
+  <!-- Cite Modal -->
+  <div id="modal-cite" class="hidden fixed inset-0 bg-slate-900/50 z-50 flex items-center justify-center p-4" onclick="if(event.target===this) closeModal('modal-cite')">
+    <div class="bg-white rounded-xl max-w-lg w-full p-5 space-y-3 shadow-xl border border-slate-200">
+      <div class="flex justify-between items-center"><h3 class="text-sm font-bold text-slate-900">Cite CardioExposome</h3><button onclick="closeModal('modal-cite')" class="text-slate-400 hover:text-slate-700">✕</button></div>
+      <p class="text-xs text-slate-600">If you use predictions, transformation suspect lists, or split-route IVIVE calculations in your research, please cite:</p>
+      <pre class="bg-slate-50 border border-slate-200 rounded-lg p-3 text-[11px] font-mono text-slate-800 whitespace-pre-wrap">Mapping the Hidden Cardiovascular Toxicity of Environmental Chemical Transformation Products. CardioExposome (2026).</pre>
+    </div>
+  </div>
+
+  <!-- API Docs Modal -->
+  <div id="modal-api" class="hidden fixed inset-0 bg-slate-900/50 z-50 flex items-center justify-center p-4" onclick="if(event.target===this) closeModal('modal-api')">
+    <div class="bg-white rounded-xl max-w-xl w-full p-5 space-y-3 shadow-xl border border-slate-200">
+      <div class="flex justify-between items-center"><h3 class="text-sm font-bold text-slate-900">Programmatic REST API Endpoints</h3><button onclick="closeModal('modal-api')" class="text-slate-400 hover:text-slate-700">✕</button></div>
+      <div class="text-xs text-slate-600 space-y-2 font-mono">
+        <div class="bg-slate-50 p-2 rounded border border-slate-200"><strong>POST /api/predict</strong> — {"smiles": "2-tert-Octylphenol", "exposure_mgkgday": 0.385, "tp_origin": "human_hepatic"}</div>
+        <div class="bg-slate-50 p-2 rounded border border-slate-200"><strong>POST /api/ivive_sandbox</strong> — {"query": "PCMX", "route": "environmental", "yield_pct": 10, "armitage_on": true}</div>
+        <div class="bg-slate-50 p-2 rounded border border-slate-200"><strong>GET /api/darkmatter?mz=223.169&amp;ppm=10&amp;tanimoto_tier=novel_ad</strong></div>
+        <div class="bg-slate-50 p-2 rounded border border-slate-200"><strong>GET /api/darkmatter/export.csv</strong> — Download filtered NORMAN Suspect List</div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const tabs = ['predict', 'darkmatter', 'ivive', 'cryoem', 'evidence'];
+    const loaded = {};
+    let lastPredData = null, chartMode = 'bar';
+    let viewer3d = null, currentPose = null, showParent = true, showHb = true, recStyle = 'cartoon';
+    let nhData = null, zfRows = null, jsmeApplet = null;
+
+    function openModal(id) { document.getElementById(id).classList.remove('hidden'); }
+    function closeModal(id) { document.getElementById(id).classList.add('hidden'); }
+
+    function jsmeOnLoad() { try { jsmeApplet = new JSApplet.JSME("jsme_container", "100%", "305px", { options: "oldlook,star,nozoom" }); } catch (e) {} }
+    function toggleSketcher() {
+      const el = document.getElementById('sketcher-drawer');
+      el.classList.toggle('hidden');
+      if (!el.classList.contains('hidden') && !jsmeApplet && typeof JSApplet !== 'undefined') jsmeOnLoad();
+    }
+    function applySketcher() { if (jsmeApplet) { const smi = jsmeApplet.smiles(); if (smi) { document.getElementById('inp-smiles').value = smi; toggleSketcher(); runPrediction(); } } }
+
+    function exportSessionJSON() {
+      if (!lastPredData) return;
+      const blob = new Blob([JSON.stringify(lastPredData, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a'); a.href = URL.createObjectURL(blob);
+      a.download = `CardioExposome_${lastPredData.inchikey.slice(0,14)}.json`; a.click();
+    }
+
+    function switchTab(name) {
+      tabs.forEach(t => {
+        document.getElementById('tab-' + t).classList.toggle('hidden', t !== name);
+        document.getElementById('btn-' + t).classList.toggle('active', t === name);
+      });
+      if (name === 'darkmatter' && !loaded.dm) { loaded.dm = true; loadDarkMatter(); }
+      if (name === 'ivive' && !loaded.ivive) { loaded.ivive = true; runIviveSandbox(); }
+      if (name === 'cryoem' && !loaded.cryo) { loaded.cryo = true; loadCryoList(); }
+      if (name === 'evidence' && !loaded.ev) { loaded.ev = true; loadNhanes(); loadZebrafish(); loadBenchmark(); }
+    }
+
+    function loadPreset(smi, exp, orig) {
+      document.getElementById('inp-smiles').value = smi;
+      document.getElementById('inp-exp').value = exp;
+      document.getElementById('inp-origin').value = orig;
+      switchTab('predict');
+      runPrediction();
+    }
+
+    function setChartMode(m) {
+      chartMode = m;
+      document.getElementById('btn-mode-bar').classList.toggle('active', m === 'bar');
+      document.getElementById('btn-mode-radar').classList.toggle('active', m === 'radar');
+      if (lastPredData) render19AxisChart(lastPredData);
+    }
+
+    function render19AxisChart(d) {
+      const axes = d.axes.filter(a => a.hurdle_pac50 !== null);
+      if (chartMode === 'radar') {
+        const theta = axes.map(a => a.label), r = axes.map(a => a.hurdle_pac50), p = axes.map(a => 3.5 + (a.prob_active || 0) * 3.5);
+        Plotly.newPlot('plot-19axis', [
+          { type: 'scatterpolar', r: [...r, r[0]], theta: [...theta, theta[0]], fill: 'toself', name: 'Hurdle pAC50', line: { color: '#DC2626', width: 2 }, fillcolor: 'rgba(220,38,38,0.12)' },
+          { type: 'scatterpolar', r: [...p, p[0]], theta: [...theta, theta[0]], name: 'P(Active) scaled', line: { color: '#2563EB', dash: 'dot', width: 2 } },
+        ], {
+          paper_bgcolor: '#ffffff',
+          polar: { bgcolor: '#F8FAFC', radialaxis: { range: [3.2, 7.6], color: '#475569', gridcolor: '#E2E8F0' }, angularaxis: { color: '#1E293B', tickfont: { size: 9 } } },
+          margin: { l: 55, r: 55, t: 25, b: 25 }, legend: { font: { color: '#334155', size: 10 }, orientation: 'h', y: -0.05 }
+        }, { responsive: true, displayModeBar: false });
+        return;
+      }
+      const labels = axes.map(a => `${a.ad_in_domain ? '●' : '▲'} ${a.label}${a.screening_prior_flag ? ' *' : ''}`);
+      const vals = axes.map(a => a.hurdle_pac50), q90 = axes.map(a => a.conformal_q90 || 1.0);
+      const probs = axes.map(a => `P=${Math.round((a.prob_active||0)*100)}% · T=${a.ad_tanimoto.toFixed(2)}`);
+      const colors = axes.map(a => !a.ad_in_domain ? '#94A3B8' : (a.hurdle_pac50 >= 5.0 ? '#DC2626' : (a.hurdle_pac50 >= 4.5 ? '#D97706' : '#2563EB')));
+      const anns = [...labels].reverse().map((lbl, idx) => {
+        const revIdx = axes.length - 1 - idx;
+        return { x: vals[revIdx] + q90[revIdx] + 0.14, y: lbl, text: probs[revIdx], showarrow: false, xanchor: 'left', font: { size: 9, color: '#334155' } };
+      });
+      Plotly.newPlot('plot-19axis', [{
+        type: 'bar', orientation: 'h', y: [...labels].reverse(), x: [...vals].reverse(),
+        error_x: { type: 'data', array: [...q90].reverse(), visible: true, color: '#475569', thickness: 1.1, width: 3 },
+        marker: { color: [...colors].reverse() }, hovertext: [...probs].reverse(),
+      }], {
+        paper_bgcolor: '#ffffff', plot_bgcolor: '#ffffff',
+        margin: { l: 175, r: 95, t: 10, b: 36 },
+        annotations: anns,
+        xaxis: { title: 'Hurdle pAC50 ± 90% Split Conformal Error Bar (● In-AD ≥0.25 | ▲ OOD | * R²≤0)', range: [3.2, 9.4], color: '#475569', gridcolor: '#E2E8F0' },
+        yaxis: { color: '#1E293B', tickfont: { size: 9.5 } },
+        shapes: [{ type: 'line', x0: 4.5, x1: 4.5, y0: -0.5, y1: axes.length - 0.5, line: { color: '#DC2626', dash: 'dot', width: 1.5 } }]
+      }, { responsive: true, displayModeBar: false });
+    }
+
+    async function runPrediction() {
+      const btn = document.getElementById('btn-run-predict');
+      btn.textContent = 'Running…'; btn.disabled = true;
+      try {
+        const resp = await fetch('/api/predict', {
+          method: 'POST', headers: {'Content-Type': 'application/json'},
+          body: JSON.stringify({
+            smiles: document.getElementById('inp-smiles').value,
+            exposure_mgkgday: parseFloat(document.getElementById('inp-exp').value) || 0.0005,
+            tp_origin: document.getElementById('inp-origin').value,
+            run_bioactivation: true,
+          })
+        });
+        const d = await resp.json();
+        if (d.error) { alert(d.error); return; }
+        lastPredData = d;
+        document.getElementById('pred-kpis').classList.remove('hidden');
+        document.getElementById('pred-body').classList.remove('hidden');
+        document.getElementById('pred-tps-card').classList.remove('hidden');
+        document.getElementById('btn-export-json').classList.remove('hidden');
+
+        document.getElementById('kpi-pod').textContent = d.pod_pac50.toFixed(2) + ' pAC50';
+        document.getElementById('kpi-topax').textContent = 'Top: ' + d.top_axis;
+        const inAdAll = d.overall_max_tanimoto >= 0.25;
+        document.getElementById('kpi-ad').innerHTML = inAdAll ? `<span class="text-emerald-700 font-mono">IN-AD (${d.overall_max_tanimoto.toFixed(2)})</span>` : `<span class="text-rose-700 font-mono">OOD (${d.overall_max_tanimoto.toFixed(2)})</span>`;
+        document.getElementById('kpi-ad-sub').textContent = inAdAll ? 'Green: Tanimoto ≥ 0.25' : 'Caution: Outside Train AD';
+        document.getElementById('kpi-aed').textContent = d.ivive.aed_mgkgday + ' mg/kg/d';
+        document.getElementById('kpi-adme').textContent = 'f_free=' + d.ivive.armitage_f_free + ' · fup=' + d.ivive.est_fup;
+        document.getElementById('kpi-ber').textContent = 'BER ' + d.ivive.ber_u95_pt + ' (' + Math.round(d.ivive.mc_prob_ber_lt_100 * 100) + '% <100)';
+        document.getElementById('kpi-mcci').textContent = 'MC CI: [' + d.ivive.mc_ber_p05 + ', ' + d.ivive.mc_ber_p95 + ']';
+        document.getElementById('kpi-mz').textContent = d.ivive.mz_mh_pos.toFixed(4);
+        document.getElementById('kpi-mw').textContent = 'MW ' + d.ivive.mw + ' · LogP ' + d.ivive.logp;
+
+        document.getElementById('svg-container').innerHTML = d.saliency_svg;
+        document.getElementById('out-name').textContent = d.resolved_name || d.canonical_smiles.slice(0,24);
+        document.getElementById('out-ik').textContent = d.inchikey;
+        document.getElementById('out-route').textContent = d.ivive.route_label;
+
+        if (d.nearest_neighbor) {
+          document.getElementById('nn-svg').innerHTML = d.nearest_neighbor.svg;
+          document.getElementById('nn-name').textContent = d.nearest_neighbor.name;
+          document.getElementById('nn-domain').textContent = 'Domain: ' + d.nearest_neighbor.domain;
+          document.getElementById('nn-sim-badge').textContent = 'T = ' + d.nearest_neighbor.similarity.toFixed(3);
+          document.getElementById('nn-axes').textContent = 'Train Actives: ' + (d.nearest_neighbor.active_axes.join(', ') || 'Negative Ctrl');
+        }
+        render19AxisChart(d);
+
+        const tbL = document.getElementById('tbody-ad-lights'); tbL.innerHTML = '';
+        d.axes.forEach(a => {
+          const adBadge = a.ad_in_domain ? `<span class="px-1.5 py-0.5 rounded bg-emerald-50 text-emerald-700 border border-emerald-200 font-bold font-mono">● ${a.ad_tanimoto.toFixed(2)}</span>` : `<span class="px-1.5 py-0.5 rounded bg-rose-50 text-rose-700 border border-rose-200 font-bold font-mono">▲ ${a.ad_tanimoto.toFixed(2)}</span>`;
+          const tierCls = a.reg_tier.includes('High') ? 'text-emerald-700 font-semibold' : (a.reg_tier.includes('Switch') ? 'text-amber-700' : 'text-rose-700');
+          tbL.innerHTML += `<tr class="hover:bg-slate-50"><td class="py-1.5 px-2 font-semibold text-slate-800">${a.label}</td><td class="px-2 font-mono">${Math.round((a.prob_active||0)*100)}%</td><td class="px-2 font-mono">${a.hurdle_pac50!==null ? a.hurdle_pac50.toFixed(2)+' ± '+a.conformal_q90.toFixed(2) : 'Binary'}</td><td class="px-2">${adBadge}</td><td class="px-2 ${tierCls}">${a.reg_tier}</td></tr>`;
+        });
+
+        const grid = document.getElementById('tp-cards-grid'); grid.innerHTML = '';
+        if (!d.simulated_tps.length) {
+          grid.innerHTML = '<div class="col-span-3 text-xs text-slate-500 py-3 text-center">No 1-step SMARTS reactive motifs matched on this molecule.</div>';
+        } else {
+          d.simulated_tps.forEach(tp => {
+            grid.innerHTML += `
+              <div class="bg-slate-50 border ${tp.is_bioactivated?'border-rose-300 bg-rose-50/30':'border-slate-200'} rounded-lg p-3 space-y-2">
+                <div class="flex justify-between items-center text-[11px]">
+                  <span class="font-bold text-slate-900">${tp.reaction_class}</span>
+                  ${tp.is_bioactivated?'<span class="px-1.5 py-0.5 rounded bg-rose-100 text-rose-700 font-bold">BIOACTIVATED</span>':'<span class="text-slate-500">Baseline</span>'}
+                </div>
+                <div class="mini-svg border border-slate-200 rounded bg-white p-1">${tp.tp_svg}</div>
+                <div class="text-[11px] flex justify-between text-slate-700">
+                  <span>Axis: <strong class="text-blue-700">${tp.top_amplified_axis}</strong></span>
+                  <span class="font-bold font-mono ${tp.max_delta_pac50>=0.8?'text-rose-700':'text-slate-700'}">${tp.max_delta_pac50>=0?'+':''}${tp.max_delta_pac50}</span>
+                </div>
+                <div class="text-[10px] flex justify-between items-center text-slate-500">
+                  <span class="font-mono">[M+H]+ ${tp.mz_mh_pos} · ${tp.tp_origin}</span>
+                  <button onclick="loadPreset('${tp.tp_smiles.replace(/'/g, "\\'")}', ${parseFloat(document.getElementById('inp-exp').value)*0.1}, '${tp.tp_origin}')" class="px-2 py-0.5 rounded bg-blue-600 hover:bg-blue-700 text-white font-semibold">Inspect TP</button>
+                </div>
+              </div>`;
+          });
+        }
+      } finally { btn.textContent = 'Run Analysis'; btn.disabled = false; }
+    }
+
+    function _dmParams() {
+      return new URLSearchParams({
+        q: document.getElementById('dm-search').value, mz: document.getElementById('dm-mz').value,
+        adduct: document.getElementById('dm-adduct').value, ppm: document.getElementById('dm-ppm').value,
+        logp_min: document.getElementById('dm-logp-min').value, logp_max: document.getElementById('dm-logp-max').value,
+        domain: document.getElementById('dm-domain').value, tier: document.getElementById('dm-tier').value,
+        tanimoto_tier: document.getElementById('dm-tanimoto').value, axis: document.getElementById('dm-axis').value,
+        rxn: document.getElementById('dm-rxn').value, limit: '80',
+      }).toString();
+    }
+    function exportDarkMatterCSV() { window.location.href = '/api/darkmatter/export.csv?' + _dmParams(); }
+
+    async function showDmPair(psmi, tsmi, metaText) {
+      document.getElementById('dm-pair-meta').textContent = metaText;
+      const [rp, rt] = await Promise.all([
+        fetch('/api/mol_svg?w=240&h=150&smiles=' + encodeURIComponent(psmi)).then(r => r.json()),
+        fetch('/api/mol_svg?w=240&h=150&smiles=' + encodeURIComponent(tsmi)).then(r => r.json()),
+      ]);
+      document.getElementById('dm-par-svg').innerHTML = rp.svg;
+      document.getElementById('dm-tp-svg').innerHTML = rt.svg;
+      const btn = document.getElementById('dm-send-studio');
+      btn.classList.remove('hidden'); btn.onclick = () => loadPreset(tsmi, 0.0005, 'environmental');
+    }
+
+    async function loadDarkMatter() {
+      const d = await (await fetch('/api/darkmatter?' + _dmParams())).json();
+      document.getElementById('dm-badge').textContent = `${d.total_matches.toLocaleString()} matches (DB: ${d.total_amplified_db.toLocaleString()})`;
+      const vp = d.volcano_points || [], t1 = vp.filter(v => v.t1), t2 = vp.filter(v => !v.t1);
+      Plotly.newPlot('plot-dm-volcano', [
+        { name: 'Tier-2 Unmonitored', type: 'scatter', mode: 'markers', x: t2.map(v=>v.x), y: t2.map(v=>v.y), customdata: t2, text: t2.map(v=>`${v.name} (${v.axis}) Δ=+${v.delta}`), marker: { color: '#2563EB', size: 5, opacity: 0.40 } },
+        { name: 'Tier-1 SusDat Matched', type: 'scatter', mode: 'markers', x: t1.map(v=>v.x), y: t1.map(v=>v.y), customdata: t1, text: t1.map(v=>`${v.name} (${v.axis}) Δ=+${v.delta}`), marker: { color: '#DC2626', size: 6.5, opacity: 0.78 } },
+      ], {
+        paper_bgcolor: '#ffffff', plot_bgcolor: '#ffffff', margin: { l: 45, r: 15, t: 10, b: 36 },
+        xaxis: { title: 'Parent pAC50', color: '#475569', gridcolor: '#E2E8F0' },
+        yaxis: { title: 'Bioactivated TP pAC50', color: '#475569', gridcolor: '#E2E8F0' },
+        legend: { orientation: 'h', y: 1.09, font: { color: '#334155', size: 10 } }
+      }, { responsive: true, displayModeBar: false });
+      document.getElementById('plot-dm-volcano').on('plotly_click', ev => {
+        const pt = ev.points[0].customdata;
+        showDmPair(pt.psmi, pt.tsmi, `${pt.name} | ${pt.rxn} → ${pt.axis} (Δ=+${pt.delta}, T=${pt.tan}, m/z ${pt.mz_pos})`);
+      });
+
+      const tb = document.getElementById('tbody-dm'); tb.innerHTML = '';
+      d.rows.forEach(r => {
+        const isT1 = r.ms_external_hrms_flag === true || r.ms_external_hrms_flag === 'True';
+        const berStr = r.ber_tp_u95 ? `BER=${Number(r.ber_tp_u95).toFixed(1)}` : (isT1 ? 'Tier-1' : 'Tier-2');
+        const tr = document.createElement('tr'); tr.className = 'hover:bg-blue-50/40 cursor-pointer';
+        tr.onclick = () => showDmPair(r.parent_smiles, r.tp_smiles, `${r.parent_name} | ${r.reaction_class} → ${r.top_amplified_axis} (Δ=+${Number(r.max_delta_pac50).toFixed(2)})`);
+        tr.innerHTML = `
+          <td class="py-2 px-3 font-semibold text-slate-900 max-w-[180px] truncate" title="${r.parent_name}">${r.parent_name}</td>
+          <td class="py-2 px-3 text-slate-600">${r.reaction_class} <span class="text-[10px] text-slate-400">(${r.tp_origin})</span></td>
+          <td class="py-2 px-3 text-blue-700 font-medium">${r.top_amplified_axis}</td>
+          <td class="py-2 px-3 font-bold text-rose-700 font-mono">+${Number(r.max_delta_pac50).toFixed(2)} (${Number(r.tp_top_axis_pac50).toFixed(2)})</td>
+          <td class="py-2 px-3 font-mono text-emerald-700">${Number(r.tp_max_tanimoto_to_axis_actives||0).toFixed(2)}</td>
+          <td class="py-2 px-3 font-mono text-slate-700">${Number(r.mz_mh_pos||0).toFixed(4)} / ${Number(r.tp_logp||0).toFixed(1)}</td>
+          <td class="py-2 px-3 text-[11px]">${isT1?'<span class="px-1.5 py-0.5 rounded bg-rose-50 text-rose-700 border border-rose-200 font-bold">T1</span> ':'<span class="px-1.5 py-0.5 rounded bg-amber-50 text-amber-800 border border-amber-200 font-bold">T2</span> '}<span class="text-slate-600">${berStr}</span></td>
+          <td class="py-2 px-3"><button onclick="event.stopPropagation(); loadPreset('${String(r.tp_smiles).replace(/'/g, "\\'")}', ${Number(r.seem3_u95_mgkgday||0.0005)*0.1}, '${r.tp_origin}')" class="px-2 py-0.5 rounded bg-blue-600 hover:bg-blue-700 text-white text-[11px] font-semibold">Studio</button></td>`;
+        tb.appendChild(tr);
+      });
+    }
+
+    function updateIviveSliderLabel() {
+      const rt = document.getElementById('iv-route').value, sl = document.getElementById('iv-pct');
+      if (rt === 'human_hepatic') { sl.min = 5; sl.max = 60; sl.value = 25; document.getElementById('iv-slider-lbl').innerHTML = 'Hepatic Fraction fm: <span id="iv-pct-val" class="text-blue-700 font-bold">25%</span>'; }
+      else { sl.min = 1; sl.max = 50; sl.value = 10; document.getElementById('iv-slider-lbl').innerHTML = 'Env. Transformation Yield: <span id="iv-pct-val" class="text-blue-700 font-bold">10%</span>'; }
+    }
+    function setIvivePreset(q, rt) { document.getElementById('iv-query').value = q; document.getElementById('iv-route').value = rt; updateIviveSliderLabel(); runIviveSandbox(); }
+
+    async function runIviveSandbox() {
+      const pct = parseFloat(document.getElementById('iv-pct').value), rt = document.getElementById('iv-route').value;
+      const d = await (await fetch('/api/ivive_sandbox', {
+        method: 'POST', headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({
+          query: document.getElementById('iv-query').value, route: rt,
+          yield_pct: rt === 'environmental' ? pct : 10, fm_pct: rt === 'human_hepatic' ? pct : 25,
+          exposure_scenario: document.getElementById('iv-scenario').value,
+          armitage_on: document.getElementById('iv-armitage').checked,
+        })
+      })).json();
+      if (d.error) { alert(d.error); return; }
+      const iv = d.ivive, b = document.getElementById('iv-verdict-badge');
+      b.textContent = d.verdict;
+      b.className = 'text-xs font-bold px-3 py-1 rounded-lg border ' + (iv.ber_u95_pt < 100 ? 'bg-rose-50 text-rose-700 border-rose-200' : 'bg-emerald-50 text-emerald-700 border-emerald-200');
+      document.getElementById('iv-k-ber').textContent = iv.ber_u95_pt;
+      document.getElementById('iv-k-ci').textContent = `90% CI: [${iv.mc_ber_p05}, ${iv.mc_ber_p95}]`;
+      document.getElementById('iv-k-prob').textContent = (iv.mc_prob_ber_lt_100 * 100).toFixed(1) + '%';
+      document.getElementById('iv-k-ax').textContent = `${d.top_axis} (RMSE=${d.axis_rmse})`;
+      document.getElementById('iv-k-free').textContent = iv.pod_free_uM + ' µM';
+      document.getElementById('iv-k-loss').textContent = `Media loss: ${iv.armitage_loss_pct}% (f_free=${iv.armitage_f_free})`;
+      document.getElementById('iv-k-aed').textContent = iv.aed_mgkgday + ' mg/kg/d';
+      document.getElementById('iv-k-exp').textContent = `Exp: ${d.exposure_used_mgkgday} mg/kg/d`;
+      document.getElementById('iv-k-off').textContent = d.armitage_off_ber_pt;
+
+      const hx = iv.mc_hist_x, hy = iv.mc_hist_y;
+      const xD = hx.filter(x => x <= 2.0), yD = hy.slice(0, xD.length), xS = hx.filter(x => x >= 2.0), yS = hy.slice(hx.length - xS.length);
+      Plotly.newPlot('plot-iv-dist', [
+        { x: xD, y: yD, type: 'scatter', mode: 'lines', fill: 'tozeroy', name: 'Danger Zone (BER < 100)', line: { color: '#DC2626', width: 2 }, fillcolor: 'rgba(220,38,38,0.22)' },
+        { x: xS, y: yS, type: 'scatter', mode: 'lines', fill: 'tozeroy', name: 'Safe Margin (BER ≥ 100)', line: { color: '#0D9488', width: 2 }, fillcolor: 'rgba(13,148,136,0.18)' },
+      ], {
+        paper_bgcolor: '#ffffff', plot_bgcolor: '#ffffff', margin: { l: 42, r: 15, t: 10, b: 36 },
+        xaxis: { title: 'log10(BER_U95) [Dashed = BER 100]', color: '#475569', gridcolor: '#E2E8F0' },
+        yaxis: { title: 'Posterior Density', color: '#475569', gridcolor: '#E2E8F0' },
+        shapes: [{ type: 'line', x0: 2, x1: 2, y0: 0, y1: Math.max(...hy)*1.05, line: { color: '#DC2626', dash: 'dash', width: 2 } }],
+        legend: { orientation: 'h', y: 1.12, font: { color: '#334155', size: 10 } }
+      }, { responsive: true, displayModeBar: false });
+
+      Plotly.newPlot('plot-iv-gauge', [{
+        type: 'indicator', mode: 'gauge+number', value: iv.mc_prob_ber_lt_100 * 100, number: { suffix: '%', font: { color: '#0F172A', size: 28 } },
+        gauge: { axis: { range: [0, 100], tickcolor: '#64748B' }, bar: { color: '#DC2626' }, steps: [{ range: [0, 25], color: '#CCFBF1' }, { range: [25, 65], color: '#FEF3C7' }, { range: [65, 100], color: '#FEE2E2' }], threshold: { line: { color: '#0F172A', width: 2 }, value: 50 } }
+      }], { paper_bgcolor: '#ffffff', margin: { l: 30, r: 30, t: 30, b: 20 }, font: { color: '#1E293B' } }, { responsive: true, displayModeBar: false });
+
+      Plotly.newPlot('plot-iv-sweep', [{
+        type: 'bar', x: d.sweep.map(s => s.pct + '%'), y: d.sweep.map(s => s.ber_pt),
+        marker: { color: d.sweep.map(s => s.ber_pt < 100 ? '#DC2626' : '#0D9488') },
+        text: d.sweep.map(s => s.ber_pt < 10 ? s.ber_pt.toFixed(2) : Math.round(s.ber_pt)), textposition: 'outside', textfont: { color: '#334155', size: 10 }
+      }], {
+        paper_bgcolor: '#ffffff', plot_bgcolor: '#ffffff', margin: { l: 42, r: 10, t: 15, b: 36 },
+        yaxis: { type: 'log', title: 'BER_U95', color: '#475569', gridcolor: '#E2E8F0' }, xaxis: { color: '#1E293B' },
+        shapes: [{ type: 'line', x0: -0.5, x1: 4.5, y0: 100, y1: 100, line: { color: '#DC2626', dash: 'dash', width: 1.5 } }]
+      }, { responsive: true, displayModeBar: false });
+    }
+
+    async function loadCryoList() {
+      const d = await (await fetch('/api/cryoem/list')).json();
+      const box = document.getElementById('cryo-list'); box.innerHTML = '';
+      d.poses.forEach(p => {
+        const div = document.createElement('button');
+        div.className = 'w-full text-left p-2.5 rounded-lg bg-slate-50 hover:bg-blue-50 border border-slate-200 transition';
+        div.onclick = () => loadCryoPose(p.idx);
+        div.innerHTML = `
+          <div class="flex justify-between items-center"><span class="text-xs font-bold text-slate-900 truncate pr-2">${p.pair_label}</span><span class="text-[10px] px-1.5 py-0.5 rounded font-mono ${p.idx<4?'bg-blue-50 text-blue-700 border border-blue-200':'bg-slate-200 text-slate-700'}">${p.target_cryoem}</span></div>
+          <div class="text-[11px] text-slate-500 mt-1 flex justify-between"><span>ΔΔG: <strong class="${p.vina_ddg<0?'text-emerald-700':'text-slate-600'}">${p.vina_ddg}</strong> kcal/mol</span><span>Geom. HB: <strong class="text-amber-700">${p.strict_parent_hbonds}→${p.strict_tp_hbonds}</strong></span></div>`;
+        box.appendChild(div);
+      });
+      loadCryoPose(3);
+    }
+
+    async function loadCryoPose(idx) {
+      currentPose = await (await fetch('/api/cryoem/pose/' + idx)).json();
+      document.getElementById('cryo-title').textContent = `${currentPose.pair_label} — Human ${currentPose.target_cryoem}`;
+      document.getElementById('cryo-sub').textContent = `Axis: ${currentPose.predicted_axis} | ≥120° Geometric H-Bonds: ${currentPose.strict_tp_hb_details || 'Hydrophobic cavity fit'}`;
+      document.getElementById('cryo-stats').innerHTML = `
+        <div class="bg-slate-50 border border-slate-200 rounded-lg p-2.5"><div class="text-slate-500 text-[10px]">Parent → TP Vina ΔG</div><div class="font-bold text-slate-900 font-mono">${currentPose.vina_dg_parent} → ${currentPose.vina_dg_tp}</div></div>
+        <div class="bg-slate-50 border border-slate-200 rounded-lg p-2.5"><div class="text-slate-500 text-[10px]">ΔΔG (Vina ±1.5–2.0 Noise)</div><div class="font-bold font-mono ${Math.abs(currentPose.vina_ddg)>=1.5?'text-rose-700':'text-amber-700'}">${currentPose.vina_ddg} kcal/mol</div></div>
+        <div class="bg-slate-50 border border-slate-200 rounded-lg p-2.5"><div class="text-slate-500 text-[10px]">≥120° Geometric H-Bonds</div><div class="font-bold text-emerald-700 font-mono">${currentPose.strict_parent_hbonds} → ${currentPose.strict_tp_hbonds}</div></div>
+        <div class="bg-slate-50 border border-slate-200 rounded-lg p-2.5"><div class="text-slate-500 text-[10px]">Hydrophobic Pocket Res.</div><div class="font-bold text-blue-700 font-mono">${currentPose.parent_hydrophobic_res} → ${currentPose.tp_hydrophobic_res}</div></div>`;
+      render3DMol();
+    }
+
+    function render3DMol() {
+      if (!currentPose) return;
+      const el = document.getElementById('viewer3d'); el.innerHTML = '';
+      viewer3d = $3Dmol.createViewer(el, { backgroundColor: '#0F172A' });
+      const mRec = viewer3d.addModel(currentPose.receptor_pdb, 'pdb');
+      if (recStyle === 'cartoon') mRec.setStyle({}, { cartoon: { color: '#64748B', opacity: 0.72 }, stick: { radius: 0.09, color: '#475569', opacity: 0.45 } });
+      else { mRec.setStyle({}, { cartoon: { color: '#475569', opacity: 0.5 } }); viewer3d.addSurface($3Dmol.SurfaceType.VDW, { opacity: 0.32, color: '#334155' }, { model: mRec }); }
+
+      (currentPose.anchor_residues || []).forEach(ar => {
+        mRec.setStyle({ chain: ar.chain, resi: ar.resi }, { stick: { radius: 0.16, colorscheme: 'cyanCarbon' } });
+        viewer3d.addLabel(ar.res, { position: { chain: ar.chain, resi: ar.resi }, fontSize: 11, fontColor: '#F8FAFC', backgroundColor: '#1E293B', backgroundOpacity: 0.8, inFront: true }, { model: mRec });
+      });
+
+      if (showParent) {
+        const mPar = viewer3d.addModel(currentPose.parent_pdb, 'pdb');
+        mPar.setStyle({}, { stick: { radius: 0.14, color: '#38BDF8', opacity: 0.52 } });
+      }
+      const mTp = viewer3d.addModel(currentPose.tp_pdb, 'pdb');
+      mTp.setStyle({}, { stick: { radius: 0.24, colorscheme: 'orangeCarbon' }, sphere: { scale: 0.25, colorscheme: 'orangeCarbon' } });
+
+      if (showHb) {
+        (currentPose.hbonds_3d || []).forEach(hb => {
+          viewer3d.addCylinder({ start: { x: hb.p1[0], y: hb.p1[1], z: hb.p1[2] }, end: { x: hb.p2[0], y: hb.p2[1], z: hb.p2[2] }, radius: 0.08, color: '#FACC15', dashed: true, dashLength: 0.25, gapLength: 0.15 });
+          viewer3d.addLabel(`${hb.dist}Å (${hb.angle}°)`, {
+            position: { x: 0.5*(hb.p1[0]+hb.p2[0]), y: 0.5*(hb.p1[1]+hb.p2[1]), z: 0.5*(hb.p1[2]+hb.p2[2]) },
+            fontSize: 10, fontColor: '#FEF08A', backgroundColor: '#0F172A', backgroundOpacity: 0.85, inFront: true
+          });
+        });
+      }
+      viewer3d.zoomTo({ model: mTp }, 400); viewer3d.render();
+    }
+    function toggle3DStyle(s) { recStyle = s; render3DMol(); }
+    function toggleParentPose() { showParent = !showParent; render3DMol(); }
+    function toggleHBonds() { showHb = !showHb; render3DMol(); }
+
+    function setEvidenceSub(s) {
+      ['nhanes', 'zebrafish', 'bench'].forEach(k => {
+        document.getElementById('ev-' + k).classList.toggle('hidden', k !== s);
+        document.getElementById('sub-' + k).classList.toggle('active', k === s);
+      });
+    }
+
+    function renderNhanesTriple() {
+      if (!nhData) return;
+      const stKey = document.getElementById('nh-stratum').value;
+      const st = nhData.cotinine.exposures.urine_oh_pahs_burden[stKey];
+      const sub = nhData.master.subsamples.urine_oh_pahs.subclinical_cardiac_phenotypes;
+      const labels = ['NT-proBNP\n(Wall Stress)', 'CRP\n(Inflammation)', 'hs-cTnT (Full Sera)\n(Acute Necrosis)', 'hs-cTnI (Full Sera)\n(Acute Necrosis)'];
+      const vals = [st.nt_probnp.pct_change_per_sd, st.crp_hs_crp.pct_change_per_sd, sub.log_hs_ctnt.pct_change_per_sd, sub.log_hs_ctni.pct_change_per_sd];
+      const pvs = [st.nt_probnp.p, st.crp_hs_crp.p, sub.log_hs_ctnt.p_value, sub.log_hs_ctni.p_value];
+      Plotly.newPlot('plot-nh-triple', [{
+        type: 'bar', x: labels, y: vals,
+        marker: { color: [pvs[0]<0.05?'#DC2626':'#94A3B8', pvs[1]<0.05?'#D97706':'#94A3B8', '#CBD5E1', '#CBD5E1'] },
+        text: vals.map((v, i) => `${v>=0?'+':''}${v.toFixed(1)}% (p=${pvs[i]<0.001?pvs[i].toExponential(1):pvs[i].toFixed(3)})`), textposition: 'outside', textfont: { color: '#1E293B', size: 10 }
+      }], {
+        paper_bgcolor: '#ffffff', plot_bgcolor: '#ffffff', margin: { l: 45, r: 15, t: 20, b: 55 },
+        yaxis: { title: '% Change per SD OH-PAH', range: [-6, 22], color: '#475569', gridcolor: '#E2E8F0' }, xaxis: { color: '#1E293B' }
+      }, { responsive: true, displayModeBar: false });
+    }
+
+    async function loadNhanes() {
+      nhData = await (await fetch('/api/nhanes')).json();
+      renderNhanesTriple();
+
+      const km = nhData.master.subsamples.urine_oh_pahs.km_curves;
+      Plotly.newPlot('plot-nh-km', [
+        { name: 'Q1 Ref (HR=1.00)', x: km.cvd_q1.years, y: km.cvd_q1.cum_mortality_pct, line: { color: '#2563EB', width: 2.5 } },
+        { name: 'Q2-3 Moderate', x: km.cvd_q23.years, y: km.cvd_q23.cum_mortality_pct, line: { color: '#D97706', width: 2.5 } },
+        { name: 'Q5 Highest (HR=2.30, p=0.0015)', x: km.cvd_q5.years, y: km.cvd_q5.cum_mortality_pct, line: { color: '#DC2626', width: 3 } },
+      ], {
+        paper_bgcolor: '#ffffff', plot_bgcolor: '#ffffff', margin: { l: 45, r: 15, t: 10, b: 40 },
+        xaxis: { title: 'Follow-up Years (NDI Linked)', color: '#475569', gridcolor: '#E2E8F0' },
+        yaxis: { title: 'Adjusted CVD Mortality (%)', color: '#475569', gridcolor: '#E2E8F0' },
+        legend: { orientation: 'h', y: 1.12, font: { color: '#334155', size: 10 } }
+      }, { responsive: true, displayModeBar: false });
+
+      const wqs = nhData.master.subsamples.urine_oh_pahs.wqs_axis_weights_cvd;
+      const wa = (nhData.weighting_audit && nhData.weighting_audit.v31_weighting) || {};
+      const wk = Object.keys(wqs);
+      Plotly.newPlot('plot-nh-wqs', [{
+        type: 'bar', x: wk.map(k => k.replace('axis_','').replace('_z','')), y: wk.map(k => wqs[k]*100),
+        marker: { color: '#2563EB' }, text: wk.map(k => (wqs[k]*100).toFixed(1)+'%'), textposition: 'outside', textfont: { color: '#1E293B', size: 10 }
+      }], {
+        paper_bgcolor: '#ffffff', plot_bgcolor: '#ffffff', margin: { l: 45, r: 15, t: 32, b: 55 },
+        title: { text: `M1 Parity: Equal HR=${wa.M1_equal?wa.M1_equal.HR.toFixed(3):'1.199'} vs Model-Wt HR=${wa.M1_v31_weighted?wa.M1_v31_weighted.HR.toFixed(3):'1.188'}`, font: { size: 11, color: '#1E293B' } },
+        yaxis: { title: 'WQS %', range: [10, 18.5], color: '#475569', gridcolor: '#E2E8F0' }, xaxis: { color: '#1E293B', tickangle: -18 },
+        shapes: [{ type: 'line', x0: -0.5, x1: wk.length-0.5, y0: 14.29, y1: 14.29, line: { color: '#DC2626', dash: 'dash', width: 2 } }]
+      }, { responsive: true, displayModeBar: false });
+
+      const fams = [['urine_oh_pahs','OH-PAHs','#DC2626'],['urine_phthalates','Phthalates','#7C3AED'],['urine_industrial_chlorophenols','Phenols','#D97706'],['serum_pfas','PFAS','#0D9488'],['urine_cosmetic_control','Cosmetic Ctrl','#64748B']];
+      const qTraces = [];
+      fams.forEach(([fk, flbl, fcol]) => {
+        const pb = nhData.master.subsamples[fk].per_biomarker_hr || {};
+        const xs=[], ys=[], tx=[];
+        Object.entries(pb).forEach(([k, v]) => { if (v.cvd && v.all_cause) { xs.push(v.cvd.HR); ys.push(v.all_cause.HR); tx.push(`${k}: CVD=${v.cvd.HR.toFixed(2)}, All=${v.all_cause.HR.toFixed(2)}`); } });
+        qTraces.push({ name: flbl, x: xs, y: ys, text: tx, mode: 'markers', type: 'scatter', marker: { size: 10, color: fcol } });
+      });
+      Plotly.newPlot('plot-nh-quad', qTraces, {
+        paper_bgcolor: '#ffffff', plot_bgcolor: '#ffffff', margin: { l: 45, r: 15, t: 10, b: 40 },
+        xaxis: { title: 'CVD Mortality HR / SD', color: '#475569', gridcolor: '#E2E8F0' }, yaxis: { title: 'All-Cause HR / SD', color: '#475569', gridcolor: '#E2E8F0' },
+        shapes: [{ type: 'line', x0: 1, x1: 1, y0: 0.8, y1: 1.32, line: { color: '#94A3B8', dash: 'dot' } }, { type: 'line', x0: 0.75, x1: 1.35, y0: 1, y1: 1, line: { color: '#94A3B8', dash: 'dot' } }],
+        legend: { font: { color: '#334155', size: 9 }, orientation: 'h', y: 1.12 }
+      }, { responsive: true, displayModeBar: false });
+    }
+
+    async function loadZebrafish() {
+      const d = await (await fetch('/api/zebrafish')).json();
+      zfRows = d.rows;
+      const act = zfRows.filter(r => r.edema_active === 1), inact = zfRows.filter(r => r.edema_active === 0);
+      Plotly.newPlot('plot-zf-scatter', [
+        { name: 'Inactive Control', x: inact.map(r=>r.zf_prob), y: inact.map(r=>r.edema_rate_pct), customdata: inact, text: inact.map(r=>`${r.name}<br>AhR=${r.ahr_prob} | ZF=${r.zf_prob} | Edema=${r.edema_rate_pct}%`), mode: 'markers', type: 'scatter', marker: { size: 9, color: '#2563EB', opacity: 0.7 } },
+        { name: 'Active Pericardial Edema', x: act.map(r=>r.zf_prob), y: act.map(r=>r.edema_rate_pct), customdata: act, text: act.map(r=>`${r.name}<br>AhR=${r.ahr_prob} | ZF=${r.zf_prob} | Edema=${r.edema_rate_pct}%`), mode: 'markers', type: 'scatter', marker: { size: 12, color: '#DC2626', line: { color: '#ffffff', width: 1 } } },
+      ], {
+        paper_bgcolor: '#ffffff', plot_bgcolor: '#ffffff', margin: { l: 50, r: 15, t: 10, b: 40 },
+        xaxis: { title: 'Predicted Zebrafish Cardio Prob. (ρ=0.39, p=0.0061)', color: '#475569', gridcolor: '#E2E8F0' },
+        yaxis: { title: 'Measured Live Embryo Edema (%)', color: '#475569', gridcolor: '#E2E8F0' },
+        legend: { orientation: 'h', y: 1.08, font: { color: '#334155', size: 10 } }
+      }, { responsive: true, displayModeBar: false });
+      document.getElementById('plot-zf-scatter').on('plotly_click', ev => showZfDetail(ev.points[0].customdata));
+      if (act.length) showZfDetail(act[0]);
+    }
+    async function showZfDetail(r) {
+      const res = await (await fetch('/api/mol_svg?w=280&h=170&smiles=' + encodeURIComponent(r.smiles))).json();
+      document.getElementById('zf-svg').innerHTML = res.svg;
+      document.getElementById('zf-meta').innerHTML = `
+        <div class="text-sm font-bold text-slate-900">${r.name}</div>
+        <div>CASRN: <span class="font-mono text-blue-700">${r.casrn}</span> · ${r.unseen_zf_head?'<span class="text-emerald-700 font-bold">Strictly Unseen by ZF Head</span>':'Seen'}</div>
+        <div>AhR Prob: <strong class="text-amber-700">${r.ahr_prob}</strong> · ZF Prob: <strong class="text-blue-700">${r.zf_prob}</strong></div>
+        <div>Measured Live Edema: <strong class="text-rose-700">${r.edema_rate_pct}%</strong> (${r.edema_active?'Active':'Inactive'})</div>`;
+    }
+
+    async function loadBenchmark() {
+      const d = await (await fetch('/api/benchmark')).json();
+      const sc = d.v3_self_checks || {}, c1 = sc.check1_hard_decoys || {}, sym = c1.sympathomimetic_agonist || {}, htr = c1.htr2b_valvulopathy || {}, hc = sc.check2_hipsc_cm || {};
+      document.getElementById('dual-hard-decoy-cards').innerHTML = `
+        <div class="card rounded-xl p-3"><div class="text-[11px] text-slate-500">Symp. Full-Test vs. Hard-Decoy</div><div class="text-base font-extrabold text-emerald-700 font-mono">${sym.auroc_all||'0.993'} / ${sym.auroc_hard_antagonist_decoys_hybrid||'0.972'}</div><div class="text-[10px] text-slate-500 font-mono">Hard MW=${sym.hard_decoy_mw_only_auroc||'0.512'} | Full MW=${sym.full_test_mw_only_auroc||'0.802'}</div></div>
+        <div class="card rounded-xl p-3"><div class="text-[11px] text-slate-500">5-HT2B Full-Test vs. Hard-Decoy</div><div class="text-base font-extrabold text-blue-700 font-mono">${htr.auroc_all||'0.997'} / ${htr.auroc_hard_antagonist_decoys_hybrid||'0.999'}</div><div class="text-[10px] text-slate-500 font-mono">Hard MW=${htr.hard_decoy_mw_only_auroc||'0.942'} | Full MW=${htr.full_test_mw_only_auroc||'0.557'}</div></div>
+        <div class="card rounded-xl p-3"><div class="text-[11px] text-slate-500">Human hiPSC-CM (n=${hc.test_n||123})</div><div class="text-base font-extrabold text-amber-700 font-mono">AUROC ${hc.dmpnn_v3_auroc||'0.734'} · PR ${hc.dmpnn_v3_prauc||'0.857'}</div><div class="text-[10px] text-slate-500">${hc.dmpnn_v3_enrichment||'1.33'}× over ${(hc.base_prevalence*100||64.2).toFixed(1)}% prevalence</div></div>
+        <div class="card rounded-xl p-3"><div class="text-[11px] text-slate-500">18-Axis Conformal &amp; R²</div><div class="text-base font-extrabold text-rose-700 font-mono">15/18 Pos R² · 90.9% Cov</div><div class="text-[10px] text-slate-500">Only 3 priors R²≤0 (Mito/Thromb/Inflam)</div></div>`;
+
+      const rows = d.v3_19axis || [], ax = rows.map(r => r.axis);
+      Plotly.newPlot('plot-bench-auroc', [
+        { name: 'XGBoost', y: ax, x: rows.map(r => r.XGBoost_AUROC), type: 'bar', orientation: 'h', marker: { color: '#94A3B8' } },
+        { name: 'D-MPNN', y: ax, x: rows.map(r => r.DMPNN_v3_AUROC), type: 'bar', orientation: 'h', marker: { color: '#2563EB' } },
+        { name: 'Hybrid', y: ax, x: rows.map(r => r.Hybrid_v3_AUROC), type: 'bar', orientation: 'h', marker: { color: '#DC2626' } },
+      ], { barmode: 'group', paper_bgcolor: '#ffffff', plot_bgcolor: '#ffffff', margin: { l: 155, r: 15, t: 10, b: 36 }, xaxis: { range: [0.55, 1.01], color: '#475569', gridcolor: '#E2E8F0' }, yaxis: { color: '#1E293B', tickfont: { size: 9 } }, legend: { orientation: 'h', y: -0.22, font: { color: '#334155', size: 9 } } }, { responsive: true, displayModeBar: false });
+
+      const reg = d.active_regression || [];
+      Plotly.newPlot('plot-bench-reg', [{
+        type: 'bar', orientation: 'h', y: reg.map(r => r.axis), x: reg.map(r => r.blend_r2),
+        marker: { color: reg.map(r => r.blend_r2 > 0 ? '#0D9488' : '#DC2626') },
+        text: reg.map(r => `R²=${r.blend_r2.toFixed(2)}`), textposition: 'outside', textfont: { color: '#1E293B', size: 9.5 }
+      }], { paper_bgcolor: '#ffffff', plot_bgcolor: '#ffffff', margin: { l: 145, r: 65, t: 10, b: 36 }, xaxis: { range: [-0.24, 0.96], color: '#475569', gridcolor: '#E2E8F0' }, yaxis: { color: '#1E293B', tickfont: { size: 9.5 } } }, { responsive: true, displayModeBar: false });
+
+      const tbO = document.getElementById('tbody-ood'); tbO.innerHTML = '';
+      (d.ood_label_counts || []).forEach(r => { tbO.innerHTML += `<tr><td class="py-1.5 px-2 text-slate-900 font-semibold">${r.axis}</td><td class="${r.drug_only_n===0?'text-rose-700 font-bold':'text-slate-600'}">${r.drug_only_n}</td><td class="text-emerald-700 font-medium">${r.drug_bridge_n} (${r.drug_bridge_pos}+)</td><td class="text-blue-700">${r.env_test_n}</td></tr>`; });
+      const tbS = document.getElementById('tbody-smarts'); tbS.innerHTML = '';
+      (d.smarts_rules || []).forEach(r => { tbS.innerHTML += `<tr><td class="py-1.5 px-2 text-slate-500">${r.rule_idx}</td><td class="text-blue-700 font-mono text-[11px]">${r.rule_id}</td><td class="text-slate-600">${r.tp_origin}</td><td class="text-amber-700 font-medium">${r.reaction_class}</td></tr>`; });
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      const p = new URLSearchParams(window.location.search).get('smiles');
+      if (p) document.getElementById('inp-smiles').value = p;
+      runPrediction();
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,38 @@
+{
+  "total_edges_scanned": 84511,
+  "unique_molecules": 94891,
+  "n_amplified_total": 13030,
+  "n_tier1_suspect_matched": 867,
+  "n_tier2_unmonitored": 12163,
+  "pct_inactive_to_active_switch": 86.56,
+  "top_amplified_axis_counts": {
+    "mito_mmp": 5203,
+    "thyroid_endocrine_cardiac": 2763,
+    "sympathomimetic_agonist": 2048,
+    "er_stress_apoptosis": 576,
+    "vegfr_angiogenesis": 559,
+    "htr2b_valvulopathy": 491,
+    "ahr": 406,
+    "cav12": 397,
+    "pparg_agonist": 214,
+    "inflammation_fibrosis": 198,
+    "oxidative_stress": 100,
+    "nav15": 40,
+    "ca_signaling": 21,
+    "herg": 14
+  },
+  "reaction_class_counts": {
+    "aromatic_hydroxylation": 9683,
+    "photolysis_hydroxylation": 977,
+    "disinfection_chlorination": 638,
+    "o_dealkylation": 522,
+    "benzylic_hydroxylation": 432,
+    "n_dealkylation": 296,
+    "n_hydroxylation": 268,
+    "epoxidation": 72,
+    "sulfoxidation": 62,
+    "ozonation_oxidation": 26,
+    "hydrolysis": 22,
+    "esterase_hydrolysis": 22
+  }
+}

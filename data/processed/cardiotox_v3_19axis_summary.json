@@ -1,0 +1,199 @@
+{
+  "n_compounds": 26937,
+  "n_axes": 19,
+  "n_reg_axes": 18,
+  "zero_scaffold_leakage_verified": true,
+  "splits": {
+    "train": 21610,
+    "val": 2694,
+    "test": 2633
+  },
+  "domains": {
+    "drug": 19199,
+    "environmental": 7017,
+    "dual": 721
+  },
+  "layer_taxonomy": {
+    "electrophysiology_calcium": [
+      "herg",
+      "nav15",
+      "cav12",
+      "ca_signaling"
+    ],
+    "cardiomyocyte_function_stress": [
+      "hipsc_cm_functional",
+      "mito_mmp",
+      "oxidative_stress",
+      "er_stress_apoptosis"
+    ],
+    "vascular_thrombosis_endocrine": [
+      "vascular_endothelial",
+      "thrombosis_coagulation",
+      "vegfr_angiogenesis",
+      "htr2b_valvulopathy",
+      "inflammation_fibrosis",
+      "ahr",
+      "pparg_agonist",
+      "thyroid_endocrine_cardiac",
+      "sympathomimetic_agonist"
+    ],
+    "in_vivo_clinical": [
+      "zebrafish_cardio",
+      "dictrank"
+    ]
+  },
+  "axes_summary": [
+    {
+      "layer": "electrophysiology_calcium",
+      "axis": "herg",
+      "n_total": 12321,
+      "n_active": 6218,
+      "prevalence_pct": 50.47,
+      "n_reg": 9131
+    },
+    {
+      "layer": "electrophysiology_calcium",
+      "axis": "nav15",
+      "n_total": 1979,
+      "n_active": 614,
+      "prevalence_pct": 31.03,
+      "n_reg": 1090
+    },
+    {
+      "layer": "electrophysiology_calcium",
+      "axis": "cav12",
+      "n_total": 343,
+      "n_active": 99,
+      "prevalence_pct": 28.86,
+      "n_reg": 144
+    },
+    {
+      "layer": "electrophysiology_calcium",
+      "axis": "ca_signaling",
+      "n_total": 325,
+      "n_active": 54,
+      "prevalence_pct": 16.62,
+      "n_reg": 56
+    },
+    {
+      "layer": "cardiomyocyte_function_stress",
+      "axis": "hipsc_cm_functional",
+      "n_total": 1012,
+      "n_active": 655,
+      "prevalence_pct": 64.72,
+      "n_reg": 622
+    },
+    {
+      "layer": "cardiomyocyte_function_stress",
+      "axis": "mito_mmp",
+      "n_total": 6698,
+      "n_active": 398,
+      "prevalence_pct": 5.94,
+      "n_reg": 469
+    },
+    {
+      "layer": "cardiomyocyte_function_stress",
+      "axis": "oxidative_stress",
+      "n_total": 6590,
+      "n_active": 625,
+      "prevalence_pct": 9.48,
+      "n_reg": 729
+    },
+    {
+      "layer": "cardiomyocyte_function_stress",
+      "axis": "er_stress_apoptosis",
+      "n_total": 7469,
+      "n_active": 613,
+      "prevalence_pct": 8.21,
+      "n_reg": 715
+    },
+    {
+      "layer": "vascular_thrombosis_endocrine",
+      "axis": "vascular_endothelial",
+      "n_total": 1533,
+      "n_active": 398,
+      "prevalence_pct": 25.96,
+      "n_reg": 356
+    },
+    {
+      "layer": "vascular_thrombosis_endocrine",
+      "axis": "thrombosis_coagulation",
+      "n_total": 1533,
+      "n_active": 721,
+      "prevalence_pct": 47.03,
+      "n_reg": 572
+    },
+    {
+      "layer": "vascular_thrombosis_endocrine",
+      "axis": "vegfr_angiogenesis",
+      "n_total": 1605,
+      "n_active": 100,
+      "prevalence_pct": 6.23,
+      "n_reg": 97
+    },
+    {
+      "layer": "vascular_thrombosis_endocrine",
+      "axis": "htr2b_valvulopathy",
+      "n_total": 742,
+      "n_active": 376,
+      "prevalence_pct": 50.67,
+      "n_reg": 363
+    },
+    {
+      "layer": "vascular_thrombosis_endocrine",
+      "axis": "inflammation_fibrosis",
+      "n_total": 6630,
+      "n_active": 857,
+      "prevalence_pct": 12.93,
+      "n_reg": 1014
+    },
+    {
+      "layer": "vascular_thrombosis_endocrine",
+      "axis": "ahr",
+      "n_total": 7168,
+      "n_active": 348,
+      "prevalence_pct": 4.85,
+      "n_reg": 399
+    },
+    {
+      "layer": "vascular_thrombosis_endocrine",
+      "axis": "pparg_agonist",
+      "n_total": 7140,
+      "n_active": 354,
+      "prevalence_pct": 4.96,
+      "n_reg": 350
+    },
+    {
+      "layer": "vascular_thrombosis_endocrine",
+      "axis": "thyroid_endocrine_cardiac",
+      "n_total": 7441,
+      "n_active": 721,
+      "prevalence_pct": 9.69,
+      "n_reg": 698
+    },
+    {
+      "layer": "vascular_thrombosis_endocrine",
+      "axis": "sympathomimetic_agonist",
+      "n_total": 2301,
+      "n_active": 1530,
+      "prevalence_pct": 66.49,
+      "n_reg": 1265
+    },
+    {
+      "layer": "in_vivo_clinical",
+      "axis": "zebrafish_cardio",
+      "n_total": 1113,
+      "n_active": 89,
+      "prevalence_pct": 8.0,
+      "n_reg": 94
+    },
+    {
+      "layer": "in_vivo_clinical",
+      "axis": "dictrank",
+      "n_total": 880,
+      "n_active": 639,
+      "prevalence_pct": 72.61,
+      "n_reg": 0
+    }
+  ]
+}

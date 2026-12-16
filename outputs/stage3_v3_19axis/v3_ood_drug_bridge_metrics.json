@@ -1,0 +1,67 @@
+{
+  "ca_signaling": {
+    "env_test_n": 224,
+    "env_test_pos": 32,
+    "ood_auroc": 0.6794
+  },
+  "hipsc_cm_functional": {
+    "env_test_n": 558,
+    "env_test_pos": 343,
+    "ood_auroc": 0.6711
+  },
+  "mito_mmp": {
+    "env_test_n": 3944,
+    "env_test_pos": 229,
+    "ood_auroc": 0.7931
+  },
+  "oxidative_stress": {
+    "env_test_n": 3884,
+    "env_test_pos": 400,
+    "ood_auroc": 0.6507
+  },
+  "er_stress_apoptosis": {
+    "env_test_n": 4453,
+    "env_test_pos": 394,
+    "ood_auroc": 0.7236
+  },
+  "vascular_endothelial": {
+    "env_test_n": 988,
+    "env_test_pos": 257,
+    "ood_auroc": 0.6088
+  },
+  "thrombosis_coagulation": {
+    "env_test_n": 988,
+    "env_test_pos": 457,
+    "ood_auroc": 0.6264
+  },
+  "vegfr_angiogenesis": {
+    "env_test_n": 1038,
+    "env_test_pos": 67,
+    "ood_auroc": 0.6035
+  },
+  "inflammation_fibrosis": {
+    "env_test_n": 3915,
+    "env_test_pos": 545,
+    "ood_auroc": 0.6586
+  },
+  "ahr": {
+    "env_test_n": 4283,
+    "env_test_pos": 211,
+    "ood_auroc": 0.6404
+  },
+  "pparg_agonist": {
+    "env_test_n": 4269,
+    "env_test_pos": 230,
+    "ood_auroc": 0.7227
+  },
+  "thyroid_endocrine_cardiac": {
+    "env_test_n": 4446,
+    "env_test_pos": 397,
+    "ood_auroc": 0.6149
+  },
+  "zebrafish_cardio": {
+    "env_test_n": 740,
+    "env_test_pos": 65,
+    "ood_auroc": 0.6055
+  }
+}

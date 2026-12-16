@@ -1,0 +1,687 @@
+{
+  "cohort_n": 50201,
+  "cotinine_matched_n": 45095,
+  "oh_pah_cotinine_matched_n": 14515,
+  "exposures": {
+    "urine_oh_pahs_burden": {
+      "full_cohort_model1": {
+        "cvd_mortality": {
+          "n": 13069,
+          "events": 512,
+          "hr": 1.256,
+          "ci_lo": NaN,
+          "ci_hi": NaN,
+          "p": 0.001778,
+          "e_value_point": 1.823,
+          "e_value_ci_lower": 1.0
+        },
+        "cvd_2yr_lag": {
+          "n": 12136,
+          "events": 440,
+          "hr": 1.209,
+          "ci_lo": NaN,
+          "ci_hi": NaN,
+          "p": 0.01776,
+          "e_value_point": 1.712,
+          "e_value_ci_lower": 1.0
+        },
+        "allcause_mortality": {
+          "n": 13069,
+          "events": 1623,
+          "hr": 1.2573,
+          "ci_lo": NaN,
+          "ci_hi": NaN,
+          "p": 1.554e-08,
+          "e_value_point": 1.826,
+          "e_value_ci_lower": 1.0
+        },
+        "nt_probnp": {
+          "n": 2589,
+          "beta": 0.0936,
+          "se": 0.0277,
+          "p": 0.0007232,
+          "pct_change_per_sd": 9.82,
+          "pct_ci_lo": 4.01,
+          "pct_ci_hi": 15.94
+        },
+        "crp_hs_crp": {
+          "n": 10062,
+          "beta": 0.1035,
+          "se": 0.0188,
+          "p": 3.981e-08,
+          "pct_change_per_sd": 10.91,
+          "pct_ci_lo": 6.88,
+          "pct_ci_hi": 15.08
+        },
+        "non_hdl": {
+          "n": 13083,
+          "beta": 3.0822,
+          "se": 0.7164,
+          "p": 1.69e-05
+        }
+      },
+      "full_cohort_plus_log_cotinine": {
+        "cvd_mortality": {
+          "n": 13051,
+          "events": 510,
+          "hr": 1.1224,
+          "ci_lo": NaN,
+          "ci_hi": NaN,
+          "p": 0.1632,
+          "e_value_point": 1.493,
+          "e_value_ci_lower": 1.0
+        },
+        "cvd_2yr_lag": {
+          "n": 12118,
+          "events": 438,
+          "hr": 1.0703,
+          "ci_lo": NaN,
+          "ci_hi": NaN,
+          "p": 0.4224,
+          "e_value_point": 1.345,
+          "e_value_ci_lower": 1.0
+        },
+        "allcause_mortality": {
+          "n": 13051,
+          "events": 1619,
+          "hr": 1.129,
+          "ci_lo": NaN,
+          "ci_hi": NaN,
+          "p": 0.01149,
+          "e_value_point": 1.511,
+          "e_value_ci_lower": 1.0
+        },
+        "nt_probnp": {
+          "n": 2577,
+          "beta": 0.113,
+          "se": 0.0365,
+          "p": 0.001964,
+          "pct_change_per_sd": 11.96,
+          "pct_ci_lo": 4.23,
+          "pct_ci_hi": 20.27
+        },
+        "crp_hs_crp": {
+          "n": 10048,
+          "beta": 0.0645,
+          "se": 0.0248,
+          "p": 0.009158,
+          "pct_change_per_sd": 6.66,
+          "pct_ci_lo": 1.61,
+          "pct_ci_hi": 11.97
+        },
+        "non_hdl": {
+          "n": 13066,
+          "beta": 1.8754,
+          "se": 0.8851,
+          "p": 0.03411
+        }
+      },
+      "biochem_nonsmoker_cot_lt_10": {
+        "cvd_mortality": {
+          "n": 9738,
+          "events": 391,
+          "hr": 1.0861,
+          "ci_lo": NaN,
+          "ci_hi": NaN,
+          "p": 0.286,
+          "e_value_point": 1.392,
+          "e_value_ci_lower": 1.0
+        },
+        "cvd_2yr_lag": {
+          "n": 9052,
+          "events": 338,
+          "hr": 1.0214,
+          "ci_lo": NaN,
+          "ci_hi": NaN,
+          "p": 0.7863,
+          "e_value_point": 1.169,
+          "e_value_ci_lower": 1.0
+        },
+        "allcause_mortality": {
+          "n": 9738,
+          "events": 1194,
+          "hr": 1.0653,
+          "ci_lo": NaN,
+          "ci_hi": NaN,
+          "p": 0.1759,
+          "e_value_point": 1.329,
+          "e_value_ci_lower": 1.0
+        },
+        "nt_probnp": {
+          "n": 1906,
+          "beta": 0.0951,
+          "se": 0.0345,
+          "p": 0.005829,
+          "pct_change_per_sd": 9.98,
+          "pct_ci_lo": 2.79,
+          "pct_ci_hi": 17.67
+        },
+        "crp_hs_crp": {
+          "n": 7473,
+          "beta": -0.012,
+          "se": 0.0217,
+          "p": 0.5791,
+          "pct_change_per_sd": -1.2,
+          "pct_ci_lo": -5.31,
+          "pct_ci_hi": 3.1
+        },
+        "non_hdl": {
+          "n": 9754,
+          "beta": 0.6481,
+          "se": 0.8584,
+          "p": 0.4503
+        }
+      },
+      "strict_nonsmoker_cot_lt_3": {
+        "cvd_mortality": {
+          "n": 9511,
+          "events": 385,
+          "hr": 1.0722,
+          "ci_lo": NaN,
+          "ci_hi": NaN,
+          "p": 0.3737,
+          "e_value_point": 1.35,
+          "e_value_ci_lower": 1.0
+        },
+        "cvd_2yr_lag": {
+          "n": 8837,
+          "events": 333,
+          "hr": 1.006,
+          "ci_lo": NaN,
+          "ci_hi": NaN,
+          "p": 0.9393,
+          "e_value_point": 1.084,
+          "e_value_ci_lower": 1.0
+        },
+        "allcause_mortality": {
+          "n": 9511,
+          "events": 1175,
+          "hr": 1.0626,
+          "ci_lo": NaN,
+          "ci_hi": NaN,
+          "p": 0.1982,
+          "e_value_point": 1.321,
+          "e_value_ci_lower": 1.0
+        },
+        "nt_probnp": {
+          "n": 1857,
+          "beta": 0.1041,
+          "se": 0.0345,
+          "p": 0.002572,
+          "pct_change_per_sd": 10.98,
+          "pct_ci_lo": 3.71,
+          "pct_ci_hi": 18.75
+        },
+        "crp_hs_crp": {
+          "n": 7311,
+          "beta": -0.0075,
+          "se": 0.0218,
+          "p": 0.7317,
+          "pct_change_per_sd": -0.75,
+          "pct_ci_lo": -4.9,
+          "pct_ci_hi": 3.59
+        },
+        "non_hdl": {
+          "n": 9527,
+          "beta": 0.6429,
+          "se": 0.8635,
+          "p": 0.4566
+        }
+      },
+      "never_smoker_self_and_cot_lt_10": {
+        "cvd_mortality": {
+          "n": 6725,
+          "events": 194,
+          "hr": 1.2541,
+          "ci_lo": NaN,
+          "ci_hi": NaN,
+          "p": 0.05777,
+          "e_value_point": 1.819,
+          "e_value_ci_lower": 1.0
+        },
+        "cvd_2yr_lag": {
+          "n": 6303,
+          "events": 168,
+          "hr": 1.1718,
+          "ci_lo": NaN,
+          "ci_hi": NaN,
+          "p": 0.1816,
+          "e_value_point": 1.62,
+          "e_value_ci_lower": 1.0
+        },
+        "allcause_mortality": {
+          "n": 6725,
+          "events": 580,
+          "hr": 1.1241,
+          "ci_lo": NaN,
+          "ci_hi": NaN,
+          "p": 0.09959,
+          "e_value_point": 1.498,
+          "e_value_ci_lower": 1.0
+        },
+        "nt_probnp": {
+          "n": 1229,
+          "beta": 0.1462,
+          "se": 0.0407,
+          "p": 0.0003267,
+          "pct_change_per_sd": 15.74,
+          "pct_ci_lo": 6.87,
+          "pct_ci_hi": 25.35
+        },
+        "crp_hs_crp": {
+          "n": 5094,
+          "beta": 0.0166,
+          "se": 0.0267,
+          "p": 0.5343,
+          "pct_change_per_sd": 1.68,
+          "pct_ci_lo": -3.52,
+          "pct_ci_hi": 7.15
+        },
+        "non_hdl": {
+          "n": 6738,
+          "beta": 0.0071,
+          "se": 1.058,
+          "p": 0.9946
+        }
+      },
+      "never_smoker_self_report": {
+        "cvd_mortality": {
+          "n": 7094,
+          "events": 203,
+          "hr": 1.2633,
+          "ci_lo": NaN,
+          "ci_hi": NaN,
+          "p": 0.04384,
+          "e_value_point": 1.84,
+          "e_value_ci_lower": 1.0
+        },
+        "cvd_2yr_lag": {
+          "n": 6636,
+          "events": 176,
+          "hr": 1.2017,
+          "ci_lo": NaN,
+          "ci_hi": NaN,
+          "p": 0.1196,
+          "e_value_point": 1.694,
+          "e_value_ci_lower": 1.0
+        },
+        "allcause_mortality": {
+          "n": 7094,
+          "events": 615,
+          "hr": 1.1519,
+          "ci_lo": NaN,
+          "ci_hi": NaN,
+          "p": 0.03527,
+          "e_value_point": 1.57,
+          "e_value_ci_lower": 1.0
+        },
+        "nt_probnp": {
+          "n": 1302,
+          "beta": 0.1372,
+          "se": 0.0391,
+          "p": 0.000452,
+          "pct_change_per_sd": 14.71,
+          "pct_ci_lo": 6.24,
+          "pct_ci_hi": 23.85
+        },
+        "crp_hs_crp": {
+          "n": 5368,
+          "beta": 0.0161,
+          "se": 0.0264,
+          "p": 0.542,
+          "pct_change_per_sd": 1.62,
+          "pct_ci_lo": -3.5,
+          "pct_ci_hi": 7.02
+        },
+        "non_hdl": {
+          "n": 7106,
+          "beta": -0.7723,
+          "se": 1.0011,
+          "p": 0.4405
+        }
+      }
+    },
+    "2_OH_Fluorene": {
+      "full_cohort_model1": {
+        "cvd_mortality": {
+          "n": 12997,
+          "events": 506,
+          "hr": 1.2833,
+          "ci_lo": NaN,
+          "ci_hi": NaN,
+          "p": 0.0001763,
+          "e_value_point": 1.886,
+          "e_value_ci_lower": 1.0
+        },
+        "cvd_2yr_lag": {
+          "n": 12066,
+          "events": 434,
+          "hr": 1.2381,
+          "ci_lo": NaN,
+          "ci_hi": NaN,
+          "p": 0.004167,
+          "e_value_point": 1.781,
+          "e_value_ci_lower": 1.0
+        },
+        "allcause_mortality": {
+          "n": 12997,
+          "events": 1602,
+          "hr": 1.2554,
+          "ci_lo": NaN,
+          "ci_hi": NaN,
+          "p": 3.179e-09,
+          "e_value_point": 1.822,
+          "e_value_ci_lower": 1.0
+        },
+        "nt_probnp": {
+          "n": 2541,
+          "beta": 0.0907,
+          "se": 0.027,
+          "p": 0.0007686,
+          "pct_change_per_sd": 9.5,
+          "pct_ci_lo": 3.86,
+          "pct_ci_hi": 15.44
+        },
+        "crp_hs_crp": {
+          "n": 9990,
+          "beta": 0.1251,
+          "se": 0.0186,
+          "p": 1.544e-11,
+          "pct_change_per_sd": 13.33,
+          "pct_ci_lo": 9.28,
+          "pct_ci_hi": 17.53
+        },
+        "non_hdl": {
+          "n": 13011,
+          "beta": 4.9841,
+          "se": 0.6805,
+          "p": 2.407e-13
+        }
+      },
+      "full_cohort_plus_log_cotinine": {
+        "cvd_mortality": {
+          "n": 12979,
+          "events": 504,
+          "hr": 1.1645,
+          "ci_lo": NaN,
+          "ci_hi": NaN,
+          "p": 0.0306,
+          "e_value_point": 1.602,
+          "e_value_ci_lower": 1.0
+        },
+        "cvd_2yr_lag": {
+          "n": 12048,
+          "events": 432,
+          "hr": 1.1113,
+          "ci_lo": NaN,
+          "ci_hi": NaN,
+          "p": 0.1691,
+          "e_value_point": 1.463,
+          "e_value_ci_lower": 1.0
+        },
+        "allcause_mortality": {
+          "n": 12979,
+          "events": 1598,
+          "hr": 1.1433,
+          "ci_lo": NaN,
+          "ci_hi": NaN,
+          "p": 0.003918,
+          "e_value_point": 1.548,
+          "e_value_ci_lower": 1.0
+        },
+        "nt_probnp": {
+          "n": 2529,
+          "beta": 0.1141,
+          "se": 0.0364,
+          "p": 0.001713,
+          "pct_change_per_sd": 12.08,
+          "pct_ci_lo": 4.37,
+          "pct_ci_hi": 20.36
+        },
+        "crp_hs_crp": {
+          "n": 9976,
+          "beta": 0.1027,
+          "se": 0.026,
+          "p": 7.874e-05,
+          "pct_change_per_sd": 10.81,
+          "pct_ci_lo": 5.31,
+          "pct_ci_hi": 16.6
+        },
+        "non_hdl": {
+          "n": 12994,
+          "beta": 5.0184,
+          "se": 0.8803,
+          "p": 1.193e-08
+        }
+      },
+      "biochem_nonsmoker_cot_lt_10": {
+        "cvd_mortality": {
+          "n": 9685,
+          "events": 386,
+          "hr": 1.0806,
+          "ci_lo": NaN,
+          "ci_hi": NaN,
+          "p": 0.2347,
+          "e_value_point": 1.376,
+          "e_value_ci_lower": 1.0
+        },
+        "cvd_2yr_lag": {
+          "n": 9000,
+          "events": 333,
+          "hr": 1.0219,
+          "ci_lo": NaN,
+          "ci_hi": NaN,
+          "p": 0.7627,
+          "e_value_point": 1.171,
+          "e_value_ci_lower": 1.0
+        },
+        "allcause_mortality": {
+          "n": 9685,
+          "events": 1179,
+          "hr": 1.0659,
+          "ci_lo": NaN,
+          "ci_hi": NaN,
+          "p": 0.1455,
+          "e_value_point": 1.331,
+          "e_value_ci_lower": 1.0
+        },
+        "nt_probnp": {
+          "n": 1867,
+          "beta": 0.0865,
+          "se": 0.0322,
+          "p": 0.007143,
+          "pct_change_per_sd": 9.04,
+          "pct_ci_lo": 2.38,
+          "pct_ci_hi": 16.14
+        },
+        "crp_hs_crp": {
+          "n": 7420,
+          "beta": 0.0142,
+          "se": 0.0208,
+          "p": 0.4929,
+          "pct_change_per_sd": 1.43,
+          "pct_ci_lo": -2.61,
+          "pct_ci_hi": 5.64
+        },
+        "non_hdl": {
+          "n": 9701,
+          "beta": 3.081,
+          "se": 0.8471,
+          "p": 0.0002756
+        }
+      },
+      "strict_nonsmoker_cot_lt_3": {
+        "cvd_mortality": {
+          "n": 9460,
+          "events": 380,
+          "hr": 1.0748,
+          "ci_lo": NaN,
+          "ci_hi": NaN,
+          "p": 0.2727,
+          "e_value_point": 1.358,
+          "e_value_ci_lower": 1.0
+        },
+        "cvd_2yr_lag": {
+          "n": 8787,
+          "events": 328,
+          "hr": 1.0144,
+          "ci_lo": NaN,
+          "ci_hi": NaN,
+          "p": 0.8438,
+          "e_value_point": 1.135,
+          "e_value_ci_lower": 1.0
+        },
+        "allcause_mortality": {
+          "n": 9460,
+          "events": 1161,
+          "hr": 1.0672,
+          "ci_lo": NaN,
+          "ci_hi": NaN,
+          "p": 0.141,
+          "e_value_point": 1.335,
+          "e_value_ci_lower": 1.0
+        },
+        "nt_probnp": {
+          "n": 1819,
+          "beta": 0.0942,
+          "se": 0.0323,
+          "p": 0.003521,
+          "pct_change_per_sd": 9.88,
+          "pct_ci_lo": 3.14,
+          "pct_ci_hi": 17.06
+        },
+        "crp_hs_crp": {
+          "n": 7260,
+          "beta": 0.015,
+          "se": 0.0209,
+          "p": 0.4737,
+          "pct_change_per_sd": 1.51,
+          "pct_ci_lo": -2.56,
+          "pct_ci_hi": 5.74
+        },
+        "non_hdl": {
+          "n": 9476,
+          "beta": 2.9193,
+          "se": 0.8519,
+          "p": 0.0006107
+        }
+      },
+      "never_smoker_self_and_cot_lt_10": {
+        "cvd_mortality": {
+          "n": 6697,
+          "events": 191,
+          "hr": 1.1867,
+          "ci_lo": NaN,
+          "ci_hi": NaN,
+          "p": 0.08246,
+          "e_value_point": 1.657,
+          "e_value_ci_lower": 1.0
+        },
+        "cvd_2yr_lag": {
+          "n": 6275,
+          "events": 165,
+          "hr": 1.0848,
+          "ci_lo": NaN,
+          "ci_hi": NaN,
+          "p": 0.4738,
+          "e_value_point": 1.388,
+          "e_value_ci_lower": 1.0
+        },
+        "allcause_mortality": {
+          "n": 6697,
+          "events": 573,
+          "hr": 1.0725,
+          "ci_lo": NaN,
+          "ci_hi": NaN,
+          "p": 0.2891,
+          "e_value_point": 1.351,
+          "e_value_ci_lower": 1.0
+        },
+        "nt_probnp": {
+          "n": 1207,
+          "beta": 0.1155,
+          "se": 0.0369,
+          "p": 0.001755,
+          "pct_change_per_sd": 12.24,
+          "pct_ci_lo": 4.41,
+          "pct_ci_hi": 20.66
+        },
+        "crp_hs_crp": {
+          "n": 5066,
+          "beta": 0.0337,
+          "se": 0.0254,
+          "p": 0.1856,
+          "pct_change_per_sd": 3.42,
+          "pct_ci_lo": -1.61,
+          "pct_ci_hi": 8.71
+        },
+        "non_hdl": {
+          "n": 6710,
+          "beta": 2.3454,
+          "se": 0.969,
+          "p": 0.01551
+        }
+      },
+      "never_smoker_self_report": {
+        "cvd_mortality": {
+          "n": 7064,
+          "events": 200,
+          "hr": 1.2093,
+          "ci_lo": NaN,
+          "ci_hi": NaN,
+          "p": 0.05305,
+          "e_value_point": 1.712,
+          "e_value_ci_lower": 1.0
+        },
+        "cvd_2yr_lag": {
+          "n": 6606,
+          "events": 173,
+          "hr": 1.1368,
+          "ci_lo": NaN,
+          "ci_hi": NaN,
+          "p": 0.2613,
+          "e_value_point": 1.531,
+          "e_value_ci_lower": 1.0
+        },
+        "allcause_mortality": {
+          "n": 7064,
+          "events": 607,
+          "hr": 1.098,
+          "ci_lo": NaN,
+          "ci_hi": NaN,
+          "p": 0.1392,
+          "e_value_point": 1.426,
+          "e_value_ci_lower": 1.0
+        },
+        "nt_probnp": {
+          "n": 1278,
+          "beta": 0.1154,
+          "se": 0.0363,
+          "p": 0.001483,
+          "pct_change_per_sd": 12.24,
+          "pct_ci_lo": 4.52,
+          "pct_ci_hi": 20.52
+        },
+        "crp_hs_crp": {
+          "n": 5338,
+          "beta": 0.0339,
+          "se": 0.0253,
+          "p": 0.1803,
+          "pct_change_per_sd": 3.44,
+          "pct_ci_lo": -1.55,
+          "pct_ci_hi": 8.7
+        },
+        "non_hdl": {
+          "n": 7076,
+          "beta": 1.4661,
+          "se": 0.9243,
+          "p": 0.1127
+        }
+      }
+    }
+  },
+  "reference_q5_2ohflu_evalue": {
+    "e_value_point": 4.029,
+    "e_value_ci_lower": 2.082
+  }
+}

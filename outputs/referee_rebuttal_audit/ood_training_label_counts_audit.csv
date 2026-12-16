@@ -1,0 +1,15 @@
+axis,drug_only_n,drug_only_pos,drug_only_neg,drug_bridge_n,drug_bridge_pos,drug_bridge_neg,env_test_n,env_test_pos
+ahr,0,0,0,703,17,686,4283,211
+ca_signaling,1,1,0,31,15,16,224,32
+cav12,285,85,200,287,87,200,0,0
+dictrank,179,118,61,775,575,200,0,0
+er_stress_apoptosis,0,0,0,721,89,632,4453,394
+herg,10359,5271,5088,10517,5362,5155,0,0
+inflammation_fibrosis,0,0,0,596,57,539,3915,545
+mito_mmp,0,0,0,699,24,675,3944,229
+nav15,1697,528,1169,1710,535,1175,0,0
+neurohumoral,1743,1420,323,1816,1475,341,106,18
+oxidative_stress,0,0,0,592,38,554,3884,400
+ppar_lxr_fxr,0,0,0,721,37,684,4449,352
+vascular_endothelial,0,0,0,92,41,51,986,331
+zebrafish_cardio,0,0,0,73,8,65,740,65

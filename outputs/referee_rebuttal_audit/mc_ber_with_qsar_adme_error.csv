@@ -1,0 +1,24 @@
+tier,parent_name,ber_tp_u95_pt,orig_P_BER_lt_100,qsar_adme_P_BER_lt_100,orig_P_Amp,qsar_adme_P_Amp,qsar_adme_p05,qsar_adme_p95
+Tier-1 HRMS-Confirmed,"3,6-Bis(ethylamino)-9-[2-(methoxycarbonyl)phenyl]-2,7-dimethylxanthylium chloride",0.0035,1.0,0.9999,0.4622,0.4686,0.0001,0.5
+Tier-1 HRMS-Confirmed,"3,6-Bis(ethylamino)-9-[2-(methoxycarbonyl)phenyl]-2,7-dimethylxanthylium chloride",1.1489,0.9647,0.9428,0.0045,0.0202,0.0238,116.9
+Tier-1 HRMS-Confirmed,"Phenol, 2,6-dibromo-4-[1-(3-bromo-4-hydroxyphenyl)-1-methylethyl]-",13.6323,0.8309,0.7795,0.7686,0.7057,0.5873,658.5
+Tier-1 HRMS-Confirmed,Tocophersolan,17.8509,0.6885,0.6712,0.5639,0.5535,0.1454,3995.6
+Tier-1 HRMS-Confirmed,Diethylamino hydroxybenzoyl hexyl benzoate,20.2013,0.6874,0.6626,0.8123,0.7617,0.2549,3775.5
+Tier-1 HRMS-Confirmed,"2',3,3',4',5'-Pentachloro-4-biphenylol",21.6509,0.6856,0.6561,0.4775,0.4715,0.2554,3983.8
+Tier-1 HRMS-Confirmed,"2,6-Di-tert-butylphenol",31.4958,0.6696,0.6465,0.0467,0.1209,1.3554,1522.6
+Tier-1 HRMS-Confirmed,Fluazinam,88.7528,0.4552,0.4583,0.9615,0.9117,2.0462,7739.1
+Tier-1 HRMS-Confirmed,Benzo[a]pyrene,287.2938,0.2668,0.2952,0.0005,0.0037,5.6214,31457.4
+Tier-1 HRMS-Confirmed,"4-Chloro-3,5-dinitrobenzotrifluoride",303.0212,0.249,0.278,0.762,0.7094,7.5807,25353.5
+Tier-2 Early-Warning,"Benzoic acid, 3-amino-4-chloro-, hexadecyl ester",0.0004,1.0,1.0,0.7849,0.7396,0.0,0.0
+Tier-2 Early-Warning,4-tert-Butylphenyl salicylate,0.0025,1.0,1.0,0.6635,0.6351,0.0001,0.2
+Tier-2 Early-Warning,"3-Chloro-2-((3R)-5-chloro-1-(2,4-dimethoxybenzyl)-3-methyl-2-oxo-2,3-dihydro-1H-indol-3-yl)-N-ethyl-N-(3-pyridinylmethyl)benzamide hydrochloride (1:1)",0.007,1.0,0.9998,0.7502,0.7081,0.0001,0.8
+Tier-2 Early-Warning,Indomethacin farnesil,0.0268,0.9997,0.9985,0.8136,0.7591,0.0004,3.4
+Tier-2 Early-Warning,"2-(1,1,3,3-Tetramethylbutyl)phenol",0.0492,0.9997,0.9982,0.7693,0.7202,0.0012,3.7
+Tier-2 Early-Warning,2-Ethylhexyl 3-[3-tert-butyl-4-hydroxy-5-(5-chloro-2H-benzotriazol-2-yl)phenyl]propionate,0.1159,0.9957,0.9913,0.8765,0.8236,0.0018,15.7
+Tier-2 Early-Warning,MK-571 sodium,0.2851,0.99,0.9791,0.7881,0.7431,0.0044,34.1
+Tier-2 Early-Warning,"4-[2,4-Bis(2-methylbutan-2-yl)phenoxy]-N-(4-chloro-3-nitrophenyl)butanamide",0.7846,0.9656,0.9496,0.9363,0.8977,0.0116,102.6
+Tier-2 Early-Warning,Bumetrizole,3.1086,0.8951,0.8766,0.57,0.5657,0.05,396.2
+Tier-2 Early-Warning,"Carbonic acid, ethyl 4-[[2-nitro-4-[(1-oxooctadecyl)amino]phenyl]amino]phenyl ester",7.0863,0.7961,0.7672,0.494,0.4944,0.054,1871.7
+Tier-2 Early-Warning,"Carbonic acid, 4-[[2-amino-4-[(1-oxooctadecyl)amino]phenyl]amino]phenyl ethyl ester",9.4067,0.7606,0.7307,0.5006,0.4907,0.0908,2375.7
+Tier-2 Early-Warning,Triadimenol,20.3211,0.687,0.6758,0.9693,0.9386,0.3424,2503.9
+Tier-2 Early-Warning,Oletimol,67.6063,0.494,0.5094,0.8186,0.764,1.5261,5637.4
