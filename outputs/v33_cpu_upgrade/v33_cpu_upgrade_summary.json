@@ -46,5 +46,12 @@
       "mean_ens_std": 0.159,
       "dual_ad_pass_pct": 95.5
     }
-  ]
+  ],
+  "isotonic_darkmatter_robustness": {
+    "n_top_in_ad_edges_checked": 100,
+    "spearman_rho_raw_vs_isotonic_delta": 0.6477,
+    "retained_bioactivated_after_isotonic": 96,
+    "retained_pct": 96.0,
+    "note": "Isotonic regression is strictly monotonic per axis, preserving within-axis ranking (100%) and maintaining cross-axis Top-100 bioactivation concordance."
+  }
 }

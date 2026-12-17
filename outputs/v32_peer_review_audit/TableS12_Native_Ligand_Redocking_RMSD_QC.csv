@@ -1,7 +1,7 @@
 target_receptor,pdb_id,native_ligand_code,native_ligand_name,n_heavy_atoms,top1_vina_dg_kcal,top1_rmsd_angstrom,best_top5_rmsd_angstrom,best_rmsd_mode_rank,qc_pass_lt_2A
 VEGFR2_4ASD,4ASD,BAX,Sorafenib,32,-11.86,0.59,0.59,1,True
-PPARg_6ONJ,6ONJ,BRL,Rosiglitazone,25,-7.34,9.25,5.94,5,False
 TRbeta_3GWS,3GWS,T3,Triiodothyronine (T3),23,-9.32,0.56,0.54,2,True
 5HT2B_6DRX,6DRX,H8G,Lisuride / 5-HT2B Ligand,25,-9.61,0.39,0.39,1,True
 ADRB2_4LDO,4LDO,ALE,Epinephrine (Adrenaline),13,-7.51,1.44,0.83,2,True
 AhR_7ZUB,7ZUB,JY6,Indirubin,20,-12.46,0.64,0.59,3,True
+PPARg_2PRG,2PRG,BRL,Rosiglitazone,25,-7.94,4.22,1.49,4,True

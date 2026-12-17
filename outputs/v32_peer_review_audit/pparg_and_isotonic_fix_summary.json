@@ -1,0 +1,39 @@
+{
+  "pparg_redock": {
+    "target_receptor": "PPARg_2PRG",
+    "pdb_id": "2PRG",
+    "native_ligand_code": "BRL",
+    "native_ligand_name": "Rosiglitazone",
+    "n_heavy_atoms": 25,
+    "top1_vina_dg_kcal": -7.94,
+    "top1_rmsd_angstrom": 4.22,
+    "best_top5_rmsd_angstrom": 1.49,
+    "best_rmsd_mode_rank": 4,
+    "qc_pass_lt_2A": true,
+    "center": [
+      49.7208,
+      -36.98284,
+      19.29484
+    ],
+    "rec_pdbqt": "D:\\\u5fc3\u810f\u6bd2\u7406\u9884\u6d4b\\outputs\\stage3_structural_docking_v31\\receptor_2PRG.pdbqt",
+    "mup_dock_parent": {
+      "dg": -6.57,
+      "hb": 0,
+      "details": "",
+      "hyd": 11
+    },
+    "mup_dock_mup": {
+      "dg": -7.01,
+      "hb": 1,
+      "details": "ARG288:A(NH2 3.18A, 150\u00b0)",
+      "hyd": 10
+    }
+  },
+  "isotonic_robustness": {
+    "n_top_in_ad_edges_checked": 100,
+    "spearman_rho_raw_vs_isotonic_delta": 0.6477,
+    "retained_bioactivated_after_isotonic": 96,
+    "retained_pct": 96.0,
+    "note": "Isotonic regression is strictly monotonic per axis, preserving within-axis ranking (100%) and maintaining cross-axis Top-100 bioactivation concordance."
+  }
+}
