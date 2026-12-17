@@ -1,0 +1,149 @@
+{
+  "scaffold_mean_v4_GNN_AUROC": 0.8027,
+  "scaffold_mean_Chiral_XGB_AUROC": 0.7958,
+  "scaffold_mean_v4_Hybrid_AUROC": 0.8058,
+  "scaffold_median_v4_Hybrid_AUROC": 0.801,
+  "n_axes_v4_GNN_gt_XGB": 11,
+  "n_axes_v4_GNN_gt_XGB_FDR05": 0,
+  "n_axes_v4_Hyb_gt_XGB_FDR05": 0,
+  "tobit_mean_18_R2": 0.0088,
+  "tobit_median_18_R2": 0.0167,
+  "tobit_n_positive_R2_of_18": 10,
+  "tobit_mean_mu_active_vs_censored_AUROC": 0.7456,
+  "ood_mean_overall_AUROC": 0.6667,
+  "ood_mean_T_lt_030_AUROC": 0.6283,
+  "mondrian_scaffold": [
+    {
+      "tanimoto_bin": "<0.30",
+      "n_test_active_obs": 99,
+      "mondrian_q_hat": 1.3543,
+      "empirical_coverage_90pct": 77.78,
+      "mae_log10": 1.0681,
+      "mean_90pct_width_log10": 3.2369
+    },
+    {
+      "tanimoto_bin": "0.30-0.50",
+      "n_test_active_obs": 448,
+      "mondrian_q_hat": 1.2287,
+      "empirical_coverage_90pct": 90.4,
+      "mae_log10": 0.6153,
+      "mean_90pct_width_log10": 2.8327
+    },
+    {
+      "tanimoto_bin": ">=0.50",
+      "n_test_active_obs": 940,
+      "mondrian_q_hat": 1.2969,
+      "empirical_coverage_90pct": 88.51,
+      "mae_log10": 0.5336,
+      "mean_90pct_width_log10": 2.3534
+    }
+  ],
+  "mondrian_ood": [
+    {
+      "tanimoto_bin": "<0.30",
+      "n_test_active_obs": 1458,
+      "mondrian_q_hat": 1.969,
+      "empirical_coverage_90pct": 94.17,
+      "mae_log10": 0.9048,
+      "mean_90pct_width_log10": 5.906
+    },
+    {
+      "tanimoto_bin": "0.30-0.50",
+      "n_test_active_obs": 1769,
+      "mondrian_q_hat": 2.4716,
+      "empirical_coverage_90pct": 96.83,
+      "mae_log10": 0.7951,
+      "mean_90pct_width_log10": 6.9515
+    },
+    {
+      "tanimoto_bin": ">=0.50",
+      "n_test_active_obs": 309,
+      "mondrian_q_hat": 2.0374,
+      "empirical_coverage_90pct": 92.88,
+      "mae_log10": 0.862,
+      "mean_90pct_width_log10": 5.4922
+    }
+  ],
+  "ablation": [
+    {
+      "stage": "A0_v3_Static2D_Hurdle",
+      "mean_19_AUROC": 0.7773,
+      "median_19_AUROC": 0.7504,
+      "mean_18_R2": -0.1172,
+      "median_18_R2": -0.0394,
+      "n_positive_R2_of_18": 8,
+      "n_axes_gnn_gt_xgb": 7,
+      "herg_AUROC": 0.7158,
+      "vegfr2_AUROC": 0.7159,
+      "hipsc_AUROC": 0.7355,
+      "zebrafish_AUROC": 0.6141,
+      "dictrank_AUROC": 0.6041,
+      "mito_R2": -0.2776,
+      "vascular_R2": -0.1786
+    },
+    {
+      "stage": "A1_P0_SparseMoE_Kendall",
+      "mean_19_AUROC": 0.7791,
+      "median_19_AUROC": 0.7443,
+      "mean_18_R2": 0.0041,
+      "median_18_R2": 0.0148,
+      "n_positive_R2_of_18": 10,
+      "n_axes_gnn_gt_xgb": 6,
+      "herg_AUROC": 0.7443,
+      "vegfr2_AUROC": 0.6672,
+      "hipsc_AUROC": 0.7345,
+      "zebrafish_AUROC": 0.6218,
+      "dictrank_AUROC": 0.602,
+      "mito_R2": -0.5089,
+      "vascular_R2": -0.2296
+    },
+    {
+      "stage": "A2_P0_Add_TobitCensored",
+      "mean_19_AUROC": 0.7769,
+      "median_19_AUROC": 0.7479,
+      "mean_18_R2": -0.0851,
+      "median_18_R2": -0.1023,
+      "n_positive_R2_of_18": 7,
+      "n_axes_gnn_gt_xgb": 7,
+      "herg_AUROC": 0.7429,
+      "vegfr2_AUROC": 0.7078,
+      "hipsc_AUROC": 0.7327,
+      "zebrafish_AUROC": 0.5483,
+      "dictrank_AUROC": 0.674,
+      "mito_R2": -0.6313,
+      "vascular_R2": -0.3053
+    },
+    {
+      "stage": "A3_P1_Add_Chiral3D_ChemBERTa2",
+      "mean_19_AUROC": 0.7924,
+      "median_19_AUROC": 0.7932,
+      "mean_18_R2": -0.1422,
+      "median_18_R2": 0.025,
+      "n_positive_R2_of_18": 10,
+      "n_axes_gnn_gt_xgb": 8,
+      "herg_AUROC": 0.7966,
+      "vegfr2_AUROC": 0.6435,
+      "hipsc_AUROC": 0.7407,
+      "zebrafish_AUROC": 0.6349,
+      "dictrank_AUROC": 0.7232,
+      "mito_R2": -0.686,
+      "vascular_R2": -0.2014
+    },
+    {
+      "stage": "A4_Full_v4_AOP_CORAL_ESM2",
+      "mean_19_AUROC": 0.7877,
+      "median_19_AUROC": 0.7599,
+      "mean_18_R2": -0.0972,
+      "median_18_R2": -0.0736,
+      "n_positive_R2_of_18": 8,
+      "n_axes_gnn_gt_xgb": 7,
+      "herg_AUROC": 0.7908,
+      "vegfr2_AUROC": 0.6019,
+      "hipsc_AUROC": 0.7307,
+      "zebrafish_AUROC": 0.6597,
+      "dictrank_AUROC": 0.711,
+      "mito_R2": -1.127,
+      "vascular_R2": -0.0943
+    }
+  ]
+}

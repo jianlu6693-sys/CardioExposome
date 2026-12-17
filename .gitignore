@@ -21,6 +21,8 @@ data/processed/*
 outputs/*
 !outputs/stage3_v3_19axis/
 !outputs/stage4_v3_19axis_84k/
+!outputs/v4_architecture_overhaul/
+!outputs/stage4_v4_19axis_84k/
 !outputs/stage3_structural_docking/
 !outputs/stage3_structural_docking_v31/
 !outputs/stage5_zebrafish_external/
@@ -41,7 +43,8 @@ outputs/stage3_structural_docking_v31/live_cache/
 publication_package/
 Advanced_Science_Submission/
 
-# STRICT EXCLUSION: Exclude all figure-plotting scripts from GitHub upload
+# STRICT EXCLUSION: Exclude all figure-plotting scripts and local SSH deploy scripts from GitHub upload
+scripts/deploy_v4_to_cloud_rtx4090.py
 scripts/nature_art_style.py
 scripts/build_art_fig*.py
 scripts/build_art_ed_figs_*.py

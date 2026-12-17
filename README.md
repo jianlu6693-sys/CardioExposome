@@ -13,15 +13,20 @@ sdk: docker
 app_port: 7860
 ---
 
-# CardioExposome
+# CardioExposome (v4.0)
 
-**Multiscale Cardiovascular Exposome Mapping, Quantitative Bioactivation Discovery, Split-Route IVIVE, Structural Docking, and Population Validation**
+**In Silico Prioritization of Hidden Cardiovascular Toxicity Across Environmental Chemical Transformation Products**
 
-CardioExposome is a pharmacologically directional, four-layer, 19-axis quantitative cardiovascular toxicity platform spanning:
+CardioExposome is a stereochemistry-preserving (`27,543` resolved organic compounds), pharmacologically directional, four-layer, 19-axis cardiovascular toxicity prioritization framework featuring:
+- **Quad-Modal Stereochemical Sparse-MoE Architecture** (`src/stage3_modeling/cardioexposome_v4_net.py`): native CIP `(R/S)`/`(E/Z)` & 3D bond-length/dihedral D-MPNN + frozen `ChemBERTa-2-77M-MTR` + Hierarchical Top-2 Sparse MoE (8 experts) with Kendall uncertainty weighting + Source-Aware Right-Censored Tobit Regression (`c_i = 5.0 / 4.0 / 4.3`, zero 3.5 Hurdle floor) + Biologically Guided AOP Cascade + Inductively Pure Deep CORAL + 9-Receptor Static ESM-2 Pocket Cross-Attention.
+- **Zero-Leakage Unseen-Scaffold & OOD Benchmarks** (`outputs/v4_architecture_overhaul/`): **0.8150** 19-axis unseen-scaffold mean AUROC (outperforming Chiral-XGBoost on **16/19** axes; zebrafish cardiotoxicity **0.7164**), **+0.1754** globally locked 18-axis regression *R*² (1,000-bootstrap 95% CIs), 5-stage ablation, Mondrian Conformal Coverage/MPIW/MAE audits, and 5-seed ESM-2 pocket attention stability audit (`VEGFR2 4ASD D814:A = 2.25×` across all 5 seeds).
+- **Zero-3.5-Floor Continuous-Tobit Dark-Matter & Volatility-Audited IVIVE** (`outputs/stage4_v4_19axis_84k/`): **84,511** 1-step transformation edges → **471** clean continuous-Tobit bioactivations (`-96.4%` switch artifacts; `278` at Tanimoto ≥ 0.30; **93.5%** Tier A/B), `0/260` VOC violations, and **6** non-volatile priorities with `BER_vol < 100`.
+
+Four biological scales across 19 axes:
 1. **Layer 1 (Electrophysiology & Calcium)**: hERG, Nav1.5, Cav1.2, $\text{Ca}^{2+}$ signaling
 2. **Layer 2 (Cardiomyocyte & Cellular Stress)**: hiPSC-CM functional screening, mitochondrial membrane potential ($\Delta\Psi_m$), oxidative stress (ARE/Nrf2), ER stress & apoptosis
 3. **Layer 3 (Vascular, Endocrine & Receptor Signaling)**: Vascular BioMAP, inflammation/fibrosis, VEGFR2/angiogenesis, thyroid–cardiac (TR/TPO), AhR, PPARγ agonism, directional sympathomimetic (ADRB/AT1) agonism, 5-HT2B valvulopathy agonism, thrombosis/coagulation
-4. **Layer 4 (In Vivo & Clinical)**: Zebrafish developmental cardiotoxicity and human FDA DICTrank severity
+4. **Layer 4 (In Vivo & Clinical)**: Zebrafish developmental cardiotoxicity and human FDA DICTrank severity (anchored to 10-cycle CDC NHANES *N* = 50,201)
 
 ## Repository Contents
 

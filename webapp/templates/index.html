@@ -237,8 +237,8 @@
       <div class="card rounded-xl p-5 space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <h2 class="text-base font-bold text-slate-900">Module 2 · 84,511-Edge Dark-Matter Atlas &amp; LC-HRMS Suspect Screener</h2>
-            <p class="text-xs text-slate-500">Screen 13,030 bioactivated TPs (867 Tier-1 SusDat/Blood-Exposome; 12,163 Tier-2 unmonitored; 10,614 in Tanimoto ≥ 0.25 AD) by exact mass m/z, LogP, reaction, or BER &lt; 100.</p>
+            <h2 class="text-base font-bold text-slate-900">Module 2 · 84,511-Edge Continuous-Tobit Dark-Matter Atlas &amp; LC-HRMS Screener</h2>
+            <p class="text-xs text-slate-500">Zero-3.5-floor Tobit screening of 471 clean bioactivated TPs (54 Schymanski L3–4 SusDat/Exposome; 417 L5 unmonitored; 278 in Tanimoto ≥ 0.30 AD; 93.5% Tier A/B) by exact mass m/z, LogP, reaction, or volatility-corrected BER &lt; 100.</p>
           </div>
           <div class="flex items-center gap-2">
             <div id="dm-badge" class="text-xs font-semibold text-blue-700 bg-blue-50 border border-blue-200 px-3 py-1 rounded-lg">Loading…</div>
@@ -263,16 +263,16 @@
           <button onclick="loadDarkMatter()" class="md:col-span-1 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold">Screen</button>
 
           <select id="dm-tier" class="col-span-2 md:col-span-3 px-2.5 py-1.5 rounded-lg bg-white border border-slate-300 text-xs text-slate-800">
-            <option value="all">All 13,030 Bioactivated Edges</option>
-            <option value="tier1">Tier-1 SusDat/Blood-Exposome (867)</option>
-            <option value="tier2">Tier-2 Unmonitored Dark Matter (12,163)</option>
-            <option value="ber_lt100">IVIVE High-Risk BER_U95 &lt; 100</option>
+            <option value="all">All 471 Continuous-Tobit Edges</option>
+            <option value="tier1">Schymanski L3–4 SusDat/Exposome (54)</option>
+            <option value="tier2">Schymanski L5 Unmonitored (417)</option>
+            <option value="ber_lt100">Volatility-Audited BER_vol &lt; 100 (6)</option>
           </select>
           <select id="dm-tanimoto" class="md:col-span-3 px-2.5 py-1.5 rounded-lg bg-white border border-slate-300 text-xs text-slate-800">
             <option value="all">All Tanimoto Levels</option>
-            <option value="novel_ad" selected>Novel Bioactivations (0.25 ≤ T &lt; 1.00)</option>
+            <option value="novel_ad">Novel Bioactivations (0.30 ≤ T &lt; 1.00)</option>
             <option value="rediscovery">Internal Rediscoveries (T = 1.000)</option>
-            <option value="in_ad">All In-Domain (T ≥ 0.25)</option>
+            <option value="in_ad" selected>All In-Domain (T ≥ 0.30 · n=278)</option>
           </select>
           <select id="dm-axis" class="md:col-span-3 px-2.5 py-1.5 rounded-lg bg-white border border-slate-300 text-xs text-slate-800">
             <option value="all">All 18 Quantitative Axes</option>
@@ -612,7 +612,7 @@
   <!-- Academic Footer -->
   <footer class="border-t border-slate-200 bg-white mt-8">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 py-4 flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-500">
-      <div><strong>CardioExposome Companion Web Server</strong> · 4-Layer 19-Axis Pharmacologically Directional Atlas · CRAN R <code class="font-mono">httk 3.0.1</code> + CDC NHANES</div>
+      <div><strong>CardioExposome v4.0 Companion Web Server</strong> · 27,543 Stereoisomers · Sparse-MoE + Right-Censored Tobit · CRAN R <code class="font-mono">httk 3.0.1</code> + CDC NHANES</div>
       <div>Research use only · Transparent reporting of R² ≤ 0 priors &amp; Vina ±1.5–2.0 kcal/mol error floor</div>
     </div>
   </footer>
@@ -622,7 +622,7 @@
     <div class="bg-white rounded-xl max-w-lg w-full p-5 space-y-3 shadow-xl border border-slate-200">
       <div class="flex justify-between items-center"><h3 class="text-sm font-bold text-slate-900">Cite CardioExposome</h3><button onclick="closeModal('modal-cite')" class="text-slate-400 hover:text-slate-700">✕</button></div>
       <p class="text-xs text-slate-600">If you use predictions, transformation suspect lists, or split-route IVIVE calculations in your research, please cite:</p>
-      <pre class="bg-slate-50 border border-slate-200 rounded-lg p-3 text-[11px] font-mono text-slate-800 whitespace-pre-wrap">Mapping the Hidden Cardiovascular Toxicity of Environmental Chemical Transformation Products. CardioExposome (2026).</pre>
+      <pre class="bg-slate-50 border border-slate-200 rounded-lg p-3 text-[11px] font-mono text-slate-800 whitespace-pre-wrap">In Silico Prioritization of Hidden Cardiovascular Toxicity Across Environmental Chemical Transformation Products. CardioExposome (2026).</pre>
     </div>
   </div>
 
@@ -1186,16 +1186,16 @@
       const d = await (await fetch('/api/benchmark')).json();
       const sc = d.v3_self_checks || {}, c1 = sc.check1_hard_decoys || {}, sym = c1.sympathomimetic_agonist || {}, htr = c1.htr2b_valvulopathy || {}, hc = sc.check2_hipsc_cm || {};
       document.getElementById('dual-hard-decoy-cards').innerHTML = `
-        <div class="card rounded-xl p-3"><div class="text-[11px] text-slate-500">Symp. Full-Test vs. Hard-Decoy</div><div class="text-base font-extrabold text-emerald-700 font-mono">${sym.auroc_all||'0.993'} / ${sym.auroc_hard_antagonist_decoys_hybrid||'0.972'}</div><div class="text-[10px] text-slate-500 font-mono">Hard MW=${sym.hard_decoy_mw_only_auroc||'0.512'} | Full MW=${sym.full_test_mw_only_auroc||'0.802'}</div></div>
-        <div class="card rounded-xl p-3"><div class="text-[11px] text-slate-500">5-HT2B Full-Test vs. Hard-Decoy</div><div class="text-base font-extrabold text-blue-700 font-mono">${htr.auroc_all||'0.997'} / ${htr.auroc_hard_antagonist_decoys_hybrid||'0.999'}</div><div class="text-[10px] text-slate-500 font-mono">Hard MW=${htr.hard_decoy_mw_only_auroc||'0.942'} | Full MW=${htr.full_test_mw_only_auroc||'0.557'}</div></div>
-        <div class="card rounded-xl p-3"><div class="text-[11px] text-slate-500">Human hiPSC-CM (n=${hc.test_n||123})</div><div class="text-base font-extrabold text-amber-700 font-mono">AUROC ${hc.dmpnn_v3_auroc||'0.734'} · PR ${hc.dmpnn_v3_prauc||'0.857'}</div><div class="text-[10px] text-slate-500">${hc.dmpnn_v3_enrichment||'1.33'}× over ${(hc.base_prevalence*100||64.2).toFixed(1)}% prevalence</div></div>
-        <div class="card rounded-xl p-3"><div class="text-[11px] text-slate-500">18-Axis Conformal &amp; R²</div><div class="text-base font-extrabold text-rose-700 font-mono">15/18 Pos R² · 90.9% Cov</div><div class="text-[10px] text-slate-500">Only 3 priors R²≤0 (Mito/Thromb/Inflam)</div></div>`;
+        <div class="card rounded-xl p-3"><div class="text-[11px] text-slate-500">v4.0 19-Axis Unseen Scaffold</div><div class="text-base font-extrabold text-emerald-700 font-mono">0.8150 AUROC · 16/19 &gt; XGB</div><div class="text-[10px] text-slate-500 font-mono">Pure Deep 0.8027 · Zebrafish 0.7164</div></div>
+        <div class="card rounded-xl p-3"><div class="text-[11px] text-slate-500">5-HT2B / Symp. Hard-Decoy</div><div class="text-base font-extrabold text-blue-700 font-mono">0.9991 / 0.9926 (Full)</div><div class="text-[10px] text-slate-500 font-mono">Hard Antagonist: 0.999 / 0.972</div></div>
+        <div class="card rounded-xl p-3"><div class="text-[11px] text-slate-500">Locked 18-Axis Tobit R²</div><div class="text-base font-extrabold text-amber-700 font-mono">Mean +0.1754 · 13/18 Pos</div><div class="text-[10px] text-slate-500">Zero-3.5-floor · 5 Tier A / 7 B / 6 C</div></div>
+        <div class="card rounded-xl p-3"><div class="text-[11px] text-slate-500">Mondrian AD &amp; ESM-2 Audit</div><div class="text-base font-extrabold text-rose-700 font-mono">86.8% Cov (T≥0.30) · 2.07w</div><div class="text-[10px] text-slate-500">VEGFR2 D814:A 2.25× (5/5 seeds)</div></div>`;
 
       const rows = d.v3_19axis || [], ax = rows.map(r => r.axis);
       Plotly.newPlot('plot-bench-auroc', [
-        { name: 'XGBoost', y: ax, x: rows.map(r => r.XGBoost_AUROC), type: 'bar', orientation: 'h', marker: { color: '#94A3B8' } },
-        { name: 'D-MPNN', y: ax, x: rows.map(r => r.DMPNN_v3_AUROC), type: 'bar', orientation: 'h', marker: { color: '#2563EB' } },
-        { name: 'Hybrid', y: ax, x: rows.map(r => r.Hybrid_v3_AUROC), type: 'bar', orientation: 'h', marker: { color: '#DC2626' } },
+        { name: 'Chiral-XGBoost', y: ax, x: rows.map(r => r.XGBoost_AUROC), type: 'bar', orientation: 'h', marker: { color: '#94A3B8' } },
+        { name: 'v4.0 Deep (5-Seed)', y: ax, x: rows.map(r => r.DMPNN_v3_AUROC), type: 'bar', orientation: 'h', marker: { color: '#2563EB' } },
+        { name: 'v4.0 Meta-Ensemble', y: ax, x: rows.map(r => r.Hybrid_v3_AUROC), type: 'bar', orientation: 'h', marker: { color: '#DC2626' } },
       ], { barmode: 'group', paper_bgcolor: '#ffffff', plot_bgcolor: '#ffffff', margin: { l: 155, r: 15, t: 10, b: 36 }, xaxis: { range: [0.55, 1.01], color: '#475569', gridcolor: '#E2E8F0' }, yaxis: { color: '#1E293B', tickfont: { size: 9 } }, legend: { orientation: 'h', y: -0.22, font: { color: '#334155', size: 9 } } }, { responsive: true, displayModeBar: false });
 
       const reg = d.active_regression || [];

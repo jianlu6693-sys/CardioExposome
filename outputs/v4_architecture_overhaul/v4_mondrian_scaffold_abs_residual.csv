@@ -1,0 +1,4 @@
+tanimoto_bin,n_cal_val,top3_cal_axes,n_test_active,q_abs_radius,coverage_90pct,mae_log10,mpiw_log10
+<0.30,83,er_stress_apoptosis:12; oxidative_stress:11; inflammation_fibrosis:11,99,1.2961,78.79,0.9731,2.5923
+0.30-0.50,418,herg:67; inflammation_fibrosis:46; er_stress_apoptosis:38,448,1.0349,86.83,0.5885,2.0698
+>=0.50,960,herg:487; sympathomimetic_agonist:130; nav15:47,940,0.9934,86.7,0.5083,1.9868

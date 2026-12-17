@@ -1,0 +1,4 @@
+tanimoto_bin,n_cal_val,top3_cal_axes,n_test_active,q_abs_radius,coverage_90pct,mae_log10,mpiw_log10
+<0.30,30,herg:18; hipsc_cm_functional:4; thyroid_endocrine_cardiac:4,1458,1.2218,77.64,,2.4436
+0.30-0.50,140,herg:106; sympathomimetic_agonist:25; nav15:3,1769,1.1652,79.37,,2.3303
+>=0.50,1048,herg:753; sympathomimetic_agonist:178; nav15:75,309,1.1047,79.94,,2.2093

@@ -1,0 +1,4 @@
+tanimoto_bin,n_test_active_obs,mondrian_q_hat,empirical_coverage_90pct,mae_log10,mean_90pct_width_log10
+<0.30,99,0.9456,67.68,0.9781,2.2601
+0.30-0.50,448,1.1485,90.18,0.5948,2.6478
+>=0.50,940,1.237,89.68,0.5393,2.2447

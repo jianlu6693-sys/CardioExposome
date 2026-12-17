@@ -1,0 +1,44 @@
+{
+  "total_edges_scanned": 84511,
+  "unique_molecules": 94891,
+  "n_amplified_total": 490,
+  "n_amplified_in_ad_030": 286,
+  "n_amplified_tierAB_in_ad_030": 268,
+  "n_level34_suspect_matched": 58,
+  "n_level34_in_ad_030": 50,
+  "n_level5_unmonitored": 432,
+  "pct_inactive_to_active_switch": 88.57,
+  "tier_counts_all_amplified": {
+    "Tier A": 317,
+    "Tier B": 149,
+    "Tier C": 24
+  },
+  "tier_counts_in_ad_030": {
+    "Tier A": 181,
+    "Tier B": 87,
+    "Tier C": 18
+  },
+  "top_amplified_axis_counts": {
+    "sympathomimetic_agonist": 157,
+    "ahr": 156,
+    "htr2b_valvulopathy": 79,
+    "thyroid_endocrine_cardiac": 55,
+    "mito_mmp": 14,
+    "inflammation_fibrosis": 10,
+    "er_stress_apoptosis": 9,
+    "oxidative_stress": 6,
+    "herg": 3,
+    "cav12": 1
+  },
+  "top_amplified_axis_counts_ad030": {
+    "ahr": 138,
+    "thyroid_endocrine_cardiac": 44,
+    "sympathomimetic_agonist": 41,
+    "htr2b_valvulopathy": 34,
+    "mito_mmp": 12,
+    "inflammation_fibrosis": 6,
+    "oxidative_stress": 6,
+    "er_stress_apoptosis": 3,
+    "herg": 2
+  }
+}

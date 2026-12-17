@@ -1,0 +1,15 @@
+axis,ood_test_n,ood_test_pos,ood_overall_AUROC,AUROC_T_lt_030,AUROC_T_030_050,AUROC_T_ge_050
+ca_signaling,224,32,0.6948,0.7105,0.635,
+hipsc_cm_functional,558,343,0.644,0.6365,0.7117,0.4839
+mito_mmp,3944,229,0.7415,0.7481,0.7176,0.771
+oxidative_stress,3884,400,0.634,0.6524,0.5903,0.6438
+er_stress_apoptosis,4453,394,0.6694,0.6281,0.7042,0.7881
+vascular_endothelial,988,257,0.6012,0.5708,0.6702,0.7728
+thrombosis_coagulation,988,457,0.6069,0.576,0.6575,0.8107
+vegfr_angiogenesis,1038,67,0.6135,0.5867,0.6222,0.7273
+inflammation_fibrosis,3915,545,0.6036,0.5828,0.623,0.6506
+ahr,4283,211,0.6902,0.6756,0.6945,0.6942
+pparg_agonist,4269,230,0.7411,0.7419,0.7284,0.824
+thyroid_endocrine_cardiac,4446,397,0.5787,0.5523,0.608,0.6254
+sympathomimetic_agonist,2667,3,0.9994,,0.9996,
+zebrafish_cardio,740,65,0.5155,0.5058,0.5499,0.6744

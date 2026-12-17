@@ -1,0 +1,30 @@
+{
+  "n_amplified_raw_tobit": 490,
+  "n_removed_nitrogen_free_gpcr": 19,
+  "n_amplified_clean_tobit": 471,
+  "n_clean_in_ad_030": 278,
+  "n_clean_tierAB_ad030_ivive": 260,
+  "n_volatile_voc_flagged": 0,
+  "n_non_volatile_tierAB_ad030": 260,
+  "n_net_risk_amplified_non_vol": 238,
+  "n_ivive_rescued_non_vol": 22,
+  "n_non_vol_ber_lt_100_total": 6,
+  "n_non_vol_ber_lt_100_tierA": 5,
+  "n_non_vol_ber_lt_100_tierB": 1,
+  "tier_counts_clean_ad030": {
+    "Tier A": 180,
+    "Tier B": 80,
+    "Tier C": 18
+  },
+  "axis_counts_clean_ad030": {
+    "ahr": 138,
+    "thyroid_endocrine_cardiac": 44,
+    "sympathomimetic_agonist": 40,
+    "htr2b_valvulopathy": 27,
+    "mito_mmp": 12,
+    "inflammation_fibrosis": 6,
+    "oxidative_stress": 6,
+    "er_stress_apoptosis": 3,
+    "herg": 2
+  }
+}
