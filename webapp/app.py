@@ -1425,7 +1425,7 @@ def api_benchmark():
     supp_dir = REPO_ROOT / "outputs" / "supplementary"
 
     out: Dict[str, Any] = {
-        "model_version": "CardioExposome v4.0 (Quad-Modal Sparse-MoE + Right-Censored Tobit)",
+        "model_version": "CardioExposome (Quad-Modal Sparse-MoE + Right-Censored Tobit)",
         "v3_19axis": v3_cls.fillna("").to_dict(orient="records"),
         "active_regression": v3_reg.fillna("").to_dict(orient="records"),
     }

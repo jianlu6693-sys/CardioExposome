@@ -13,7 +13,7 @@ sdk: docker
 app_port: 7860
 ---
 
-# CardioExposome (v4.0)
+# CardioExposome
 
 **In Silico Prioritization of Hidden Cardiovascular Toxicity Across Environmental Chemical Transformation Products**
 

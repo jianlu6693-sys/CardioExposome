@@ -612,7 +612,7 @@
   <!-- Academic Footer -->
   <footer class="border-t border-slate-200 bg-white mt-8">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 py-4 flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-500">
-      <div><strong>CardioExposome v4.0 Companion Web Server</strong> · 27,543 Stereoisomers · Sparse-MoE + Right-Censored Tobit · CRAN R <code class="font-mono">httk 3.0.1</code> + CDC NHANES</div>
+      <div><strong>CardioExposome Companion Web Server</strong> · 27,543 Stereoisomers · Sparse-MoE + Right-Censored Tobit · CRAN R <code class="font-mono">httk 3.0.1</code> + CDC NHANES</div>
       <div>Research use only · Transparent reporting of R² ≤ 0 priors &amp; Vina ±1.5–2.0 kcal/mol error floor</div>
     </div>
   </footer>
@@ -1186,7 +1186,7 @@
       const d = await (await fetch('/api/benchmark')).json();
       const sc = d.v3_self_checks || {}, c1 = sc.check1_hard_decoys || {}, sym = c1.sympathomimetic_agonist || {}, htr = c1.htr2b_valvulopathy || {}, hc = sc.check2_hipsc_cm || {};
       document.getElementById('dual-hard-decoy-cards').innerHTML = `
-        <div class="card rounded-xl p-3"><div class="text-[11px] text-slate-500">v4.0 19-Axis Unseen Scaffold</div><div class="text-base font-extrabold text-emerald-700 font-mono">0.8150 AUROC · 16/19 &gt; XGB</div><div class="text-[10px] text-slate-500 font-mono">Pure Deep 0.8027 · Zebrafish 0.7164</div></div>
+        <div class="card rounded-xl p-3"><div class="text-[11px] text-slate-500">19-Axis Unseen Scaffold</div><div class="text-base font-extrabold text-emerald-700 font-mono">0.8150 AUROC · 16/19 &gt; XGB</div><div class="text-[10px] text-slate-500 font-mono">Pure Deep 0.8027 · Zebrafish 0.7164</div></div>
         <div class="card rounded-xl p-3"><div class="text-[11px] text-slate-500">5-HT2B / Symp. Hard-Decoy</div><div class="text-base font-extrabold text-blue-700 font-mono">0.9991 / 0.9926 (Full)</div><div class="text-[10px] text-slate-500 font-mono">Hard Antagonist: 0.999 / 0.972</div></div>
         <div class="card rounded-xl p-3"><div class="text-[11px] text-slate-500">Locked 18-Axis Tobit R²</div><div class="text-base font-extrabold text-amber-700 font-mono">Mean +0.1754 · 13/18 Pos</div><div class="text-[10px] text-slate-500">Zero-3.5-floor · 5 Tier A / 7 B / 6 C</div></div>
         <div class="card rounded-xl p-3"><div class="text-[11px] text-slate-500">Mondrian AD &amp; ESM-2 Audit</div><div class="text-base font-extrabold text-rose-700 font-mono">86.8% Cov (T≥0.30) · 2.07w</div><div class="text-[10px] text-slate-500">VEGFR2 D814:A 2.25× (5/5 seeds)</div></div>`;
@@ -1194,8 +1194,8 @@
       const rows = d.v3_19axis || [], ax = rows.map(r => r.axis);
       Plotly.newPlot('plot-bench-auroc', [
         { name: 'Chiral-XGBoost', y: ax, x: rows.map(r => r.XGBoost_AUROC), type: 'bar', orientation: 'h', marker: { color: '#94A3B8' } },
-        { name: 'v4.0 Deep (5-Seed)', y: ax, x: rows.map(r => r.DMPNN_v3_AUROC), type: 'bar', orientation: 'h', marker: { color: '#2563EB' } },
-        { name: 'v4.0 Meta-Ensemble', y: ax, x: rows.map(r => r.Hybrid_v3_AUROC), type: 'bar', orientation: 'h', marker: { color: '#DC2626' } },
+        { name: 'CardioExposome Deep (5-Seed)', y: ax, x: rows.map(r => r.DMPNN_v3_AUROC), type: 'bar', orientation: 'h', marker: { color: '#2563EB' } },
+        { name: 'CardioExposome Meta-Ensemble', y: ax, x: rows.map(r => r.Hybrid_v3_AUROC), type: 'bar', orientation: 'h', marker: { color: '#DC2626' } },
       ], { barmode: 'group', paper_bgcolor: '#ffffff', plot_bgcolor: '#ffffff', margin: { l: 155, r: 15, t: 10, b: 36 }, xaxis: { range: [0.55, 1.01], color: '#475569', gridcolor: '#E2E8F0' }, yaxis: { color: '#1E293B', tickfont: { size: 9 } }, legend: { orientation: 'h', y: -0.22, font: { color: '#334155', size: 9 } } }, { responsive: true, displayModeBar: false });
 
       const reg = d.active_regression || [];
