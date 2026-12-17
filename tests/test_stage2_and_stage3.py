@@ -152,3 +152,21 @@ def test_three_layer_live_docking_catalog_and_guardrails() -> None:
     assert res["exhaustiveness"] == 4
     assert "guardrail" in res["guardrail_note"].lower()
     assert res["receptor_pdb"] and res["tp_pdb"]
+
+
+def test_chiral_cip_and_morgan_features() -> None:
+    from src.stage3_modeling.chiral_3d_features import compute_chiral_cip_features, compute_chiral_morgan_fp
+
+    # (S)-propranolol vs (R)-propranolol vs (E)-stilbene
+    smis = [
+        "CC(C)NC[C@H](O)COc1cccc2ccccc12",
+        "CC(C)NC[C@@H](O)COc1cccc2ccccc12",
+        "C(/c1ccccc1)=C/c1ccccc1",
+    ]
+    feats = compute_chiral_cip_features(smis)
+    assert feats.shape == (3, 12)
+    assert feats[0, 0] == 1 and feats[1, 0] == 1  # both have 1 chiral center
+    assert (feats[0, 1] + feats[1, 1]) == 1 and (feats[0, 2] + feats[1, 2]) == 1  # opposite R/S
+    assert feats[2, 5] == 1  # E/Z double bond detected
+    fp = compute_chiral_morgan_fp(smis, n_bits=256)
+    assert fp.shape == (3, 256) and not np.array_equal(fp[0], fp[1])

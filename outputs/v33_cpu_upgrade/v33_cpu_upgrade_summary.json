@@ -1,0 +1,50 @@
+{
+  "elapsed_s": 527.8,
+  "n_chiral_molecules": 13532,
+  "mean_hybrid_v3_auroc": 0.8071,
+  "mean_meta_stack_auroc": 0.8042,
+  "mean_ece_raw": 0.1253,
+  "mean_ece_temp_scaled": 0.1178,
+  "mean_ece_isotonic": 0.0553,
+  "mean_brier_raw": 0.128,
+  "mean_brier_temp_scaled": 0.126,
+  "mahalanobis_train_p95": 7.308,
+  "mondrian_strata": [
+    {
+      "tanimoto_stratum": "<0.30 (Strict OOD)",
+      "n_val_active_pairs": 96,
+      "n_test_active_pairs": 105,
+      "global_q90_log10": 1.187,
+      "mondrian_q90_log10": 1.12,
+      "global_conformal_coverage": 0.7048,
+      "mondrian_conformal_coverage": 0.6667,
+      "mean_test_abs_err": 1.034,
+      "mean_ens_std": 0.2,
+      "dual_ad_pass_pct": 0.0
+    },
+    {
+      "tanimoto_stratum": "0.30-0.50 (Moderate AD)",
+      "n_val_active_pairs": 448,
+      "n_test_active_pairs": 505,
+      "global_q90_log10": 1.187,
+      "mondrian_q90_log10": 1.163,
+      "global_conformal_coverage": 0.8812,
+      "mondrian_conformal_coverage": 0.8752,
+      "mean_test_abs_err": 0.632,
+      "mean_ens_std": 0.196,
+      "dual_ad_pass_pct": 93.9
+    },
+    {
+      "tanimoto_stratum": ">=0.50 (Close In-Domain)",
+      "n_val_active_pairs": 1212,
+      "n_test_active_pairs": 1188,
+      "global_q90_log10": 1.187,
+      "mondrian_q90_log10": 1.195,
+      "global_conformal_coverage": 0.8796,
+      "mondrian_conformal_coverage": 0.8813,
+      "mean_test_abs_err": 0.613,
+      "mean_ens_std": 0.159,
+      "dual_ad_pass_pct": 95.5
+    }
+  ]
+}

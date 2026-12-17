@@ -26,6 +26,7 @@ outputs/*
 !outputs/stage5_zebrafish_external/
 !outputs/v3_rebuttal_audit/
 !outputs/v32_peer_review_audit/
+!outputs/v33_cpu_upgrade/
 !outputs/referee_rebuttal_audit/
 !outputs/supplementary/
 !outputs/stage5_nhanes_10cycle/

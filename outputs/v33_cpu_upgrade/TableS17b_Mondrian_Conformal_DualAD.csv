@@ -1,0 +1,4 @@
+tanimoto_stratum,n_val_active_pairs,n_test_active_pairs,global_q90_log10,mondrian_q90_log10,global_conformal_coverage,mondrian_conformal_coverage,mean_test_abs_err,mean_ens_std,dual_ad_pass_pct
+<0.30 (Strict OOD),96,105,1.187,1.12,0.7048,0.6667,1.034,0.2,0.0
+0.30-0.50 (Moderate AD),448,505,1.187,1.163,0.8812,0.8752,0.632,0.196,93.9
+>=0.50 (Close In-Domain),1212,1188,1.187,1.195,0.8796,0.8813,0.613,0.159,95.5
