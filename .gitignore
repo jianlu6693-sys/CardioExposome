@@ -25,6 +25,9 @@ outputs/*
 !outputs/stage4_v4_19axis_84k/
 !outputs/stage3_structural_docking/
 !outputs/stage3_structural_docking_v31/
+!outputs/stage3_structural_docking_table1/
+outputs/stage3_structural_docking_table1/*
+!outputs/stage3_structural_docking_table1/*.json
 !outputs/stage5_zebrafish_external/
 !outputs/v3_rebuttal_audit/
 !outputs/v32_peer_review_audit/
@@ -51,3 +54,4 @@ scripts/build_art_ed_figs_*.py
 scripts/build_nature_golden_figures.py
 scripts/generate_nature_figures*.py
 scripts/generate_extended_fig*.py
+scripts/render_pymol_*.py

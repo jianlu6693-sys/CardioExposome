@@ -1,0 +1,88 @@
+{
+  "bamethan_enantiomer_docking_4LDO": {
+    "R_enantiomer": {
+      "smiles": "CCCCNC[C@H](O)c1ccc(O)c(O)c1",
+      "vina_dg": -8.18,
+      "geom_hbonds": 8,
+      "hb_details": "SER1207:A(OG 2.72A, 136\u00b0); THR1118:A(OG1 2.85A, 150\u00b0); ASP1113:A(OD1 2.86A, 150\u00b0); ASP1113:A(OD2 2.88A, 150\u00b0); ASN1312:A(OD1 2.95A, 162\u00b0); VAL1114:A(O 3.03A, 150\u00b0); SER1203:A(O 3.15A, 150\u00b0); ASN1312:A(ND2 3.34A, 150\u00b0)"
+    },
+    "S_enantiomer": {
+      "smiles": "CCCCNC[C@@H](O)c1ccc(O)c(O)c1",
+      "vina_dg": -8.09,
+      "geom_hbonds": 8,
+      "hb_details": "THR1118:A(OG1 2.76A, 150\u00b0); SER1207:A(OG 2.85A, 150\u00b0); ASP1113:A(OD2 2.86A, 155\u00b0); ASN1312:A(OD1 2.94A, 150\u00b0); VAL1114:A(O 3.03A, 150\u00b0); SER1203:A(O 3.04A, 150\u00b0); ASN1312:A(ND2 3.05A, 150\u00b0); ASP1113:A(OD1 3.16A, 150\u00b0)"
+    }
+  },
+  "chiral_cliffs_summary": {
+    "n_cliffs_ge_1log10": 173,
+    "median_abs_delta_pac50": null,
+    "max_abs_delta_pac50": null,
+    "top_axes": {
+      "herg": 107,
+      "sympathomimetic_agonist": 35,
+      "htr2b_valvulopathy": 19,
+      "nav15": 8,
+      "cav12": 4
+    },
+    "flat_2d_inchikey14_baseline_note": "Any InChIKey-14-collapsed 2D model is mathematically blind to enantiomer pairs (predicted delta = 0.00, directional ranking accuracy = 50.0% random)."
+  },
+  "pairwise_delta_mae_audit": {
+    "herg": {
+      "n_test_actives": 538,
+      "n_homologous_pairs_T_ge_070": 83,
+      "single_mol_mae": 0.4512,
+      "independent_diff_mae_sqrt2": 0.638,
+      "observed_pairwise_delta_mae": 0.4212,
+      "error_cancellation_pct": 34.0,
+      "residual_corr_r": 0.4347,
+      "residual_corr_p": 4.02e-05
+    },
+    "sympathomimetic_agonist": {
+      "n_test_actives": 124,
+      "n_homologous_pairs_T_ge_070": 202,
+      "single_mol_mae": 0.5365,
+      "independent_diff_mae_sqrt2": 0.7588,
+      "observed_pairwise_delta_mae": 0.2408,
+      "error_cancellation_pct": 68.3,
+      "residual_corr_r": 0.4281,
+      "residual_corr_p": 2.07e-10
+    }
+  },
+  "source_boundary_homogeneity": {
+    "note": "Each axis employs a single fixed assay-specific censoring bound c_t during training and inference. Consequently, within any individual axis, Parent and TP are evaluated by the identical head and identical censoring bound\u2014making cross-source (4.0 vs 5.0) boundary drift mathematically impossible during Parent -> TP differencing.",
+    "axis_bounds": {
+      "ahr": [
+        "ToxCast v4.3 only",
+        4.0
+      ],
+      "thyroid_endocrine_cardiac": [
+        "ToxCast v4.3 only",
+        4.0
+      ],
+      "oxidative_stress": [
+        "ToxCast v4.3 only",
+        4.0
+      ],
+      "mito_mmp": [
+        "ToxCast v4.3 only",
+        4.0
+      ],
+      "er_stress_apoptosis": [
+        "ToxCast v4.3 only",
+        4.3
+      ],
+      "sympathomimetic_agonist": [
+        "ChEMBL v34 only (actives) + uniform c=5.0",
+        5.0
+      ],
+      "htr2b_valvulopathy": [
+        "ChEMBL v34 only (actives) + uniform c=5.0",
+        5.0
+      ],
+      "herg": [
+        "ChEMBL/TDC uniform c=5.0",
+        5.0
+      ]
+    }
+  }
+}

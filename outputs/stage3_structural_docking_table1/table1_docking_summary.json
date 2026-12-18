@@ -1,0 +1,295 @@
+{
+  "N_Methylaniline_AhR_7ZUB": {
+    "pair_label": "N-Methylaniline -> 4-OH-N-Methylaniline",
+    "target": "AhR_7ZUB",
+    "parent_smiles": "CNc1ccccc1",
+    "tp_smiles": "CNc1ccccc1O",
+    "dg_parent": -6.19,
+    "dg_tp": -6.5,
+    "ddg": -0.31,
+    "hb_parent": 2,
+    "hb_tp": 4,
+    "hb_details": "CYS333:D(O 3.02A, 150\u00b0); TYR322:D(OH 3.03A, 150\u00b0); CYS333:D(O 3.06A, 168\u00b0); SER336:D(OG 3.10A, 128\u00b0)",
+    "hbonds_3d": [
+      {
+        "p1": [
+          162.403,
+          167.244,
+          155.717
+        ],
+        "p2": [
+          160.766,
+          168.393,
+          153.453
+        ],
+        "dist": 3.02,
+        "angle": 150.0,
+        "res": "CYS333:D"
+      },
+      {
+        "p1": [
+          160.792,
+          165.481,
+          154.407
+        ],
+        "p2": [
+          159.146,
+          164.573,
+          152.03
+        ],
+        "dist": 3.03,
+        "angle": 150.0,
+        "res": "TYR322:D"
+      },
+      {
+        "p1": [
+          160.792,
+          165.481,
+          154.407
+        ],
+        "p2": [
+          160.766,
+          168.393,
+          153.453
+        ],
+        "dist": 3.06,
+        "angle": 168.0,
+        "res": "CYS333:D"
+      },
+      {
+        "p1": [
+          162.403,
+          167.244,
+          155.717
+        ],
+        "p2": [
+          162.192,
+          170.17,
+          154.715
+        ],
+        "dist": 3.1,
+        "angle": 128.0,
+        "res": "SER336:D"
+      }
+    ],
+    "anchor_residues": [
+      {
+        "chain": "D",
+        "resi": 333,
+        "res": "CYS333:D"
+      },
+      {
+        "chain": "D",
+        "resi": 322,
+        "res": "TYR322:D"
+      },
+      {
+        "chain": "D",
+        "resi": 336,
+        "res": "SER336:D"
+      }
+    ]
+  },
+  "2_Methylnaphthalene_AhR_7ZUB": {
+    "pair_label": "2-Methylnaphthalene -> OH-2-Methylnaphthalene",
+    "target": "AhR_7ZUB",
+    "parent_smiles": "Cc1ccc2ccccc2c1",
+    "tp_smiles": "Cc1cc(O)c2ccccc2c1",
+    "dg_parent": -8.45,
+    "dg_tp": -8.44,
+    "ddg": 0.01,
+    "hb_parent": 0,
+    "hb_tp": 2,
+    "hb_details": "CYS333:D(O 2.82A, 150\u00b0); SER336:D(OG 3.10A, 150\u00b0)",
+    "hbonds_3d": [
+      {
+        "p1": [
+          162.438,
+          167.144,
+          155.354
+        ],
+        "p2": [
+          160.766,
+          168.393,
+          153.453
+        ],
+        "dist": 2.82,
+        "angle": 150.0,
+        "res": "CYS333:D"
+      },
+      {
+        "p1": [
+          162.438,
+          167.144,
+          155.354
+        ],
+        "p2": [
+          162.192,
+          170.17,
+          154.715
+        ],
+        "dist": 3.1,
+        "angle": 150.0,
+        "res": "SER336:D"
+      }
+    ],
+    "anchor_residues": [
+      {
+        "chain": "D",
+        "resi": 333,
+        "res": "CYS333:D"
+      },
+      {
+        "chain": "D",
+        "resi": 336,
+        "res": "SER336:D"
+      }
+    ]
+  },
+  "Bamethan_ADRB2_4LDO": {
+    "pair_label": "Bamethan -> Catechol-Bamethan",
+    "target": "ADRB2_4LDO",
+    "parent_smiles": "CCCCNCC(O)c1ccc(O)cc1",
+    "tp_smiles": "CCCCNCC(O)c1ccc(O)cc1O",
+    "dg_parent": -7.73,
+    "dg_tp": -7.88,
+    "ddg": -0.15,
+    "hb_parent": 6,
+    "hb_tp": 7,
+    "hb_details": "SER1207:A(OG 2.74A, 150\u00b0); ASP1113:A(OD2 2.84A, 175\u00b0); ASN1312:A(OD1 2.96A, 150\u00b0); ASP1113:A(OD1 3.03A, 150\u00b0); ASN1312:A(ND2 3.13A, 140\u00b0); SER1203:A(O 3.15A, 150\u00b0); ASN1293:A(ND2 3.21A, 160\u00b0)",
+    "hbonds_3d": [
+      {
+        "p1": [
+          2.525,
+          -11.308,
+          -46.12
+        ],
+        "p2": [
+          3.294,
+          -10.711,
+          -43.561
+        ],
+        "dist": 2.74,
+        "angle": 150.0,
+        "res": "SER1207:A"
+      },
+      {
+        "p1": [
+          -4.033,
+          -12.528,
+          -50.3
+        ],
+        "p2": [
+          -5.914,
+          -10.846,
+          -49.002
+        ],
+        "dist": 2.84,
+        "angle": 175.0,
+        "res": "ASP1113:A"
+      },
+      {
+        "p1": [
+          -4.033,
+          -12.528,
+          -50.3
+        ],
+        "p2": [
+          -4.602,
+          -15.43,
+          -50.242
+        ],
+        "dist": 2.96,
+        "angle": 150.0,
+        "res": "ASN1312:A"
+      },
+      {
+        "p1": [
+          -3.331,
+          -13.146,
+          -47.64
+        ],
+        "p2": [
+          -5.125,
+          -10.8,
+          -46.96
+        ],
+        "dist": 3.03,
+        "angle": 150.0,
+        "res": "ASP1113:A"
+      },
+      {
+        "p1": [
+          -3.331,
+          -13.146,
+          -47.64
+        ],
+        "p2": [
+          -5.277,
+          -15.553,
+          -48.105
+        ],
+        "dist": 3.13,
+        "angle": 140.0,
+        "res": "ASN1312:A"
+      },
+      {
+        "p1": [
+          2.525,
+          -11.308,
+          -46.12
+        ],
+        "p2": [
+          5.414,
+          -12.16,
+          -45.202
+        ],
+        "dist": 3.15,
+        "angle": 150.0,
+        "res": "SER1203:A"
+      },
+      {
+        "p1": [
+          0.337,
+          -13.439,
+          -49.757
+        ],
+        "p2": [
+          2.742,
+          -15.556,
+          -50.013
+        ],
+        "dist": 3.21,
+        "angle": 160.0,
+        "res": "ASN1293:A"
+      }
+    ],
+    "anchor_residues": [
+      {
+        "chain": "A",
+        "resi": 1207,
+        "res": "SER1207:A"
+      },
+      {
+        "chain": "A",
+        "resi": 1113,
+        "res": "ASP1113:A"
+      },
+      {
+        "chain": "A",
+        "resi": 1312,
+        "res": "ASN1312:A"
+      },
+      {
+        "chain": "A",
+        "resi": 1203,
+        "res": "SER1203:A"
+      },
+      {
+        "chain": "A",
+        "resi": 1293,
+        "res": "ASN1293:A"
+      }
+    ]
+  }
+}
