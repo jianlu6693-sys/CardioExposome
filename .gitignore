@@ -45,6 +45,8 @@ outputs/stage3_structural_docking_v31/live_cache/
 *.rar
 publication_package/
 Advanced_Science_Submission/
+wetlab_validation/
+投稿/
 
 # STRICT EXCLUSION: Exclude all figure-plotting scripts and local SSH deploy scripts from GitHub upload
 scripts/deploy_v4_to_cloud_rtx4090.py

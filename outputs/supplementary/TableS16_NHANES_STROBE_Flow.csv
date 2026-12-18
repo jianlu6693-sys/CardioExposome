@@ -1,0 +1,7 @@
+stage,n,cycles,exclusion_reason
+1. Master Adult Cohort (10 Cycles: 1999-2018),50201,1999-2018 (10 cycles),"NHANES adults >=20y with valid NDI mortality linkage (2,120 CVD deaths; 6,870 all-cause deaths)"
+2. Stored-Sera Cardiac Biomarker Subcohort (3 Cycles: 1999-2004),8628,1999-2004 (3 cycles),"Restricted to 1999-2004 participants with surplus stored serum assayed for NT-proBNP, hs-cTnT, and hs-cTnI"
+3. Urinary OH-PAH Laboratory 1/3 Subsample (Model 1 Base),13038,2001-2018 (9 cycles),"Urinary OH-PAHs assayed in random 1/3 NHANES subsample starting 2001-2002; Model 1 adjusts age, sex, race/ethnicity, urinary creatinine"
+4. Urinary OH-PAH Complete-Case Multivariable Cohort (Model 2),11263,2001-2018 (9 cycles),"Excluded n=1,775 missing PIR, BMI, smoking status, eGFR, or serum cotinine"
+5. Biochemically Verified Double-Screened Never-Smokers,6725,2001-2018 (9 cycles),Restricted to self-reported never-smokers (<100 lifetime cigarettes) AND serum cotinine <3 ng/mL
+6. OH-PAH x Stored-Sera NT-proBNP Overlap (2001-2004),2560,2001-2004 (2 cycles),Intersection of 2001-2004 urinary OH-PAH 1/3 subsample and 1999-2004 stored-sera NT-proBNP assay

@@ -1,0 +1,323 @@
+{
+  "model_benchmark_fdr": [
+    {
+      "axis": "herg",
+      "hybrid_auroc": 0.8207,
+      "xgb_auroc": 0.8249,
+      "delta_auroc": -0.0042,
+      "raw_p": 0.992,
+      "bh_fdr_q": 1.0,
+      "fdr_sig_0.05": false
+    },
+    {
+      "axis": "nav15",
+      "hybrid_auroc": 0.8226,
+      "xgb_auroc": 0.7887,
+      "delta_auroc": 0.0339,
+      "raw_p": 0.052,
+      "bh_fdr_q": 0.152,
+      "fdr_sig_0.05": false
+    },
+    {
+      "axis": "cav12",
+      "hybrid_auroc": 0.9409,
+      "xgb_auroc": 0.9364,
+      "delta_auroc": 0.0045,
+      "raw_p": 0.506,
+      "bh_fdr_q": 0.686714,
+      "fdr_sig_0.05": false
+    },
+    {
+      "axis": "ca_signaling",
+      "hybrid_auroc": 0.8564,
+      "xgb_auroc": 0.8208,
+      "delta_auroc": 0.0356,
+      "raw_p": 0.092,
+      "bh_fdr_q": 0.194222,
+      "fdr_sig_0.05": false
+    },
+    {
+      "axis": "hipsc_cm_functional",
+      "hybrid_auroc": 0.725,
+      "xgb_auroc": 0.672,
+      "delta_auroc": 0.053,
+      "raw_p": 0.048,
+      "bh_fdr_q": 0.152,
+      "fdr_sig_0.05": false
+    },
+    {
+      "axis": "mito_mmp",
+      "hybrid_auroc": 0.8554,
+      "xgb_auroc": 0.8246,
+      "delta_auroc": 0.0308,
+      "raw_p": 0.058,
+      "bh_fdr_q": 0.152,
+      "fdr_sig_0.05": false
+    },
+    {
+      "axis": "oxidative_stress",
+      "hybrid_auroc": 0.7562,
+      "xgb_auroc": 0.7492,
+      "delta_auroc": 0.007,
+      "raw_p": 0.444,
+      "bh_fdr_q": 0.648923,
+      "fdr_sig_0.05": false
+    },
+    {
+      "axis": "er_stress_apoptosis",
+      "hybrid_auroc": 0.81,
+      "xgb_auroc": 0.7997,
+      "delta_auroc": 0.0103,
+      "raw_p": 0.3,
+      "bh_fdr_q": 0.518182,
+      "fdr_sig_0.05": false
+    },
+    {
+      "axis": "vascular_endothelial",
+      "hybrid_auroc": 0.6909,
+      "xgb_auroc": 0.6374,
+      "delta_auroc": 0.0535,
+      "raw_p": 0.02,
+      "bh_fdr_q": 0.095,
+      "fdr_sig_0.05": false
+    },
+    {
+      "axis": "thrombosis_coagulation",
+      "hybrid_auroc": 0.7204,
+      "xgb_auroc": 0.6713,
+      "delta_auroc": 0.0491,
+      "raw_p": 0.01,
+      "bh_fdr_q": 0.063333,
+      "fdr_sig_0.05": false
+    },
+    {
+      "axis": "vegfr_angiogenesis",
+      "hybrid_auroc": 0.6746,
+      "xgb_auroc": 0.753,
+      "delta_auroc": -0.0784,
+      "raw_p": 0.944,
+      "bh_fdr_q": 1.0,
+      "fdr_sig_0.05": false
+    },
+    {
+      "axis": "htr2b_valvulopathy",
+      "hybrid_auroc": 0.9972,
+      "xgb_auroc": 0.9967,
+      "delta_auroc": 0.0005,
+      "raw_p": 0.438,
+      "bh_fdr_q": 0.648923,
+      "fdr_sig_0.05": false
+    },
+    {
+      "axis": "inflammation_fibrosis",
+      "hybrid_auroc": 0.7595,
+      "xgb_auroc": 0.7134,
+      "delta_auroc": 0.0461,
+      "raw_p": 0.002,
+      "bh_fdr_q": 0.038,
+      "fdr_sig_0.05": true
+    },
+    {
+      "axis": "ahr",
+      "hybrid_auroc": 0.8873,
+      "xgb_auroc": 0.8751,
+      "delta_auroc": 0.0122,
+      "raw_p": 0.198,
+      "bh_fdr_q": 0.3762,
+      "fdr_sig_0.05": false
+    },
+    {
+      "axis": "pparg_agonist",
+      "hybrid_auroc": 0.8902,
+      "xgb_auroc": 0.8429,
+      "delta_auroc": 0.0473,
+      "raw_p": 0.004,
+      "bh_fdr_q": 0.038,
+      "fdr_sig_0.05": true
+    },
+    {
+      "axis": "thyroid_endocrine_cardiac",
+      "hybrid_auroc": 0.7739,
+      "xgb_auroc": 0.7428,
+      "delta_auroc": 0.0311,
+      "raw_p": 0.064,
+      "bh_fdr_q": 0.152,
+      "fdr_sig_0.05": false
+    },
+    {
+      "axis": "sympathomimetic_agonist",
+      "hybrid_auroc": 0.9926,
+      "xgb_auroc": 0.9927,
+      "delta_auroc": -0.0001,
+      "raw_p": 0.662,
+      "bh_fdr_q": 0.838533,
+      "fdr_sig_0.05": false
+    },
+    {
+      "axis": "zebrafish_cardio",
+      "hybrid_auroc": 0.5861,
+      "xgb_auroc": 0.6538,
+      "delta_auroc": -0.0677,
+      "raw_p": 0.896,
+      "bh_fdr_q": 1.0,
+      "fdr_sig_0.05": false
+    },
+    {
+      "axis": "dictrank",
+      "hybrid_auroc": 0.7572,
+      "xgb_auroc": 0.7572,
+      "delta_auroc": 0.0,
+      "raw_p": 1.0,
+      "bh_fdr_q": 1.0,
+      "fdr_sig_0.05": false
+    }
+  ],
+  "nhanes_fdr": [
+    {
+      "domain": "Cotinine Stratum CVD",
+      "test": "full_cohort_model1",
+      "n": 13069,
+      "effect": 1.256,
+      "raw_p": 0.001778,
+      "bh_fdr_q": 0.004714,
+      "fdr_sig_0.05": true
+    },
+    {
+      "domain": "Cotinine Stratum NT-proBNP",
+      "test": "full_cohort_model1",
+      "n": 2589,
+      "effect": null,
+      "raw_p": 0.0007232,
+      "bh_fdr_q": 0.002893,
+      "fdr_sig_0.05": true
+    },
+    {
+      "domain": "Cotinine Stratum CVD",
+      "test": "full_cohort_plus_log_cotinine",
+      "n": 13051,
+      "effect": 1.1224,
+      "raw_p": 0.1632,
+      "bh_fdr_q": 0.19584,
+      "fdr_sig_0.05": false
+    },
+    {
+      "domain": "Cotinine Stratum NT-proBNP",
+      "test": "full_cohort_plus_log_cotinine",
+      "n": 2577,
+      "effect": null,
+      "raw_p": 0.001964,
+      "bh_fdr_q": 0.004714,
+      "fdr_sig_0.05": true
+    },
+    {
+      "domain": "Cotinine Stratum CVD",
+      "test": "biochem_nonsmoker_cot_lt_10",
+      "n": 9738,
+      "effect": 1.0861,
+      "raw_p": 0.286,
+      "bh_fdr_q": 0.312,
+      "fdr_sig_0.05": false
+    },
+    {
+      "domain": "Cotinine Stratum NT-proBNP",
+      "test": "biochem_nonsmoker_cot_lt_10",
+      "n": 1906,
+      "effect": null,
+      "raw_p": 0.005829,
+      "bh_fdr_q": 0.009993,
+      "fdr_sig_0.05": true
+    },
+    {
+      "domain": "Cotinine Stratum CVD",
+      "test": "strict_nonsmoker_cot_lt_3",
+      "n": 9511,
+      "effect": 1.0722,
+      "raw_p": 0.3737,
+      "bh_fdr_q": 0.3737,
+      "fdr_sig_0.05": false
+    },
+    {
+      "domain": "Cotinine Stratum NT-proBNP",
+      "test": "strict_nonsmoker_cot_lt_3",
+      "n": 1857,
+      "effect": null,
+      "raw_p": 0.002572,
+      "bh_fdr_q": 0.005144,
+      "fdr_sig_0.05": true
+    },
+    {
+      "domain": "Cotinine Stratum CVD",
+      "test": "never_smoker_self_and_cot_lt_10",
+      "n": 6725,
+      "effect": 1.2541,
+      "raw_p": 0.05777,
+      "bh_fdr_q": 0.077027,
+      "fdr_sig_0.05": false
+    },
+    {
+      "domain": "Cotinine Stratum NT-proBNP",
+      "test": "never_smoker_self_and_cot_lt_10",
+      "n": 1229,
+      "effect": null,
+      "raw_p": 0.0003267,
+      "bh_fdr_q": 0.002712,
+      "fdr_sig_0.05": true
+    },
+    {
+      "domain": "Cotinine Stratum CVD",
+      "test": "never_smoker_self_report",
+      "n": 7094,
+      "effect": 1.2633,
+      "raw_p": 0.04384,
+      "bh_fdr_q": 0.06576,
+      "fdr_sig_0.05": false
+    },
+    {
+      "domain": "Cotinine Stratum NT-proBNP",
+      "test": "never_smoker_self_report",
+      "n": 1302,
+      "effect": null,
+      "raw_p": 0.000452,
+      "bh_fdr_q": 0.002712,
+      "fdr_sig_0.05": true
+    }
+  ],
+  "nhanes_strobe_flow": [
+    {
+      "stage": "1. Master Adult Cohort (10 Cycles: 1999-2018)",
+      "n": 50201,
+      "cycles": "1999-2018 (10 cycles)",
+      "exclusion_reason": "NHANES adults >=20y with valid NDI mortality linkage (2,120 CVD deaths; 6,870 all-cause deaths)"
+    },
+    {
+      "stage": "2. Stored-Sera Cardiac Biomarker Subcohort (3 Cycles: 1999-2004)",
+      "n": 8628,
+      "cycles": "1999-2004 (3 cycles)",
+      "exclusion_reason": "Restricted to 1999-2004 participants with surplus stored serum assayed for NT-proBNP, hs-cTnT, and hs-cTnI"
+    },
+    {
+      "stage": "3. Urinary OH-PAH Laboratory 1/3 Subsample (Model 1 Base)",
+      "n": 13038,
+      "cycles": "2001-2018 (9 cycles)",
+      "exclusion_reason": "Urinary OH-PAHs assayed in random 1/3 NHANES subsample starting 2001-2002; Model 1 adjusts age, sex, race/ethnicity, urinary creatinine"
+    },
+    {
+      "stage": "4. Urinary OH-PAH Complete-Case Multivariable Cohort (Model 2)",
+      "n": 11263,
+      "cycles": "2001-2018 (9 cycles)",
+      "exclusion_reason": "Excluded n=1,775 missing PIR, BMI, smoking status, eGFR, or serum cotinine"
+    },
+    {
+      "stage": "5. Biochemically Verified Double-Screened Never-Smokers",
+      "n": 6725,
+      "cycles": "2001-2018 (9 cycles)",
+      "exclusion_reason": "Restricted to self-reported never-smokers (<100 lifetime cigarettes) AND serum cotinine <3 ng/mL"
+    },
+    {
+      "stage": "6. OH-PAH x Stored-Sera NT-proBNP Overlap (2001-2004)",
+      "n": 2560,
+      "cycles": "2001-2004 (2 cycles)",
+      "exclusion_reason": "Intersection of 2001-2004 urinary OH-PAH 1/3 subsample and 1999-2004 stored-sera NT-proBNP assay"
+    }
+  ]
+}

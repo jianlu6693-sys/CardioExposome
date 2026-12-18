@@ -1,0 +1,263 @@
+{
+  "nav15": {
+    "test_active_n": 53,
+    "y_true_mean": 5.8387,
+    "y_true_std": 0.8569,
+    "y_true_min_max": [
+      5.0362,
+      9.5528
+    ],
+    "locked_R2": 0.1309,
+    "locked_MAE": 0.4606,
+    "locked_MedAE": 0.2991,
+    "locked_Spearman": 0.6284,
+    "cal_slope": 0.936,
+    "diag_R2_excl_top2_outliers": 0.3635,
+    "top5_largest_residuals": [
+      {
+        "compound_name": "CHEMBL3617050",
+        "inchikey": "BJJIKPMJNDTIHW-FGWFJEOOSA-N",
+        "inchikey14": "BJJIKPMJNDTIHW",
+        "smiles": "N=C1N[C@@]23[C@H]([C@H]4NC(=N)N2C[C@](OS(=O)(=O)O)(C[C@H]2[C@@H](CO)CON2C4=O)C3(O)O)N1COC(=O)NO",
+        "sources": "chembl_curated",
+        "n_chiral_centers": 6,
+        "n_isomers_in_v4_family": 1,
+        "y_true": 9.5528,
+        "pred_raw_tobit": 5.4923,
+        "pred_locked_blend": 5.8069,
+        "abs_err_locked": 3.746,
+        "pct_of_total_sse": 41.49
+      },
+      {
+        "compound_name": "CHEMBL4061793",
+        "inchikey": "XFWKBJBSEOZBRA-UHFFFAOYSA-N",
+        "inchikey14": "XFWKBJBSEOZBRA",
+        "smiles": "O=S(=O)(Nc1nccs1)c1cc(Cl)c(NCC23CCCN2CCC3)cc1F",
+        "sources": "chembl_curated",
+        "n_chiral_centers": 0,
+        "n_isomers_in_v4_family": 1,
+        "y_true": 8.6576,
+        "pred_raw_tobit": 5.8829,
+        "pred_locked_blend": 5.5932,
+        "abs_err_locked": 3.0644,
+        "pct_of_total_sse": 27.76
+      },
+      {
+        "compound_name": "CHEMBL4090259",
+        "inchikey": "QBWNJYLTWMVCJV-UHFFFAOYSA-N",
+        "inchikey14": "QBWNJYLTWMVCJV",
+        "smiles": "COc1cc(-c2cccc(F)c2)c(Cl)cc1-c1c(N)nnc2cc(S(=O)(=O)Nc3ccon3)ccc12",
+        "sources": "chembl_curated",
+        "n_chiral_centers": 0,
+        "n_isomers_in_v4_family": 1,
+        "y_true": 6.8539,
+        "pred_raw_tobit": 5.034,
+        "pred_locked_blend": 5.5348,
+        "abs_err_locked": 1.3191,
+        "pct_of_total_sse": 5.14
+      },
+      {
+        "compound_name": "CHEMBL3707218",
+        "inchikey": "NEBUOXBYNAHKFV-NRFANRHFSA-N",
+        "inchikey14": "NEBUOXBYNAHKFV",
+        "smiles": "O=C1N(Cc2ccc(C(F)(F)F)o2)c2ccccc2[C@]12COc1cc3c(cc12)OCO3",
+        "sources": "chembl_curated",
+        "n_chiral_centers": 1,
+        "n_isomers_in_v4_family": 1,
+        "y_true": 7.0757,
+        "pred_raw_tobit": 5.8822,
+        "pred_locked_blend": 5.8864,
+        "abs_err_locked": 1.1893,
+        "pct_of_total_sse": 4.18
+      },
+      {
+        "compound_name": "CHEMBL3337595",
+        "inchikey": "RCPKTZHXPBTTTM-UHFFFAOYSA-N",
+        "inchikey14": "RCPKTZHXPBTTTM",
+        "smiles": "COc1ccc2c(c1)NC1(CCN(C(=O)c3ccc(OC)c(N4CCCC4)c3)CC1)c1cccn1-2",
+        "sources": "chembl_curated",
+        "n_chiral_centers": 0,
+        "n_isomers_in_v4_family": 1,
+        "y_true": 6.9281,
+        "pred_raw_tobit": 6.1063,
+        "pred_locked_blend": 5.9341,
+        "abs_err_locked": 0.994,
+        "pct_of_total_sse": 2.92
+      }
+    ]
+  },
+  "htr2b_valvulopathy": {
+    "test_active_n": 37,
+    "y_true_mean": 6.7103,
+    "y_true_std": 0.7885,
+    "y_true_min_max": [
+      5.1,
+      8.52
+    ],
+    "locked_R2": 0.0277,
+    "locked_MAE": 0.6549,
+    "locked_MedAE": 0.6557,
+    "locked_Spearman": 0.2618,
+    "cal_slope": 1.55,
+    "diag_R2_excl_top2_outliers": 0.0297,
+    "top5_largest_residuals": [
+      {
+        "compound_name": "CHEMBL77880",
+        "inchikey": "OBQZQQHWYDPMDY-VIFPVBQESA-N",
+        "inchikey14": "OBQZQQHWYDPMDY",
+        "smiles": "C[C@H](N)CN1CCc2ccc3c(c21)CCO3",
+        "sources": "chembl_v3_directional",
+        "n_chiral_centers": 1,
+        "n_isomers_in_v4_family": 1,
+        "y_true": 8.52,
+        "pred_raw_tobit": 7.4478,
+        "pred_locked_blend": 6.7943,
+        "abs_err_locked": 1.7257,
+        "pct_of_total_sse": 13.32
+      },
+      {
+        "compound_name": "CHEMBL2337490",
+        "inchikey": "PKCRBWNXYKXDQR-APPZFPTMSA-N",
+        "inchikey14": "PKCRBWNXYKXDQR",
+        "smiles": "O=C1N[C@H]2CNC[C@@H]2c2cccc(C(F)(F)F)c21",
+        "sources": "chembl_v3_directional",
+        "n_chiral_centers": 2,
+        "n_isomers_in_v4_family": 1,
+        "y_true": 8.0,
+        "pred_raw_tobit": 6.8492,
+        "pred_locked_blend": 6.5417,
+        "abs_err_locked": 1.4583,
+        "pct_of_total_sse": 9.51
+      },
+      {
+        "compound_name": "CHEMBL3425756",
+        "inchikey": "ONTAWQDMHIOMGP-UHFFFAOYSA-N",
+        "inchikey14": "ONTAWQDMHIOMGP",
+        "smiles": "CCNc1nc(Cc2ccccc2)cc2c1CCNCC2",
+        "sources": "chembl_v3_directional",
+        "n_chiral_centers": 0,
+        "n_isomers_in_v4_family": 1,
+        "y_true": 7.75,
+        "pred_raw_tobit": 6.7296,
+        "pred_locked_blend": 6.4912,
+        "abs_err_locked": 1.2588,
+        "pct_of_total_sse": 7.08
+      },
+      {
+        "compound_name": "CHEMBL3425759",
+        "inchikey": "YLBHWBMMSCEOQE-UHFFFAOYSA-N",
+        "inchikey14": "YLBHWBMMSCEOQE",
+        "smiles": "CCCNc1nc(Cc2ccccc2)cc2c1CCNCC2",
+        "sources": "chembl_v3_directional",
+        "n_chiral_centers": 0,
+        "n_isomers_in_v4_family": 1,
+        "y_true": 7.57,
+        "pred_raw_tobit": 6.6345,
+        "pred_locked_blend": 6.4511,
+        "abs_err_locked": 1.1189,
+        "pct_of_total_sse": 5.6
+      },
+      {
+        "compound_name": "CHEMBL3961589",
+        "inchikey": "HQVLVCSWADKTFR-MRXNPFEDSA-N",
+        "inchikey14": "HQVLVCSWADKTFR",
+        "smiles": "Fc1ccc2c(c1Cc1ccccc1)CC[C@@H]1CNCCCN21",
+        "sources": "chembl_v3_directional",
+        "n_chiral_centers": 1,
+        "n_isomers_in_v4_family": 1,
+        "y_true": 5.1,
+        "pred_raw_tobit": 6.0123,
+        "pred_locked_blend": 6.1885,
+        "abs_err_locked": 1.0885,
+        "pct_of_total_sse": 5.3
+      }
+    ]
+  },
+  "zebrafish_cardio": {
+    "test_active_n": 14,
+    "y_true_mean": 4.9712,
+    "y_true_std": 0.3744,
+    "y_true_min_max": [
+      4.5247,
+      6.0286
+    ],
+    "locked_R2": -0.0703,
+    "locked_MAE": 0.3171,
+    "locked_MedAE": 0.272,
+    "locked_Spearman": 0.3275,
+    "cal_slope": 0.436,
+    "diag_R2_excl_top2_outliers": -0.1619,
+    "top5_largest_residuals": [
+      {
+        "compound_name": "Fluoxastrobin",
+        "inchikey": "UFEODZBUAFNAEU-UHFFFAOYSA-N",
+        "inchikey14": "UFEODZBUAFNAEU",
+        "smiles": "CON=C(C1=NOCCO1)c1ccccc1Oc1ncnc(Oc2ccccc2Cl)c1F",
+        "sources": "toxcast_invitrodb;zebrafish_hts",
+        "n_chiral_centers": 0,
+        "n_isomers_in_v4_family": 1,
+        "y_true": 6.0286,
+        "pred_raw_tobit": 4.6063,
+        "pred_locked_blend": 5.1023,
+        "abs_err_locked": 0.9263,
+        "pct_of_total_sse": 40.86
+      },
+      {
+        "compound_name": "Tris(1,3-dichloro-2-propyl) phosphate",
+        "inchikey": "ASLWPAWFJZFCKF-UHFFFAOYSA-N",
+        "inchikey14": "ASLWPAWFJZFCKF",
+        "smiles": "O=P(OC(CCl)CCl)(OC(CCl)CCl)OC(CCl)CCl",
+        "sources": "toxcast_invitrodb;zebrafish_hts",
+        "n_chiral_centers": 0,
+        "n_isomers_in_v4_family": 1,
+        "y_true": 4.6439,
+        "pred_raw_tobit": 5.1947,
+        "pred_locked_blend": 5.3052,
+        "abs_err_locked": 0.6613,
+        "pct_of_total_sse": 20.82
+      },
+      {
+        "compound_name": "Dazomet",
+        "inchikey": "QAYICIQNSGETAS-UHFFFAOYSA-N",
+        "inchikey14": "QAYICIQNSGETAS",
+        "smiles": "CN1CSC(=S)N(C)C1",
+        "sources": "toxcast_invitrodb;zebrafish_hts",
+        "n_chiral_centers": 0,
+        "n_isomers_in_v4_family": 1,
+        "y_true": 4.5247,
+        "pred_raw_tobit": 4.0202,
+        "pred_locked_blend": 4.9179,
+        "abs_err_locked": 0.3931,
+        "pct_of_total_sse": 7.36
+      },
+      {
+        "compound_name": "Cyclopamine",
+        "inchikey": "QASFUMOKHFSJGL-UHFFFAOYSA-N",
+        "inchikey14": "QASFUMOKHFSJGL",
+        "smiles": "CC1=C2CC3C(CC=C4CC(O)CCC43C)C2CCC12OC1CC(C)CNC1C2C",
+        "sources": "toxcast_invitrodb;zebrafish_hts",
+        "n_chiral_centers": 10,
+        "n_isomers_in_v4_family": 1,
+        "y_true": 4.9276,
+        "pred_raw_tobit": 4.873,
+        "pred_locked_blend": 5.3172,
+        "abs_err_locked": 0.3895,
+        "pct_of_total_sse": 7.22
+      },
+      {
+        "compound_name": "Sodium myristyl sulfate",
+        "inchikey": "URLJMZWTXZTZRR-UHFFFAOYSA-N",
+        "inchikey14": "URLJMZWTXZTZRR",
+        "smiles": "CCCCCCCCCCCCCCOS(=O)(=O)O",
+        "sources": "toxcast_invitrodb;zebrafish_hts",
+        "n_chiral_centers": 0,
+        "n_isomers_in_v4_family": 1,
+        "y_true": 4.587,
+        "pred_raw_tobit": 4.7321,
+        "pred_locked_blend": 4.9224,
+        "abs_err_locked": 0.3354,
+        "pct_of_total_sse": 5.36
+      }
+    ]
+  }
+}

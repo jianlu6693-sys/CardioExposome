@@ -1,0 +1,172 @@
+{
+  "bamethan_enantiomer_docking_4LDO": {
+    "R_enantiomer": {
+      "smiles": "CCCCNC[C@H](O)c1ccc(O)c(O)c1",
+      "vina_dg": -8.18,
+      "geom_hbonds": 8,
+      "hb_details": "SER1207:A(OG 2.72A, 136\u00b0); THR1118:A(OG1 2.85A, 150\u00b0); ASP1113:A(OD1 2.86A, 150\u00b0); ASP1113:A(OD2 2.88A, 150\u00b0); ASN1312:A(OD1 2.95A, 162\u00b0); VAL1114:A(O 3.03A, 150\u00b0); SER1203:A(O 3.15A, 150\u00b0); ASN1312:A(ND2 3.34A, 150\u00b0)"
+    },
+    "S_enantiomer": {
+      "smiles": "CCCCNC[C@@H](O)c1ccc(O)c(O)c1",
+      "vina_dg": -8.09,
+      "geom_hbonds": 8,
+      "hb_details": "THR1118:A(OG1 2.76A, 150\u00b0); SER1207:A(OG 2.85A, 150\u00b0); ASP1113:A(OD2 2.86A, 155\u00b0); ASN1312:A(OD1 2.94A, 150\u00b0); VAL1114:A(O 3.03A, 150\u00b0); SER1203:A(O 3.04A, 150\u00b0); ASN1312:A(ND2 3.05A, 150\u00b0); ASP1113:A(OD1 3.16A, 150\u00b0)"
+    }
+  },
+  "chiral_cliffs_summary": {
+    "n_cliffs_ge_1log10": 173,
+    "median_abs_delta_pac50": null,
+    "max_abs_delta_pac50": null,
+    "top_axes": {
+      "herg": 107,
+      "sympathomimetic_agonist": 35,
+      "htr2b_valvulopathy": 19,
+      "nav15": 8,
+      "cav12": 4
+    },
+    "flat_2d_inchikey14_baseline_note": "Any InChIKey-14-collapsed 2D model is mathematically blind to enantiomer pairs (predicted delta = 0.00, directional ranking accuracy = 50.0% random).",
+    "strict_5fold_group_oof_chiral_vs_flat2d": {
+      "split_rule": "5-fold GroupKFold strictly grouped by planar InChIKey-14 (zero stereoisomer family leakage)",
+      "herg": {
+        "n_all_stereo_pairs": 227,
+        "all_pairs_dir_acc_chiral": 0.5595,
+        "n_cliff_pairs_ge_1log10": 14,
+        "cliff_dir_acc_chiral": 0.7143,
+        "cliff_dir_acc_flat2d": 0.5714,
+        "cliff_mean_abs_dpred_chiral": 0.1233,
+        "cliff_mean_abs_dpred_flat2d": 0.0374
+      },
+      "sympathomimetic_agonist": {
+        "n_all_stereo_pairs": 83,
+        "all_pairs_dir_acc_chiral": 0.6988,
+        "n_cliff_pairs_ge_1log10": 31,
+        "cliff_dir_acc_chiral": 0.7097,
+        "cliff_dir_acc_flat2d": 0.5,
+        "cliff_mean_abs_dpred_chiral": 0.277,
+        "cliff_mean_abs_dpred_flat2d": 0.0
+      },
+      "combined_chiral_cliff_pairs": {
+        "n_cliff_pairs_ge_1log10": 45,
+        "cliff_dir_acc_chiral": 0.7111,
+        "flat_inchikey14_theoretical_acc": 0.5
+      }
+    }
+  },
+  "pairwise_delta_mae_audit": {
+    "herg": {
+      "n_test_actives": 538,
+      "n_homologous_pairs_T_ge_070": 83,
+      "single_mol_mae": 0.4512,
+      "independent_diff_mae_sqrt2": 0.638,
+      "observed_pairwise_delta_mae": 0.4212,
+      "error_cancellation_pct": 34.0,
+      "residual_corr_r": 0.4347,
+      "residual_corr_p": 4.02e-05
+    },
+    "sympathomimetic_agonist": {
+      "n_test_actives": 124,
+      "n_homologous_pairs_T_ge_070": 202,
+      "single_mol_mae": 0.5365,
+      "independent_diff_mae_sqrt2": 0.7588,
+      "observed_pairwise_delta_mae": 0.2408,
+      "error_cancellation_pct": 68.3,
+      "residual_corr_r": 0.4281,
+      "residual_corr_p": 2.07e-10
+    },
+    "ahr": {
+      "n_test_actives": 29,
+      "single_mol_mae": 0.4553,
+      "n_homologous_pairs_T_ge_070": 0,
+      "n_homologous_pairs_T_ge_060": 0,
+      "note": "Strict planar-scaffold splitting yields 0 within-test homologous pairs at T>=0.60 among the 29 active AhR test compounds; cross-axis error cancellation is therefore confirmed via the all-18-axis pooled audit."
+    },
+    "pooled_all_18_axes_T_ge_070": {
+      "n_homologous_pairs": 325,
+      "pair_member_single_mae": 0.3167,
+      "independent_diff_mae_sqrt2": 0.4478,
+      "observed_pairwise_delta_mae": 0.3501,
+      "error_cancellation_pct": 21.8,
+      "residual_corr_r": 0.3603,
+      "residual_corr_p": 2.14e-11
+    },
+    "pooled_all_18_axes_T_ge_060": {
+      "n_homologous_pairs": 621,
+      "pair_member_single_mae": 0.336,
+      "independent_diff_mae_sqrt2": 0.4752,
+      "observed_pairwise_delta_mae": 0.4169,
+      "error_cancellation_pct": 12.3,
+      "residual_corr_r": 0.2537,
+      "residual_corr_p": 1.41e-10
+    }
+  },
+  "source_boundary_homogeneity": {
+    "note": "Each axis employs a single fixed assay-specific censoring bound c_t during training and inference. Consequently, within any individual axis, Parent and TP are evaluated by the identical head and identical censoring bound\u2014making cross-source (4.0 vs 5.0) boundary drift mathematically impossible during Parent -> TP differencing.",
+    "axis_bounds": {
+      "ahr": [
+        "ToxCast v4.3 only",
+        4.0
+      ],
+      "thyroid_endocrine_cardiac": [
+        "ToxCast v4.3 only",
+        4.0
+      ],
+      "oxidative_stress": [
+        "ToxCast v4.3 only",
+        4.0
+      ],
+      "mito_mmp": [
+        "ToxCast v4.3 only",
+        4.0
+      ],
+      "er_stress_apoptosis": [
+        "ToxCast v4.3 only",
+        4.3
+      ],
+      "sympathomimetic_agonist": [
+        "ChEMBL v34 only (actives) + uniform c=5.0",
+        5.0
+      ],
+      "htr2b_valvulopathy": [
+        "ChEMBL v34 only (actives) + uniform c=5.0",
+        5.0
+      ],
+      "herg": [
+        "ChEMBL/TDC uniform c=5.0",
+        5.0
+      ]
+    }
+  },
+  "nhanes_2ohnap_sample_reconciliation": {
+    "single_analyte_model1_all_avail_cycles": {
+      "n": 13038,
+      "n_cvd_deaths": 507,
+      "HR": 1.1724,
+      "CI_95": [
+        1.0454,
+        1.3148
+      ],
+      "p_value": 0.00654,
+      "note": "Model 1 complete-case covariates for individual 2-OHNAP (single-analyte panel without requiring non-missingness of the other 5 OH-PAHs)"
+    },
+    "six_analyte_composite_model1_cohort": {
+      "n": 11263,
+      "n_cvd_deaths": 482,
+      "HR": 1.1718,
+      "CI_95": [
+        1.0343,
+        1.3276
+      ],
+      "p_value": 0.01278
+    },
+    "six_analyte_composite_model2_cohort": {
+      "n": 10841,
+      "n_cvd_deaths": 462,
+      "HR": 1.1775,
+      "CI_95": [
+        1.0353,
+        1.3393
+      ],
+      "p_value": 0.01283
+    }
+  }
+}

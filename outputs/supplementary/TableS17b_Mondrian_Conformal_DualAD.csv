@@ -1,0 +1,13 @@
+regime,tanimoto_bin,n_cal_val,n_test_active,q_hat,coverage_90pct,mae_log10,mpiw_log10
+Unseen-Scaffold (Abs-Residual),<0.30,83,99,1.2961,78.79,0.9731,2.5923
+Unseen-Scaffold (Abs-Residual),0.30-0.50,418,448,1.0349,86.83,0.5885,2.0698
+Unseen-Scaffold (Abs-Residual),>=0.50,960,940,0.9934,86.7,0.5083,1.9868
+Unseen-Scaffold (Clipped-Sigma),<0.30,83,99,1.3649,72.73,0.9731,2.3128
+Unseen-Scaffold (Clipped-Sigma),0.30-0.50,418,448,1.2612,89.06,0.5885,2.1325
+Unseen-Scaffold (Clipped-Sigma),>=0.50,960,940,1.2228,87.77,0.5083,1.8036
+Drug->Env OOD (Drug-Val Abs-Res),<0.30,30,1458,1.2218,77.64,0.9048,2.4436
+Drug->Env OOD (Drug-Val Abs-Res),0.30-0.50,140,1769,1.1652,79.37,0.7951,2.3303
+Drug->Env OOD (Drug-Val Abs-Res),>=0.50,1048,309,1.1047,79.94,0.862,2.2093
+Drug->Env OOD (Raw Unscaled Sigma),<0.30,30,1458,1.969,94.17,0.9048,5.906
+Drug->Env OOD (Raw Unscaled Sigma),0.30-0.50,140,1769,2.4716,96.83,0.7951,6.9515
+Drug->Env OOD (Raw Unscaled Sigma),>=0.50,1048,309,2.0374,92.88,0.862,5.4922

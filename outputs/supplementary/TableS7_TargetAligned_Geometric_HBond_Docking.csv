@@ -1,0 +1,9 @@
+pair_label,target_cryoem,axis,vina_dg_parent,vina_dg_tp,vina_ddg,geom_parent_hb,geom_tp_hb,geom_tp_hb_details,parent_hydrophobic_res,tp_hydrophobic_res
+2-tert-Octylphenol -> Catechol TP,VEGFR2_4ASD,vegfr_angiogenesis,-6.822,-6.965,-0.143,2,3,"HIS1026:A(O 2.86A, 146°); ASP814:A(OD2 3.07A, 150°); ILE1025:A(O 3.15A, 150°)",10,9
+Diundecyl Phthalate -> Monoester MUP,PPARg_6ONJ,pparg_agonist,-6.514,-6.83,-0.316,1,3,"GLY284:A(O 2.77A, 150°); LYS265:A(O 3.01A, 153°); LYS265:A(O 3.10A, 150°)",17,11
+PCMX (Dettol) -> Hydroxylated PCMX,TRbeta_3GWS,thyroid_endocrine_cardiac,-6.016,-6.298,-0.282,2,2,"ASN331:X(OD1 2.77A, 150°); ASN331:X(OD1 2.81A, 126°)",6,1
+MDMA -> MDA (Valvulopathy Agonist),5HT2B_6DRX,htr2b_valvulopathy,-6.364,-6.774,-0.41,1,3,"ASP135:A(OD2 3.14A, 150°); SER222:A(N 3.23A, 150°); PHE217:A(O 3.23A, 150°)",7,8
+Fluorene -> 2-OH-Fluorene (NHANES),AhR_7ZUB,ahr,-9.538,-9.914,-0.376,0,2,"CYS333:D(O 2.78A, 132°); SER336:D(OG 2.94A, 150°)",8,7
+Chloro-Bisphenol Analog -> Cl-DBP,hERG_7CN1,herg,-10.214,-10.979,-0.765,3,4,"SER624:B(OG 2.89A, 150°); TYR652:C(O 2.97A, 150°); SER624:C(OG 2.98A, 155°); ALA653:C(O 3.07A, 150°)",5,6
+DHHB (UV Sunscreen) -> Cl-DHHB DBP,hERG_7CN1,herg,-8.513,-9.616,-1.103,0,0,,8,9
+DHHB (UV Sunscreen) -> Cl-DHHB DBP,AhR_7ZUB,ahr,13.947,10.574,-3.373,2,1,"GLN383:D(OE1 2.23A, 150°)",18,16

@@ -1,0 +1,57 @@
+{
+  "t3_tanimoto_stepwise": [
+    {
+      "tanimoto_threshold": 0.25,
+      "total_bioactivated": 10614,
+      "pct_of_13030": 81.5,
+      "schymanski_L3_4_susdat": 794,
+      "schymanski_L5_unmonitored": 9820
+    },
+    {
+      "tanimoto_threshold": 0.3,
+      "total_bioactivated": 8027,
+      "pct_of_13030": 61.6,
+      "schymanski_L3_4_susdat": 701,
+      "schymanski_L5_unmonitored": 7326
+    },
+    {
+      "tanimoto_threshold": 0.4,
+      "total_bioactivated": 3870,
+      "pct_of_13030": 29.7,
+      "schymanski_L3_4_susdat": 559,
+      "schymanski_L5_unmonitored": 3311
+    },
+    {
+      "tanimoto_threshold": 0.5,
+      "total_bioactivated": 1583,
+      "pct_of_13030": 12.1,
+      "schymanski_L3_4_susdat": 369,
+      "schymanski_L5_unmonitored": 1214
+    }
+  ],
+  "t3_cl_imidazolidine_nn": {
+    "parent_name": "(4R,5S)-(-)-1,5-Dimethyl-4-phenyl-2-imidazolidinone",
+    "tp_smiles": "CC1NC(O)=NC1c1ccccc1",
+    "recorded_tanimoto": 0.276,
+    "nearest_train_sympathomimetic_smiles": "Cc1cccc(C(C)c2cnc[nH]2)c1C",
+    "nearest_train_inchikey14": "CUHVIMMYOGQXCV",
+    "computed_tanimoto": 0.244,
+    "disposition": "Downgraded from main flagship table (T < 0.30 boundary; retained in Supplementary Table S9 with pharmacophore disclaimer)"
+  },
+  "t2_reaction_stratification": {
+    "canonical_high_frequency_edges": 12642,
+    "canonical_pct": 97.0,
+    "theoretical_lower_prob_edges": 388,
+    "theoretical_pct": 3.0,
+    "yield_sensitivity_note": "Varying environmental yield (1%-50%) shifts absolute BER by 50x (10x higher at 1%, 5x lower at 50%), while hepatic f_m (5%-50%) shifts BER by 10x; parent-to-TP relative risk ratios remain invariant to uniform yield scaling."
+  },
+  "t5_hurdle_baseline_sensitivity": {
+    "baseline_3.5_n_delta_ge_0.8": 13028,
+    "baseline_4.0_n_delta_ge_0.8": 9902,
+    "baseline_4.3_n_delta_ge_0.8": 5915,
+    "spearman_rho_3.5_vs_4.0": 0.7488,
+    "spearman_rho_3.5_vs_4.3": 0.5302,
+    "top100_overlap_3.5_vs_4.0": 94,
+    "top100_overlap_3.5_vs_4.3": 83
+  }
+}
