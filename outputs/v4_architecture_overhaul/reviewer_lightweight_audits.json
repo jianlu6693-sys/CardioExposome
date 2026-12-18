@@ -24,7 +24,33 @@
       "nav15": 8,
       "cav12": 4
     },
-    "flat_2d_inchikey14_baseline_note": "Any InChIKey-14-collapsed 2D model is mathematically blind to enantiomer pairs (predicted delta = 0.00, directional ranking accuracy = 50.0% random)."
+    "flat_2d_inchikey14_baseline_note": "Any InChIKey-14-collapsed 2D model is mathematically blind to enantiomer pairs (predicted delta = 0.00, directional ranking accuracy = 50.0% random).",
+    "strict_5fold_group_oof_chiral_vs_flat2d": {
+      "split_rule": "5-fold GroupKFold strictly grouped by planar InChIKey-14 (zero stereoisomer family leakage)",
+      "herg": {
+        "n_all_stereo_pairs": 227,
+        "all_pairs_dir_acc_chiral": 0.5595,
+        "n_cliff_pairs_ge_1log10": 14,
+        "cliff_dir_acc_chiral": 0.7143,
+        "cliff_dir_acc_flat2d": 0.5714,
+        "cliff_mean_abs_dpred_chiral": 0.1233,
+        "cliff_mean_abs_dpred_flat2d": 0.0374
+      },
+      "sympathomimetic_agonist": {
+        "n_all_stereo_pairs": 83,
+        "all_pairs_dir_acc_chiral": 0.6988,
+        "n_cliff_pairs_ge_1log10": 31,
+        "cliff_dir_acc_chiral": 0.7097,
+        "cliff_dir_acc_flat2d": 0.5,
+        "cliff_mean_abs_dpred_chiral": 0.277,
+        "cliff_mean_abs_dpred_flat2d": 0.0
+      },
+      "combined_chiral_cliff_pairs": {
+        "n_cliff_pairs_ge_1log10": 45,
+        "cliff_dir_acc_chiral": 0.7111,
+        "flat_inchikey14_theoretical_acc": 0.5
+      }
+    }
   },
   "pairwise_delta_mae_audit": {
     "herg": {
@@ -46,6 +72,31 @@
       "error_cancellation_pct": 68.3,
       "residual_corr_r": 0.4281,
       "residual_corr_p": 2.07e-10
+    },
+    "ahr": {
+      "n_test_actives": 29,
+      "single_mol_mae": 0.4553,
+      "n_homologous_pairs_T_ge_070": 0,
+      "n_homologous_pairs_T_ge_060": 0,
+      "note": "Strict planar-scaffold splitting yields 0 within-test homologous pairs at T>=0.60 among the 29 active AhR test compounds; cross-axis error cancellation is therefore confirmed via the all-18-axis pooled audit."
+    },
+    "pooled_all_18_axes_T_ge_070": {
+      "n_homologous_pairs": 325,
+      "pair_member_single_mae": 0.3167,
+      "independent_diff_mae_sqrt2": 0.4478,
+      "observed_pairwise_delta_mae": 0.3501,
+      "error_cancellation_pct": 21.8,
+      "residual_corr_r": 0.3603,
+      "residual_corr_p": 2.14e-11
+    },
+    "pooled_all_18_axes_T_ge_060": {
+      "n_homologous_pairs": 621,
+      "pair_member_single_mae": 0.336,
+      "independent_diff_mae_sqrt2": 0.4752,
+      "observed_pairwise_delta_mae": 0.4169,
+      "error_cancellation_pct": 12.3,
+      "residual_corr_r": 0.2537,
+      "residual_corr_p": 1.41e-10
     }
   },
   "source_boundary_homogeneity": {
@@ -83,6 +134,39 @@
         "ChEMBL/TDC uniform c=5.0",
         5.0
       ]
+    }
+  },
+  "nhanes_2ohnap_sample_reconciliation": {
+    "single_analyte_model1_all_avail_cycles": {
+      "n": 13038,
+      "n_cvd_deaths": 507,
+      "HR": 1.1724,
+      "CI_95": [
+        1.0454,
+        1.3148
+      ],
+      "p_value": 0.00654,
+      "note": "Model 1 complete-case covariates for individual 2-OHNAP (single-analyte panel without requiring non-missingness of the other 5 OH-PAHs)"
+    },
+    "six_analyte_composite_model1_cohort": {
+      "n": 11263,
+      "n_cvd_deaths": 482,
+      "HR": 1.1718,
+      "CI_95": [
+        1.0343,
+        1.3276
+      ],
+      "p_value": 0.01278
+    },
+    "six_analyte_composite_model2_cohort": {
+      "n": 10841,
+      "n_cvd_deaths": 462,
+      "HR": 1.1775,
+      "CI_95": [
+        1.0353,
+        1.3393
+      ],
+      "p_value": 0.01283
     }
   }
 }
